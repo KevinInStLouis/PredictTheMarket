@@ -1,0 +1,318 @@
+cd ~/agent && cat > agent_modes.py << 'ENDOFFILE'
+#!/usr/bin/env python3
+"""
+agent_modes.py - 5-Stage OODA Loop with Notepad Integration
+Stages: Observe → Orient → Decide → Act → Write
+Memory: Short-term (frequent updates) → Long-term (compaction)
+"""
+
+from __future__ import annotations
+
+import sys
+import select
+import time
+from typing import Optional
+
+from agent import State
+from brain import decide_action
+from tools import TOOLS, ToolResult, call_tool_safely
+from memory import read_memories, set_short, set_long, append_short, append_long
+
+
+def _check_input(timeout: float = 0.1) -> Optional[str]:
+    """Non-blocking user input check."""
+    if select.select([sys.stdin], [], [], timeout)[0]:
+        return sys.stdin.readline().strip()
+    return None
+
+
+def _debug(msg: str) -> None:
+    """Timestamped debug output."""
+    print(f"[{time.strftime('%H:%M:%S')}] {msg}")
+
+
+def _compact_st_to_lt():
+    """Compact short-term into long-term when ST gets large."""
+    st, lt = read_memories()
+    if len(st) > 400:  # Threshold for compaction
+        # Extract key facts from ST
+        lines = st.split('\n')
+        # Keep last 2 entries in ST, move rest to LT
+        keep = '\n'.join(lines[-2:]) if len(lines) > 2 else st
+        move = '\n'.join(lines[:-2]) if len(lines) > 2 else ""
+        
+        if move:
+            set_short(keep)
+            append_long(f"[Compacted {time.strftime('%H:%M')}]: {move[:200]}")
+            _debug(f"Memory compacted: {len(move)} chars → LT")
+
+
+def ooda_5stage_mode(cycles: int = 4):
+    """
+    5-Stage OODA Loop:
+    1. OBSERVE: Read notepad + ask user
+    2. ORIENT: Read ST memory, analyze context
+    3. DECIDE: Choose tool based on all context
+    4. ACT: Execute tool
+    5. WRITE: Record learnings to notepad
+    
+    Memory flows: User input → ST (frequent) → LT (compaction)
+    """
+    
+    cycle_group = 0
+    
+    print("\n" + "="*60)
+    print("[5-STAGE OODA] Observe → Orient → Decide → Act → Write")
+    print("Commands: s=stop, n=next, m=memory, c=compact, w=write, q=quit")
+    print("="*60)
+    
+    while True:
+        cycle_group += 1
+        
+        # ========== STAGE 1: OBSERVE ==========
+        print(f"\n{'='*50}")
+        print(f"[STAGE 1: OBSERVE] Cycle Group {cycle_group}")
+        print(f"{'='*50}")
+        
+        # First, read notepad for existing context
+        print("[OBSERVE] Reading notepad for prior context...")
+        try:
+            notepad_result = call_tool_safely(TOOLS.get("notepad_read", lambda: ToolResult(ok=True, output="")), {})
+            notepad_content = notepad_result.output if notepad_result.ok else "[Notepad empty or error]"
+            print(f"[NOTEPAD] {len(str(notepad_content))} chars: {str(notepad_content)[:150]}...")
+        except Exception as e:
+            print(f"[NOTEPAD ERROR] {e}")
+            notepad_content = "[Notepad unavailable]"
+        
+        # Ask user for current task
+        print("\n[OBSERVE] Query user for current task:")
+        user_input = input("[YOU] What to do? (or 'quit')\n> ").strip()
+        
+        if user_input.lower() in ('quit', 'exit', 'q'):
+            print("[OODA] Goodbye!")
+            break
+        
+        if not user_input:
+            print("[OODA] Empty input, retrying...")
+            continue
+        
+        # ========== STAGE 2: ORIENT ==========
+        print(f"\n{'='*50}")
+        print(f"[STAGE 2: ORIENT] Load and analyze memory")
+        print(f"{'='*50}")
+        
+        # Read current memory state
+        current_st, current_lt = read_memories()
+        _debug(f"Memory loaded - ST: {len(current_st)} chars, LT: {len(current_lt)} chars")
+        
+        # Update ST with new observation (frequent update)
+        new_observation = f"G{cycle_group}: {user_input}"
+        updated_st = f"{current_st}\n{new_observation}".strip()[-500:]
+        set_short(updated_st)
+        _debug(f"ST updated: +{len(new_observation)} chars")
+        
+        # Compact if needed
+        _compact_st_to_lt()
+        
+        # Refresh after potential compaction
+        current_st, current_lt = read_memories()
+        
+        print(f"[ORIENT] Context assembled:")
+        print(f"  Notepad: {len(str(notepad_content))} chars")
+        print(f"  Short-term: {len(current_st)} chars (recent)")
+        print(f"  Long-term: {len(current_lt.split(chr(10)))} entries (historical)")
+        
+        # ========== STAGES 3-4: DECIDE & ACT (LLM cycles) ==========
+        print(f"\n[STAGE 3-4: DECIDE & ACT] {cycles} cycles")
+        
+        cycle_results = []  # Track for Stage 5
+        
+        for cycle in range(1, cycles + 1):
+            print(f"\n{'='*40}")
+            print(f"CYCLE {cycle}/{cycles}")
+            
+            # Refresh memory each cycle
+            st, lt = read_memories()
+            
+            # Build 5-stage prompt
+            prompt = f"""
+=== 5-STAGE OODA CYCLE {cycle}/{cycles} ===
+
+STAGE 1 (OBSERVE) - Current Input: "{user_input}"
+STAGE 2 (ORIENT) - Context:
+  Notepad: "{str(notepad_content)[-200:]}"
+  Short-term memory: "{st[-250:]}"
+  Long-term facts: "{lt[-200:]}"
+
+STAGE 3 (DECIDE) - Available tools: {list(TOOLS.keys())}
+What is the best next action? Consider:
+- What user wants
+- What notepad says (previous learnings)
+- What memory says (recent context vs historical facts)
+
+STAGE 4 (ACT) - Execute ONE tool using EXACT format:
+TOOL: <tool_name>
+ARGS: {{"key": "value"}}
+
+RULES:
+- Use ONE tool per cycle
+- Reference notepad content if relevant
+- Build on previous cycles
+
+Begin Stage 3-4 for cycle {cycle}:
+"""
+            
+            state = State()
+            state.messages.append({"role": "user", "content": prompt})
+            
+            _debug(f"Sending to LLM ({len(prompt)} chars)")
+            
+            try:
+                action, raw = decide_action(state)
+            except Exception as e:
+                _debug(f"LLM error: {e}")
+                append_short(f"C{cycle}: LLM error")
+                continue
+            
+            # Full LLM output
+            print(f"\n[LLM THINKING]\n{raw}\n")
+            
+            tool_name = action.get("tool")
+            args = action.get("args", {})
+            print(f"[LLM DECISION] Tool={tool_name}, Args={args}")
+            
+            if action.get("stop") or tool_name == "final":
+                print(f"[ACT] Stop/final received")
+                if args.get("message"):
+                    append_short(f"C{cycle}: Final - {args['message'][:50]}")
+                break
+            
+            if not tool_name or tool_name not in TOOLS:
+                print(f"[ACT] No valid tool")
+                append_short(f"C{cycle}: No tool")
+                continue
+            
+            # EXECUTE
+            print(f"[ACT] Executing {tool_name}...")
+            try:
+                result = call_tool_safely(TOOLS[tool_name], args)
+                print(f"[ACT] Result: ok={result.ok}")
+                
+                # Store outcome in ST (frequent)
+                if result.ok:
+                    outcome = f"C{cycle}: {tool_name} ✓"
+                    # Brief output summary
+                    if isinstance(result.output, str):
+                        summary = result.output[:60].replace('\n', ' ')
+                        outcome += f" ({summary}...)"
+                else:
+                    outcome = f"C{cycle}: {tool_name} ✗ {str(result.error)[:30]}"
+                
+                append_short(outcome)
+                _debug(f"ST updated: {outcome}")
+                
+                # Track for Stage 5
+                cycle_results.append({
+                    'cycle': cycle,
+                    'tool': tool_name,
+                    'ok': result.ok,
+                    'output': str(result.output)[:200] if result.output else None,
+                    'error': str(result.error)[:100] if result.error else None
+                })
+                
+                # Periodic compaction
+                _compact_st_to_lt()
+                
+            except Exception as e:
+                print(f"[ACT ERROR] {e}")
+                append_short(f"C{cycle}: {tool_name} ERROR")
+                cycle_results.append({'cycle': cycle, 'tool': tool_name, 'ok': False, 'error': str(e)})
+            
+            # User interrupt check
+            if cycle < cycles:
+                print(f"\n[CYCLE {cycle} complete] Commands: s=stop, n=next, m=memory, w=force-write, q=quit")
+                time.sleep(0.3)
+                cmd = _check_input(timeout=1.5)
+                
+                if cmd:
+                    c = cmd.lower()
+                    if c in ('q', 'quit'): return
+                    elif c in ('s', 'stop'): break
+                    elif c in ('m', 'memory'):
+                        st, lt = read_memories()
+                        print(f"\n[MEMORY]\nST: {st}\nLT: {lt[-400:]}...")
+                    elif c in ('w', 'write'):
+                        print("[CMD] Forcing Stage 5 (Write) early...")
+                        break  # Exit cycles, go to write
+        
+        # ========== STAGE 5: WRITE ==========
+        print(f"\n{'='*50}")
+        print(f"[STAGE 5: WRITE] Record learnings to notepad")
+        print(f"{'='*50}")
+        
+        if not cycle_results:
+            print("[WRITE] No results to record")
+        else:
+            # Build summary for notepad
+            summary_lines = [
+                f"=== Group {cycle_group} Summary [{time.strftime('%H:%M')}] ===",
+                f"Request: {user_input[:80]}",
+                f"Cycles completed: {len(cycle_results)}",
+                ""
+            ]
+            
+            for r in cycle_results:
+                status = "✓" if r['ok'] else "✗"
+                line = f"  C{r['cycle']} {r['tool']} {status}"
+                if r.get('output'):
+                    line += f": {r['output'][:60]}..."
+                elif r.get('error'):
+                    line += f": ERROR {r['error'][:40]}"
+                summary_lines.append(line)
+            
+            # Add key insight
+            successful = [r for r in cycle_results if r['ok']]
+            if successful:
+                summary_lines.append("")
+                summary_lines.append(f"Key outcome: {successful[-1]['tool']} succeeded")
+            
+            notepad_entry = "\n".join(summary_lines)
+            
+            print(f"[WRITE] Preparing notepad entry ({len(notepad_entry)} chars):")
+            print(notepad_entry)
+            
+            # Write to notepad
+            try:
+                write_result = call_tool_safely(
+                    TOOLS.get("notepad_write"), 
+                    {"content": notepad_entry, "append": True}
+                )
+                if write_result.ok:
+                    print(f"[WRITE] ✓ Recorded to notepad")
+                    # Also compact to LT
+                    append_long(f"Group {cycle_group}: {len(cycle_results)} cycles, last: {cycle_results[-1]['tool']}")
+                else:
+                    print(f"[WRITE] ✗ Failed: {write_result.error}")
+            except Exception as e:
+                print(f"[WRITE ERROR] {e}")
+        
+        # End of group
+        st, lt = read_memories()
+        print(f"\n{'='*50}")
+        print(f"[Group {cycle_group} COMPLETE]")
+        print(f"Memory: ST={len(st)} chars, LT={len(lt.split(chr(10)))} entries")
+        print(f"Next: Returning to STAGE 1 (Observe)...")
+        print(f"{'='*50}")
+
+
+def run_mode(mode: str = "ooda"):
+    """Entry point."""
+    if mode == "ooda":
+        ooda_5stage_mode()
+    else:
+        print(f"Mode '{mode}' not found. Use: ooda")
+
+
+if __name__ == "__main__":
+    run_mode(sys.argv[1] if len(sys.argv) > 1 else "ooda")
+ENDOFFILE

@@ -1,0 +1,342 @@
+Yes — that’s a good way to do it, and your current loader already supports it **as long as each prompt is “question #N” followed by any number of lines until the next `N.` line**.
+
+### What works immediately (no code changes)
+
+You can make each “question” a full multi-line prompt block like your event brief. Example `list20260103.txt`:
+
+```text
+1. You are a strict stock-impact classifier.
+
+Event brief:
+- Amazon will raise seller fulfillment fees effective 2026-01-15 (avg +$0.08/unit)…
+- AI risk disclosures widespread (~75% of S&P 500)…
+- Mattel/Hasbro co-master license for Netflix IP starting 2026…
+
+Task:
+For the given company (ticker/name provided separately), judge net 3–12 month impact.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+2. You are a strict stock-impact classifier.
+
+Event brief:
+- (next scenario)
+
+Return EXACTLY ONE WORD: Up, Down, or Unclear.
+```
+
+Your parser will treat everything under `1.` as the first prompt until it sees `2.`.
+
+### One important “gotcha”
+
+Don’t include lines inside a prompt that look like this:
+
+```text
+3. Something…
+```
+
+Because your parser will think that’s the start of the next question.
+So for lists *inside* a prompt, use bullets (`-`) or letters (`a)`, `b)`), not `1.` / `2.`.
+
+---
+
+## If you want total freedom (numbered lists inside prompts), switch to a delimiter format
+
+If you want to embed `1.` `2.` lists inside the prompt, then change the question file format to something like:
+
+```text
+---PROMPT---
+(full prompt text… can include 1. 2. 3. inside)
+---PROMPT---
+(next prompt…)
+```
+
+…and use this loader instead:
+
+```python
+def load_delimited_prompts(path: str, delimiter="---PROMPT---"):
+    text = Path(path).read_text(encoding="utf-8", errors="replace")
+    parts = [p.strip() for p in text.split(delimiter)]
+    return [p for p in parts if p]
+```
+
+---
+
+ 
+
+
+1. How does **the Fed funds rate path (cuts vs holds)** affect this stock?
+
+2. How does **the slope of the yield curve (2s10s / 3m10y)** affect this stock?
+
+3. How does **inflation (core PCE / CPI) coming in above or below trend** affect this stock?
+
+4. How does **sticky services inflation** affect this stock?
+
+5. How does **unemployment rising from ~4.6%** affect this stock?
+
+6. How does **consumer confidence / sentiment** affect this stock?
+
+7. How does **recession probability** affect this stock?
+
+8. How does **credit spreads (IG/HY OAS widening/tightening)** affect this stock?
+
+9. How does **financial conditions tightening/loosening** affect this stock?
+
+10. How does **USD strength/weakness** affect this stock?
+
+11. How does **tariff policy uncertainty (including Supreme Court review)** affect this stock?
+
+12. How does **new tariffs or tariff escalation** affect this stock?
+
+13. How does **manufacturers passing tariff costs into prices (86% plan pass-through)** affect this stock?
+
+14. How does **raw material inflation (5.4% in 2025 → projected 4.4% in 2026)** affect this stock?
+
+15. How does **reshoring (only ~36% actively shifting domestically)** affect this stock?
+
+16. How does **trade diversion to less-tariff-impacted countries** affect this stock?
+
+17. How does **de minimis phaseout (>$1B duties; more enforcement)** affect this stock?
+
+18. How does **an 82% increase in CBP seizures of noncompliant low-cost goods** affect this stock?
+
+19. How does **higher import compliance/brokerage friction** affect this stock?
+
+20. How does **a projected 2026 equity rally / “4th straight year” narrative** affect this stock?
+
+21. How does **market concentration in the Magnificent 7** affect this stock?
+
+22. How does **a rotation from megacap AI to “pick-and-shovel” data center enablers** affect this stock?
+
+23. How does **hyperscaler capex (Amazon/Microsoft/etc.)** affect this stock?
+
+24. How does **data center buildout / AI infrastructure capex** affect this stock?
+
+25. How does **grid/power constraint risk for data centers** affect this stock?
+
+26. How does **AI “bubble” risk and valuation de-rating** affect this stock?
+
+27. How does **SoftBank buying DigitalBridge (~$3B–$4B reported)** affect this stock?
+
+28. How does **data-center M&A comps and cap rates** affect this stock?
+
+29. How does **Citigroup’s Russia exit loss (~$1.1B after-tax / ~$1.2B pre-tax reported)** affect this stock?
+
+30. How does **geopolitical risk (Russia–Ukraine)** affect this stock?
+
+31. How does **IPO “spike-and-fade” behavior (avg -23% after debut)** affect this stock?
+
+32. How does **speculative momentum regimes vs fundamentals** affect this stock?
+
+33. How does **lockup expirations / insider selling pressure** affect this stock?
+
+34. How does **DoD rolling out GenAI.mil to ~3 million personnel** affect this stock?
+
+35. How does **government adoption of commercial LLM tools** affect this stock?
+
+36. How does **Stargate-scale AI data center investment (~$500B headline)** affect this stock?
+
+37. How does **AI assurance/benchmarking push (NIST + MITRE AI security center)** affect this stock?
+
+38. How does **CISA’s PRNI early ransomware warning program disruption (key staff departure)** affect this stock?
+
+39. How does **ransomware incident frequency/severity** affect this stock?
+
+40. How does **Brickstorm / China-nexus malware campaigns targeting VMware/vCenter** affect this stock?
+
+41. How does **demand for cyber defense “AI vs AI” (agentic attacks)** affect this stock?
+
+42. How does **regulation/compliance for critical infrastructure cybersecurity** affect this stock?
+
+43. How does **NATO’s 5% of GDP defense-spend framework** affect this stock?
+
+44. How does **the EU’s rearmament package (~$843B cited)** affect this stock?
+
+45. How does **Indo-Pacific military tensions / China actions** affect this stock?
+
+46. How does **China’s aircraft carrier and missile modernization** affect this stock?
+
+47. How does **munitions capacity expansion / allied rearmament** affect this stock?
+
+48. How does **shipbuilding / shipyard modernization programs (e.g., ~$20B SIOP)** affect this stock?
+
+49. How does **unmanned systems adoption (USVs / drone wingmen / Joint Fires Network themes)** affect this stock?
+
+50. How does **Blue Origin/space launch competition and NSSL certification timelines** affect this stock?
+
+51. How does **Air China ordering 60 Airbus A320neo-family aircraft ($9.53B cited)** affect this stock?
+
+52. How does **commercial aerospace supply chain constraints / quality issues** affect this stock?
+
+53. How does **Tesla’s delivery downtrend (e.g., ~1.6M estimate; second annual decline)** affect this stock?
+
+54. How does **EV demand softness vs incentives and pricing pressure** affect this stock?
+
+55. How does **cancer drug pricing inflation (median ~$25k/month; evidence gap claims)** affect this stock?
+
+56. How does **drug-pricing policy risk (payment caps / ACA subsidy changes)** affect this stock?
+
+57. How does **the J.C. Penney store real-estate sale failing (119 stores / $947M deal off)** affect this stock?
+
+58. How does **mall/retail real estate liquidity and cap rates** affect this stock?
+
+59. How does **department store tenant health** affect this stock?
+
+60. How does **Zales/Signet rolling out a new store concept (“The Edit”)** affect this stock?
+
+61. How does **jewelry discretionary spend and gifting trends** affect this stock?
+
+62. How does **Home Depot’s delivery-speed improvements (55% same/next-day) and distribution buildout** affect this stock?
+
+63. How does **supply chain optimization (“ship from best location” algorithms)** affect this stock?
+
+64. How does **tariff-related pressures on retail and building materials** affect this stock?
+
+65. How does **Duluth Trading’s inventory rightsizing (-17% YoY; SKU cuts >20% planned)** affect this stock?
+
+66. How does **inventory turns / markdown management** affect this stock?
+
+67. How does **Canada Post labor contract terms (6.5% yr1, 3% yr2, CPI-linked later years)** affect this stock?
+
+68. How does **parcel network reliability and strike/lockout risk** affect this stock?
+
+69. How does **planned US semiconductor tariffs on China starting June 23, 2027 (stacking on 50%)** affect this stock?
+
+70. How does **Section 301 / Section 232 trade probe risk** affect this stock?
+
+71. How does **semiconductor supply chain re-routing and inventory build-ahead** affect this stock?
+
+72. How does **a micro “local discretionary demand” signal (NYE no cover + $5 drinks, not busy)** affect this stock?
+
+73. How does **experience-spend softness vs at-home substitution** affect this stock?
+
+74. How does **the probability of further Fed cuts (per minutes / projections)** affect this stock?
+
+75. How does **Fed credibility / Fed independence concerns** affect this stock?
+
+76. How does **concerns about government data quality** affect this stock?
+
+77. How does **the affordability crisis (housing + essentials pressure)** affect this stock?
+
+78. How does **precious-metals risk-on/risk-off flows (e.g., silver plunges narrative)** affect this stock?
+
+79. How does **commodity volatility (metals/energy) driven by “global instability”** affect this stock?
+
+80. How does **labor market “hidden slack” signals (e.g., people using dating apps to find jobs)** affect this stock?
+
+81. How does **services-sector discretionary pullback (bars/restaurants not filling NYE)** affect this stock?
+
+82. How does **price sensitivity increasing among consumers** affect this stock?
+
+83. How does **AI data-center power demand and utility interconnection constraints** affect this stock?
+
+84. How does **data-center cooling / thermal management buildouts** affect this stock?
+
+85. How does **data-center land, permitting, and construction timelines** affect this stock?
+
+86. How does **GPU supply cycles and lead times** affect this stock?
+
+87. How does **networking/interconnect bottlenecks (fiber, switches, optics)** affect this stock?
+
+88. How does **AI inference vs training mix shifting over time** affect this stock?
+
+89. How does **the institutionalization of AI inside government (e.g., Pentagon org changes)** affect this stock?
+
+90. How does **procurement friction / acquisition milestones (R&D → program of record)** affect this stock?
+
+91. How does **AI-generated intel products becoming normalized (NGA “no human hands” framing)** affect this stock?
+
+92. How does **AI error rates / reliability risk in mission planning** affect this stock?
+
+93. How does **cyber “single point of failure” risk in critical programs (PRNI key-person dependency)** affect this stock?
+
+94. How does **trust-network participation (private-sector tip sharing with government)** affect this stock?
+
+95. How does **encrypted WebSocket C2 / stealth malware trends** affect this stock?
+
+96. How does **edge-device exploitation (internet-facing devices)** affect this stock?
+
+97. How does **VMware/vCenter control-plane compromise risk** affect this stock?
+
+98. How does **patch cadence / vulnerability management cycles** affect this stock?
+
+99. How does **export controls / tech restrictions (US–China AI/semis tension)** affect this stock?
+
+100. How does **trade “truce” headlines vs renewed tariff actions** affect this stock?
+
+101. How does **tariff stacking (new + existing levies) on a key input category** affect this stock?
+
+102. How does **defense budget volatility and appropriations delays** affect this stock?
+
+103. How does **reconciliation-style defense funding injections** affect this stock?
+
+104. How does **industrial-base capacity constraints (munitions, shipyards, aerospace)** affect this stock?
+
+105. How does **ship maintenance backlogs / availability schedules** affect this stock?
+
+106. How does **unmanned systems scaling (USVs, drones, CCA “wingmen”)** affect this stock?
+
+107. How does **space launch certification timelines (NSSL Phase 3 Lane 2)** affect this stock?
+
+108. How does **commercial aerospace delivery windows (2028–2032) and backlog visibility** affect this stock?
+
+109. How does **aircraft software glitches / quality holds** affect this stock?
+
+110. How does **retail real-estate liquidation pressure (trust deadlines/urgency)** affect this stock?
+
+111. How does **REIT conversion optionality vs outright asset sales** affect this stock?
+
+112. How does **mall owner exposure to anchor-tenant uncertainty** affect this stock?
+
+113. How does **omnichannel delivery speed (same/next-day share) as a competitive moat** affect this stock?
+
+114. How does **“ship-from-best-location” optimization (routing/alloc algorithms)** affect this stock?
+
+115. How does **big-and-bulky last-mile capacity (flatbed networks, relay methods)** affect this stock?
+
+116. How does **inventory discipline (turns, receipts, SKU reduction) improving cash efficiency** affect this stock?
+
+117. How does **in-stock rate improvements (bps) affecting conversion** affect this stock?
+
+118. How does **automation utilization (share of units shipped from an automated FC)** affect this stock?
+
+119. How does **cross-border low-value parcel friction (post–de minimis) changing delivery times/costs** affect this stock?
+
+120. How does **customs enforcement intensity (seizures up) changing counterfeit/illicit competition** affect this stock?
+
+121. How does **duty revenue capture implying higher effective tax on low-value imports** affect this stock?
+
+122. How does **labor peace vs disruption in logistics networks (ratification/no-strike windows)** affect this stock?
+
+123. How does **CPI-indexed wage escalators embedding inflation pass-through into costs** affect this stock?
+
+124. How does **weekend delivery model adoption changing unit economics** affect this stock?
+
+125. How does **IPO “billionaire minting” cycles and post-IPO drawdowns** affect this stock?
+
+126. How does **breakup-fee risk in deal trees (expected value of termination costs)** affect this stock?
+
+127. How does **deal financing constraints affecting M&A probability** affect this stock?
+
+128. How does **shareholder pressure for a higher bid price (price discovery in takeovers)** affect this stock?
+
+129. How does **quantum-computing “next hype cycle” narratives** affect this stock?
+
+130. How does **the “dollar’s exorbitant privilege” / reserve-currency debate** affect this stock?
+
+131. How does **weather shock events (e.g., bomb-cyclone/power outages) disrupting supply chains** affect this stock?
+
+132. How does **power reliability risk and grid hardening spend** affect this stock?
+
+133. How does **freight market tightness (load-to-truck ratios / spot rates) affecting input/logistics costs** affect this stock?
+
+134. How does **port congestion / ocean freight rate spikes** affect this stock?
+
+135. How does **inventory-to-sales ratio normalization** affect this stock?
+
+136. How does **trade mitigation tactics (e.g., tariff mitigation cited in retail earnings)** affect this stock?
+
+137. How does **markdown discipline vs promotional intensity** affect this stock?
+
+I can keep going—there are still more I can derive (e.g., more “equations-as-tools” prompts for your agent, and more feature-engineering questions tied to your NYSE dashboard + LSTM workflow). Would you like me to continue?

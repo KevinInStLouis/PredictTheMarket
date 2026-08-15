@@ -1,0 +1,35 @@
+Please create a question to ask that reflects the following facts and allows for a determination for each company on the NYSE whether it is bullish, bearish, or neutral, "
+
+Please create a question, which begins with "is" (assuming that the particular nyse company is already namdes), to ask based on the following facts and to determine for each company on the NYSE whether it is bullish, bearish, or neutral, "
+
+Include the date. Please create a question, which begins with "is" (assuming that the particular nyse company is already named), to ask based on the following facts and to determine for each company on the NYSE whether it is bullish, bearish, or neutral, "
+
+  If you ever delete or move results/nyse_scores.progress.json, the next run starts a brand new run (new run_id and new rows in SQLite)
+  . If the file exists, it resumes from the saved question.
+  
+   Input (what it reads)
+
+   Data                  Source File                                          Loader
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Companies / tickers   C:\Users\Kevin\Documents\Coding\LMAgent\listOfNYSE   company_loader.load_companies(config.COMPANIES_PATH)
+   Questions             questions.py (must export a QUESTIONS list)          from questions import QUESTIONS in the __main__ block
+
+  So when you select [6] from main.py, it literally runs:
+
+  subprocess.run([sys.executable, "scoring_engine.py"])
+
+  which hits the if __name__ == "__main__" block, imports questions.py, and starts scoring every company against every question.
+
+  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Output (where it stores results)
+
+  Everything lands in the results/ folder relative to the project root, defined in config.py:
+
+   File                                Purpose
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   results/nyse_scores.sqlite3         Primary SQLite database with 3 tables: responses (verdict + reasoning per question+ticker), sco
+                                       res (running total per ticker), and progress (resume watermark)
+   results/nyse_scores.csv             Exported summary: ticker, company_name, total_score (sorted by score)
+   results/nyse_reasoning.csv          Full reasoning dump: question_idx, question_id, question_text, ticker, company_name, verdict, r
+                                       easoning
+   results/nyse_scores.progress.json   Human-readable resume file with run_id, question_idx, company_idx, and status

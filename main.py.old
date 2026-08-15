@@ -1,0 +1,983 @@
+"""
+LMAgent Launcher
+
+Simple menu-driven launcher for LMAgent tools.
+
+Usage:
+    python main.py
+
+Then select from the menu.
+"""
+from __future__ import annotations
+
+import sys
+import subprocess
+import os
+import traceback
+import inspect
+from pathlib import Path
+from datetime import datetime
+from enum import IntEnum
+from typing import Any, Optional
+
+# Ensure debugging folder exists
+DEBUG_DIR = Path("debugging")
+DEBUG_DIR.mkdir(exist_ok=True)
+
+
+class LogLevel(IntEnum):
+    """Log levels for verbose debugging."""
+    DEBUG = 10
+    INFO = 20
+    WARNING = 30
+    ERROR = 40
+
+
+class VerboseLogger:
+    """
+    Comprehensive verbose logger for debugging main.py execution.
+    
+    Writes to debugging/main_verbose.log with detailed trace information
+    including function entry/exit, variable states, decision paths, and
+    exception tracebacks.
+    """
+    
+    LOG_FILE = DEBUG_DIR / "main_verbose.log"
+    CURRENT_LEVEL = LogLevel.DEBUG  # Set to DEBUG for maximum verbosity
+    
+    # ANSI color codes for console output (not written to file)
+    COLORS = {
+        LogLevel.DEBUG: '\033[36m',    # Cyan
+        LogLevel.INFO: '\033[32m',     # Green
+        LogLevel.WARNING: '\033[33m',  # Yellow
+        LogLevel.ERROR: '\033[31m',    # Red
+        'RESET': '\033[0m'
+    }
+    
+    @classmethod
+    def _get_timestamp(cls) -> str:
+        """Get current timestamp with millisecond precision."""
+        return datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
+    
+    @classmethod
+    def _get_caller_info(cls) -> str:
+        """Get filename and line number of the caller."""
+        frame = inspect.currentframe()
+        if frame is None:
+            return "unknown:0"
+        # Go up the stack to find the actual caller (skip this method and the log method)
+        caller_frame = frame.f_back
+        if caller_frame:
+            caller_frame = caller_frame.f_back
+        if caller_frame:
+            filename = Path(caller_frame.f_code.co_filename).name
+            lineno = caller_frame.f_lineno
+            return f"{filename}:{lineno}"
+        return "unknown:0"
+    
+    @classmethod
+    def _format_message(cls, level: LogLevel, message: str) -> str:
+        """Format log message with timestamp, level, caller info, and message."""
+        timestamp = cls._get_timestamp()
+        caller_info = cls._get_caller_info()
+        level_name = level.name[:4].center(5)  # Center the level name
+        return f"[{timestamp}] [{level_name}] [{caller_info}] {message}"
+    
+    @classmethod
+    def log(cls, level: LogLevel, message: str, console: bool = False) -> None:
+        """
+        Write a log message if level is sufficient.
+        
+        Args:
+            level: The log level for this message
+            message: The message to log
+            console: If True, also print to console
+        """
+        if level < cls.CURRENT_LEVEL:
+            return
+        
+        formatted = cls._format_message(level, message)
+        
+        # Write to file
+        try:
+            with open(cls.LOG_FILE, "a", encoding="utf-8") as f:
+                f.write(formatted + "\n")
+                f.flush()
+        except Exception as e:
+            # If we can't write to log file, print to stderr
+            print(f"ERROR: Cannot write to log file: {e}", file=sys.stderr)
+        
+        # Optionally print to console with colors
+        if console:
+            color = cls.COLORS.get(level, '')
+            reset = cls.COLORS['RESET']
+            print(f"{color}{formatted}{reset}")
+    
+    @classmethod
+    def debug(cls, message: str, console: bool = False) -> None:
+        """Log a DEBUG message."""
+        cls.log(LogLevel.DEBUG, message, console)
+    
+    @classmethod
+    def info(cls, message: str, console: bool = False) -> None:
+        """Log an INFO message."""
+        cls.log(LogLevel.INFO, message, console)
+    
+    @classmethod
+    def warning(cls, message: str, console: bool = False) -> None:
+        """Log a WARNING message."""
+        cls.log(LogLevel.WARNING, console)
+    
+    @classmethod
+    def error(cls, message: str, console: bool = False) -> None:
+        """Log an ERROR message."""
+        cls.log(LogLevel.ERROR, message, console)
+    
+    @classmethod
+    def exception(cls, message: str, exc: Exception, console: bool = False) -> None:
+        """Log an exception with full traceback."""
+        tb_str = traceback.format_exc()
+        cls.log(LogLevel.ERROR, f"{message}\nException: {type(exc).__name__}: {exc}\nTraceback:\n{tb_str}", console)
+    
+    @classmethod
+    def function_entry(cls, func_name: str, kwargs: Optional[dict] = None) -> None:
+        """Log function entry with optional arguments."""
+        if kwargs:
+            # Filter out sensitive data if needed
+            safe_kwargs = {k: v for k, v in kwargs.items() if 'password' not in k.lower() and 'token' not in k.lower() and 'key' not in k.lower()}
+            cls.debug(f"ENTER: {func_name}({safe_kwargs})")
+        else:
+            cls.debug(f"ENTER: {func_name}()")
+    
+    @classmethod
+    def function_exit(cls, func_name: str, return_value: Any = None) -> None:
+        """Log function exit with optional return value."""
+        if return_value is not None:
+            # Truncate long return values
+            rv_str = str(return_value)
+            if len(rv_str) > 100:
+                rv_str = rv_str[:97] + "..."
+            cls.debug(f"EXIT: {func_name}() -> {rv_str}")
+        else:
+            cls.debug(f"EXIT: {func_name}()")
+    
+    @classmethod
+    def variable_state(cls, name: str, value: Any) -> None:
+        """Log a variable's current state."""
+        val_str = str(value)
+        if len(val_str) > 200:
+            val_str = val_str[:197] + "..."
+        cls.debug(f"VAR: {name} = {val_str}")
+    
+    @classmethod
+    def decision(cls, condition: str, result: bool) -> None:
+        """Log a decision point (if/else branch)."""
+        cls.debug(f"DECISION: {condition} -> {result}")
+    
+    @classmethod
+    def file_op(cls, operation: str, path: Path, success: bool = True, details: str = "") -> None:
+        """Log a file operation."""
+        status = "SUCCESS" if success else "FAILED"
+        msg = f"FILE {operation}: {path} [{status}]"
+        if details:
+            msg += f" ({details})"
+        if success:
+            cls.debug(msg)
+        else:
+            cls.error(msg)
+    
+    @classmethod
+    def subprocess_call(cls, cmd: list, cwd: Path, env_vars: Optional[dict] = None) -> None:
+        """Log a subprocess call with full details."""
+        cls.debug(f"SUBPROCESS: cmd={cmd}")
+        cls.debug(f"SUBPROCESS: cwd={cwd}")
+        cls.debug(f"SUBPROCESS: python_exe={sys.executable}")
+        if env_vars:
+            cls.debug(f"SUBPROCESS: env_vars={list(env_vars.keys())}")
+    
+    @classmethod
+    def subprocess_result(cls, returncode: int, stdout: str = "", stderr: str = "") -> None:
+        """Log subprocess result."""
+        cls.debug(f"SUBPROCESS RESULT: returncode={returncode}")
+        if stdout:
+            stdout_str = stdout[:200] + "..." if len(stdout) > 200 else stdout
+            cls.debug(f"SUBPROCESS STDOUT: {stdout_str}")
+        if stderr:
+            stderr_str = stderr[:200] + "..." if len(stderr) > 200 else stderr
+            cls.warning(f"SUBPROCESS STDERR: {stderr_str}")
+
+
+# Create shortcut functions for convenience
+def log_debug(msg: str, console: bool = False): VerboseLogger.debug(msg, console)
+def log_info(msg: str, console: bool = False): VerboseLogger.info(msg, console)
+def log_warning(msg: str, console: bool = False): VerboseLogger.warning(msg, console)
+def log_error(msg: str, console: bool = False): VerboseLogger.error(msg, console)
+
+
+def log_to_file(message: str):
+    """Legacy log function - delegates to VerboseLogger for compatibility."""
+    VerboseLogger.info(message)
+
+
+def run_gmail_downloader():
+    """Run the original gmail downloader."""
+    VerboseLogger.function_entry("run_gmail_downloader")
+    
+    print("\n" + "=" * 60)
+    print("Launching: Gmail Downloader")
+    print("=" * 60)
+    log_info("Launching gmail_downloader.py")
+    
+    script_path = Path("gmail_downloader.py")
+    VerboseLogger.variable_state("script_path", script_path)
+    VerboseLogger.variable_state("script_path.absolute()", script_path.absolute())
+    
+    exists = script_path.exists()
+    VerboseLogger.decision("script_path.exists()", exists)
+    
+    if not exists:
+        print("ERROR: gmail_downloader.py not found!")
+        log_error("ERROR: gmail_downloader.py not found")
+        VerboseLogger.file_op("CHECK", script_path, False, "File not found")
+        VerboseLogger.function_exit("run_gmail_downloader", False)
+        return False
+    
+    VerboseLogger.file_op("CHECK", script_path, True, "File exists")
+    
+    try:
+        cmd = [sys.executable, str(script_path)]
+        cwd = Path.cwd()
+        VerboseLogger.subprocess_call(cmd, cwd)
+        
+        log_debug(f"Running subprocess: {cmd}")
+        result = subprocess.run(
+            cmd,
+            cwd=cwd,
+            capture_output=True,
+            text=True
+        )
+        
+        VerboseLogger.subprocess_result(result.returncode, result.stdout, result.stderr)
+        log_info(f"gmail_downloader.py exited with code: {result.returncode}")
+        
+        success = result.returncode == 0
+        VerboseLogger.decision("result.returncode == 0", success)
+        VerboseLogger.function_exit("run_gmail_downloader", success)
+        return success
+        
+    except Exception as e:
+        print(f"Error running gmail_downloader.py: {e}")
+        VerboseLogger.exception("Error running gmail_downloader.py", e)
+        VerboseLogger.function_exit("run_gmail_downloader", False)
+        return False
+
+
+def run_manual_text_capture():
+    """Run the manual text capture helper (copy-paste workflow)."""
+    VerboseLogger.function_entry("run_manual_text_capture")
+    
+    print("\n" + "=" * 60)
+    print("Launching: Manual Text Capture (Microsoft Edge)")
+    print("=" * 60)
+    log_info("Launching manual_text_capture.py")
+    
+    script_path = Path("manual_text_capture.py")
+    VerboseLogger.variable_state("script_path", script_path)
+    
+    exists = script_path.exists()
+    VerboseLogger.decision("script_path.exists()", exists)
+    
+    if not exists:
+        print("ERROR: manual_text_capture.py not found!")
+        log_error("ERROR: manual_text_capture.py not found")
+        VerboseLogger.file_op("CHECK", script_path, False, "File not found")
+        VerboseLogger.function_exit("run_manual_text_capture", False)
+        return False
+    
+    VerboseLogger.file_op("CHECK", script_path, True, "File exists")
+    
+    try:
+        cmd = [sys.executable, str(script_path)]
+        cwd = Path.cwd()
+        VerboseLogger.subprocess_call(cmd, cwd)
+        
+        result = subprocess.run(
+            cmd,
+            cwd=cwd,
+            capture_output=True,
+            text=True
+        )
+        
+        VerboseLogger.subprocess_result(result.returncode, result.stdout, result.stderr)
+        log_info(f"manual_text_capture.py exited with code: {result.returncode}")
+        
+        success = result.returncode == 0
+        VerboseLogger.function_exit("run_manual_text_capture", success)
+        return success
+        
+    except Exception as e:
+        print(f"Error running manual_text_capture.py: {e}")
+        VerboseLogger.exception("Error running manual_text_capture.py", e)
+        VerboseLogger.function_exit("run_manual_text_capture", False)
+        return False
+
+
+def run_manual_pdf_helper():
+    """Run the manual PDF helper (opens in Edge)."""
+    VerboseLogger.function_entry("run_manual_pdf_helper")
+    
+    print("\n" + "=" * 60)
+    print("Launching: Manual PDF Helper (Microsoft Edge)")
+    print("=" * 60)
+    log_info("Launching manual_pdf_helper.py")
+    
+    script_path = Path("manual_pdf_helper.py")
+    VerboseLogger.variable_state("script_path", script_path)
+    
+    # BUG ALERT: Line 92 has a typo - exists()() instead of exists()
+    try:
+        exists = script_path.exists()
+        VerboseLogger.decision("script_path.exists()", exists)
+    except TypeError as e:
+        log_error(f"BUG DETECTED: script_path.exists()() was called - extra parentheses")
+        VerboseLogger.exception("Bug in exists() call", e)
+        exists = False
+    
+    if not exists:
+        print("ERROR: manual_pdf_helper.py not found!")
+        log_error("ERROR: manual_pdf_helper.py not found")
+        VerboseLogger.function_exit("run_manual_pdf_helper", False)
+        return False
+    
+    try:
+        cmd = [sys.executable, str(script_path)]
+        cwd = Path.cwd()
+        VerboseLogger.subprocess_call(cmd, cwd)
+        
+        result = subprocess.run(
+            cmd,
+            cwd=cwd,
+            capture_output=True,
+            text=True
+        )
+        
+        VerboseLogger.subprocess_result(result.returncode, result.stdout, result.stderr)
+        log_info(f"manual_pdf_helper.py exited with code: {result.returncode}")
+        
+        success = result.returncode == 0
+        VerboseLogger.function_exit("run_manual_pdf_helper", success)
+        return success
+        
+    except Exception as e:
+        print(f"Error running manual_pdf_helper.py: {e}")
+        VerboseLogger.exception("Error running manual_pdf_helper.py", e)
+        VerboseLogger.function_exit("run_manual_pdf_helper", False)
+        return False
+
+
+def run_auto_link_processor():
+    """Run automatic link processor."""
+    VerboseLogger.function_entry("run_auto_link_processor")
+    
+    print("\n" + "=" * 60)
+    print("Auto Link Processor")
+    print("=" * 60)
+    print("\nThis will automatically extract articles via HTTP.")
+    print("Note: Many sites may block this (403 errors).")
+    print()
+    
+    cont = input("Continue? (yes/no): ").strip().lower()
+    VerboseLogger.variable_state("user_input", cont)
+    log_info(f"User input for continue: '{cont}'")
+    
+    in_accepted = cont in ('yes', 'y')
+    VerboseLogger.decision("cont in ('yes', 'y')", in_accepted)
+    
+    if not in_accepted:
+        log_info("User cancelled auto link processor")
+        VerboseLogger.function_exit("run_auto_link_processor", False)
+        return False
+    
+    log_debug("Adding current directory to sys.path for imports")
+    original_path = sys.path.copy()
+    sys.path.insert(0, str(Path.cwd()))
+    VerboseLogger.variable_state("sys.path[0]", sys.path[0])
+    
+    try:
+        log_debug("Importing SimpleLinkProcessor from modules.link_processor")
+        from modules.link_processor import SimpleLinkProcessor
+        log_info("Successfully imported SimpleLinkProcessor")
+        
+        log_debug("Importing logger utilities from core.logger")
+        from core.logger import mark_session_start, get_logger
+        log_info("Successfully imported logger utilities")
+        
+        logger = get_logger("main")
+        mark_session_start(logger)
+        log_info("Logger initialized and session marked")
+        
+        max_links_input = input("Max links to process (Enter for all): ").strip()
+        VerboseLogger.variable_state("max_links_input", max_links_input)
+        
+        max_links = int(max_links_input) if max_links_input else None
+        VerboseLogger.variable_state("max_links", max_links)
+        log_info(f"Max links to process: {max_links if max_links else 'all'}")
+        
+        log_debug("Creating SimpleLinkProcessor instance")
+        processor = SimpleLinkProcessor(timeout=30, delay_between_requests=2.0)
+        VerboseLogger.variable_state("processor", f"SimpleLinkProcessor(timeout=30, delay=2.0)")
+        
+        log_info("Starting batch processing")
+        stats = processor.run_batch(max_links=max_links)
+        
+        VerboseLogger.variable_state("stats.success_rate", stats.success_rate)
+        print(f"\nDone! Success rate: {stats.success_rate:.1f}%")
+        log_info(f"Auto link processor completed. Success rate: {stats.success_rate:.1f}%")
+        
+        VerboseLogger.function_exit("run_auto_link_processor", True)
+        return True
+        
+    except ImportError as e:
+        print(f"Import error: {e}")
+        VerboseLogger.exception("Import error in run_auto_link_processor", e)
+        VerboseLogger.function_exit("run_auto_link_processor", False)
+        return False
+    except Exception as e:
+        print(f"Error: {e}")
+        VerboseLogger.exception("Error in run_auto_link_processor", e)
+        import traceback
+        traceback.print_exc()
+        VerboseLogger.function_exit("run_auto_link_processor", False)
+        return False
+    finally:
+        # Restore path
+        sys.path = original_path
+        log_debug("Restored original sys.path")
+
+
+def run_question_generator():
+    """Generate stock analysis questions from downloaded emails."""
+    VerboseLogger.function_entry("run_question_generator")
+    
+    print("\n" + "=" * 60)
+    print("Question Generator from Emails")
+    print("=" * 60)
+    print("\nThis analyzes your downloaded emails to generate")
+    print("relevant stock analysis questions based on current news.")
+    print()
+    
+    script_path = Path("question_generator_from_emails.py")
+    VerboseLogger.variable_state("script_path", script_path)
+    
+    exists = script_path.exists()
+    VerboseLogger.decision("script_path.exists()", exists)
+    
+    if not exists:
+        print("ERROR: question_generator_from_emails.py not found!")
+        log_error("ERROR: question_generator_from_emails.py not found")
+        VerboseLogger.file_op("CHECK", script_path, False, "File not found")
+        VerboseLogger.function_exit("run_question_generator", False)
+        return False
+    
+    VerboseLogger.file_op("CHECK", script_path, True, "File exists")
+    
+    print("Options:")
+    print("  [1] Preview questions (don't save)")
+    print("  [2] Generate and save to questions.py")
+    print("  [3] Cancel")
+    print()
+    
+    choice = input("Select (1-3): ").strip()
+    VerboseLogger.variable_state("user_choice", choice)
+    log_info(f"User selected option: '{choice}'")
+    
+    if choice == "3":
+        log_info("User cancelled question generator")
+        VerboseLogger.function_exit("run_question_generator", False)
+        return False
+    
+    args = []
+    if choice == "1":
+        args = ["--preview"]
+        log_info("Selected: Preview mode")
+    elif choice == "2":
+        args = ["--save"]
+        log_info("Selected: Save mode")
+    else:
+        print("Invalid choice")
+        log_warning(f"Invalid choice entered: '{choice}'")
+        VerboseLogger.function_exit("run_question_generator", False)
+        return False
+    
+    VerboseLogger.variable_state("args", args)
+    log_info(f"Launching question_generator_from_emails.py with args: {args}")
+    
+    try:
+        cmd = [sys.executable, str(script_path)] + args
+        cwd = Path.cwd()
+        VerboseLogger.subprocess_call(cmd, cwd)
+        
+        result = subprocess.run(
+            cmd,
+            cwd=cwd,
+            capture_output=True,
+            text=True
+        )
+        
+        VerboseLogger.subprocess_result(result.returncode, result.stdout, result.stderr)
+        
+        success = result.returncode == 0
+        VerboseLogger.function_exit("run_question_generator", success)
+        return success
+        
+    except Exception as e:
+        print(f"Error: {e}")
+        VerboseLogger.exception("Error running question_generator_from_emails.py", e)
+        VerboseLogger.function_exit("run_question_generator", False)
+        return False
+
+
+def run_stock_scoring():
+    """Run the stock scoring engine."""
+    VerboseLogger.function_entry("run_stock_scoring")
+    
+    print("\n" + "=" * 60)
+    print("Stock Scoring Engine")
+    print("=" * 60)
+    print("\nThis evaluates NYSE stocks against macro questions.")
+    print("Press Ctrl+C at any time to save progress and exit.")
+    print()
+    
+    cont = input("Continue? (yes/no): ").strip().lower()
+    VerboseLogger.variable_state("user_input", cont)
+    log_info(f"User input for continue: '{cont}'")
+    
+    in_accepted = cont in ('yes', 'y')
+    VerboseLogger.decision("cont in ('yes', 'y')", in_accepted)
+    
+    if not in_accepted:
+        log_info("User cancelled stock scoring")
+        VerboseLogger.function_exit("run_stock_scoring", False)
+        return False
+    
+    log_info("Launching scoring_engine.py")
+    
+    try:
+        log_debug("Importing run_scoring_loop from scoring_engine")
+        from scoring_engine import run_scoring_loop
+        log_info("Successfully imported run_scoring_loop")
+        
+        log_debug("Importing QUESTIONS from questions")
+        from questions import QUESTIONS
+        num_questions = len(QUESTIONS)
+        VerboseLogger.variable_state("num_questions", num_questions)
+        log_info(f"Loaded {num_questions} questions from questions module")
+        
+        log_info("Starting scoring loop")
+        run_scoring_loop(questions=QUESTIONS)
+        log_info("Scoring loop completed")
+        
+        VerboseLogger.function_exit("run_stock_scoring", True)
+        return True
+        
+    except ImportError as e:
+        print(f"Error importing scoring modules: {e}")
+        VerboseLogger.exception("Import error in run_stock_scoring", e)
+        print("Make sure scoring_engine.py and questions.py exist.")
+        VerboseLogger.function_exit("run_stock_scoring", False)
+        return False
+    except Exception as e:
+        print(f"Error: {e}")
+        VerboseLogger.exception("Error in run_stock_scoring", e)
+        import traceback
+        traceback.print_exc()
+        VerboseLogger.function_exit("run_stock_scoring", False)
+        return False
+
+
+def run_process_articles():
+    """Process articles.txt for stock market analysis."""
+    VerboseLogger.function_entry("run_process_articles")
+    
+    print("\n" + "=" * 60)
+    print("Process Articles for Stock Analysis")
+    print("=" * 60)
+    print("\nThis analyzes articles.txt using LLM-powered extraction.")
+    print("It will identify:")
+    print("  • Companies mentioned and their stock tickers")
+    print("  • Sentiment (bullish/bearish/neutral) per mention")
+    print("  • Macro themes (AI, cybersecurity, supply chain, etc.)")
+    print("  • Investment-relevant insights")
+    print()
+    print("Output files will be saved to:")
+    print("  articles/:")
+    print("    • processed_articles.jsonl - Full structured data")
+    print("    • stock_mentions.csv - Ticker mentions with sentiment")
+    print("    • theme_analysis.csv - Theme breakdown")
+    print("    • insights_summary.md - Human-readable summary")
+    print("  questions/:")
+    print("    • articles_generated.json - Generated questions (JSON)")
+    print("    • articles_generated_summary.md - Questions summary")
+    print("    • questions.py - Updated with new questions (READY TO USE)")
+    print()
+    
+    articles_file = Path("articles/articles.txt")
+    VerboseLogger.variable_state("articles_file", articles_file)
+    
+    exists = articles_file.exists()
+    VerboseLogger.decision("articles_file.exists()", exists)
+    
+    if not exists:
+        print("ERROR: articles/articles.txt not found!")
+        log_error("ERROR: articles/articles.txt not found")
+        print("Make sure you have collected articles first.")
+        VerboseLogger.function_exit("run_process_articles", False)
+        return False
+    
+    file_size = articles_file.stat().st_size
+    VerboseLogger.variable_state("file_size_bytes", file_size)
+    print(f"Found articles.txt ({file_size / 1024:.1f} KB)")
+    
+    cont = input("\nContinue? (yes/no): ").strip().lower()
+    VerboseLogger.variable_state("user_input", cont)
+    log_info(f"User input for continue: '{cont}'")
+    
+    in_accepted = cont in ('yes', 'y')
+    VerboseLogger.decision("cont in ('yes', 'y')", in_accepted)
+    
+    if not in_accepted:
+        log_info("User cancelled article processing")
+        VerboseLogger.function_exit("run_process_articles", False)
+        return False
+    
+    question_files = {}  # Initialize to avoid NameError
+    
+    try:
+        log_debug("Importing ArticleProcessor from modules.article_processor")
+        from modules.article_processor import ArticleProcessor
+        log_info("Successfully imported ArticleProcessor")
+        
+        processor = ArticleProcessor()
+        log_info("ArticleProcessor initialized")
+        
+        print("\nProcessing articles...")
+        print("(This may take several minutes depending on file size)")
+        print()
+        
+        articles = processor.process_file(articles_file)
+        
+        if not articles:
+            print("WARNING: No articles were successfully processed")
+            VerboseLogger.function_exit("run_process_articles", False)
+            return False
+        
+        print(f"\nAnalyzed {len(articles)} articles")
+        print("Saving results and generating questions...")
+        
+        output_dir = Path("articles")
+        output_files = processor.save_results(output_dir)
+        
+        # Generate questions from themes
+        print("Generating stock analysis questions from article themes...")
+        questions_dir = Path("questions")
+        question_files = processor.generate_questions(questions_dir)
+        
+        print("\n" + "=" * 60)
+        print("Processing Complete!")
+        print("=" * 60)
+        print("\nOutput files:")
+        print("\n  Article Analysis:")
+        for name in ['jsonl', 'stock_csv', 'theme_csv', 'summary']:
+            if name in output_files:
+                print(f"    • {output_files[name]}")
+        print("\n  Generated Questions:")
+        for name in ['json', 'questions_py', 'summary']:
+            if name in question_files:
+                print(f"    • {question_files[name]}")
+        
+        # Quick stats
+        high_relevance = sum(1 for a in articles if a.relevance_score >= 8)
+        all_tickers = set()
+        for a in articles:
+            for c in a.companies_mentioned:
+                if c.get('ticker') and c['ticker'] != 'N/A':
+                    all_tickers.add(c['ticker'])
+        
+        all_themes = set()
+        for a in articles:
+            all_themes.update(a.themes)
+        
+        print(f"\nSummary:")
+        print(f"  - Articles processed: {len(articles)}")
+        print(f"  - High relevance articles: {high_relevance}")
+        print(f"  - Unique stock tickers: {len(all_tickers)}")
+        print(f"  - Themes identified: {len(all_themes)}")
+        
+        if all_themes:
+            from collections import Counter
+            theme_counts = Counter()
+            for a in articles:
+                theme_counts.update(a.themes)
+            print(f"\n  Top themes:")
+            for theme, count in theme_counts.most_common(5):
+                print(f"    - {theme}: {count}")
+        
+        # Show question generation summary
+        if 'json' in question_files:
+            import json
+            with open(question_files['json'], 'r') as f:
+                questions = json.load(f)
+            print(f"\n  Generated {len(questions)} stock analysis questions")
+            print(f"\n  ✓ questions.py has been updated!")
+            print(f"  ✓ Ready to use with Stock Scoring Engine (option 6)")
+        
+        log_info("Article processing completed successfully")
+        VerboseLogger.function_exit("run_process_articles", True)
+        return True
+        
+    except ImportError as e:
+        print(f"Error importing processor: {e}")
+        VerboseLogger.exception("Import error in run_process_articles", e)
+        VerboseLogger.function_exit("run_process_articles", False)
+        return False
+    except Exception as e:
+        print(f"Error: {e}")
+        VerboseLogger.exception("Error in run_process_articles", e)
+        import traceback
+        traceback.print_exc()
+        VerboseLogger.function_exit("run_process_articles", False)
+        return False
+
+
+def show_menu():
+    """Display main menu."""
+    VerboseLogger.function_entry("show_menu")
+    
+    print("\n" + "=" * 60)
+    print("  LMAgent - Stock Market Article Intelligence")
+    print("=" * 60)
+    print()
+    print("  DATA COLLECTION:")
+    print("  [1] Gmail Downloader")
+    print("      ↳ Connect to Gmail, download emails, extract links")
+    print()
+    print("  MANUAL PROCESSING:")
+    print("  [2] Manual Text Capture (RECOMMENDED)")
+    print("      ↳ Opens links in Edge, you copy-paste text")
+    print()
+    print("  [3] Manual PDF Helper")
+    print("      ↳ Opens links in Edge, you create PDFs")
+    print()
+    print("  ANALYSIS:")
+    print("  [4] Auto Link Processor")
+    print("      ↳ Automatic HTTP extraction (may fail on some sites)")
+    print()
+    print("  [5] Generate Questions from Emails")
+    print("      ↳ Analyze emails → create stock analysis questions")
+    print()
+    print("  [6] Stock Scoring Engine")
+    print("      ↳ Evaluate NYSE stocks using generated questions")
+    print()
+    print("  ARTICLE ANALYSIS:")
+    print("  [7] Process Articles for Stock Analysis")
+    print("      ↳ Analyze articles.txt for stock mentions & sentiment")
+    print()
+    print("  [8] Exit")
+    print()
+    print("-" * 60)
+    
+    # Show status
+    log_debug("Checking status files for menu display")
+    
+    gmail_csv = Path("gmail_hyperlinks.csv")
+    VerboseLogger.variable_state("gmail_csv", gmail_csv)
+    gmail_exists = gmail_csv.exists()
+    VerboseLogger.decision("gmail_csv.exists()", gmail_exists)
+    
+    if gmail_exists:
+        try:
+            with open(gmail_csv, 'r', encoding='utf-8') as f:
+                link_count = sum(1 for _ in f) - 1
+            VerboseLogger.variable_state("link_count", link_count)
+            print(f"  Links available: {link_count}")
+        except Exception as e:
+            log_error(f"Error reading gmail_hyperlinks.csv: {e}")
+            link_count = 0
+    
+    downloaded_emails_dir = Path("downloaded_emails")
+    VerboseLogger.variable_state("downloaded_emails_dir", downloaded_emails_dir)
+    
+    if downloaded_emails_dir.exists():
+        email_count = len(list(downloaded_emails_dir.glob("*.txt")))
+        VerboseLogger.variable_state("email_count", email_count)
+        print(f"  Emails downloaded: {email_count}")
+    
+    text_processed = Path("debugging/text_capture_processed_urls.txt")
+    VerboseLogger.variable_state("text_processed", text_processed)
+    
+    if text_processed.exists():
+        try:
+            with open(text_processed, 'r', encoding='utf-8') as f:
+                count = sum(1 for _ in f)
+            VerboseLogger.variable_state("text_capture_count", count)
+            print(f"  Text Capture: {count} done")
+        except Exception as e:
+            log_error(f"Error reading text_processed file: {e}")
+    
+    manual_processed = Path("debugging/manual_processed_urls.txt")
+    VerboseLogger.variable_state("manual_processed", manual_processed)
+    
+    if manual_processed.exists():
+        try:
+            with open(manual_processed, 'r', encoding='utf-8') as f:
+                count = sum(1 for _ in f)
+            VerboseLogger.variable_state("manual_pdf_count", count)
+            print(f"  Manual PDF: {count} done")
+        except Exception as e:
+            log_error(f"Error reading manual_processed file: {e}")
+    
+    auto_processed = Path("debugging/processed_urls.txt")
+    VerboseLogger.variable_state("auto_processed", auto_processed)
+    
+    if auto_processed.exists():
+        try:
+            with open(auto_processed, 'r', encoding='utf-8') as f:
+                count = sum(1 for _ in f)
+            VerboseLogger.variable_state("auto_extract_count", count)
+            print(f"  Auto extract: {count} done")
+        except Exception as e:
+            log_error(f"Error reading auto_processed file: {e}")
+    
+    # Show questions status
+    questions_file = Path("questions.py")
+    VerboseLogger.variable_state("questions_file", questions_file)
+    
+    if questions_file.exists():
+        try:
+            content = questions_file.read_text()
+            auto_count = content.count('auto_')
+            VerboseLogger.variable_state("auto_question_count", auto_count)
+            if auto_count > 0:
+                print(f"  Auto-generated questions: {auto_count}")
+        except Exception as e:
+            log_error(f"Error reading questions.py: {e}")
+    
+    # Show article analysis status
+    processed_jsonl = Path("articles/processed_articles.jsonl")
+    VerboseLogger.variable_state("processed_jsonl", processed_jsonl)
+    
+    if processed_jsonl.exists():
+        try:
+            import json
+            with open(processed_jsonl, 'r', encoding='utf-8') as f:
+                article_count = sum(1 for _ in f)
+            VerboseLogger.variable_state("processed_article_count", article_count)
+            print(f"  Articles analyzed: {article_count}")
+        except Exception as e:
+            log_error(f"Error reading processed_articles.jsonl: {e}")
+    
+    articles_txt = Path("articles/articles.txt")
+    if articles_txt.exists() and not processed_jsonl.exists():
+        file_size = articles_txt.stat().st_size
+        print(f"  articles.txt: {file_size / 1024:.0f} KB (not processed)")
+    
+    print("=" * 60)
+    log_debug("Menu display complete")
+    VerboseLogger.function_exit("show_menu")
+
+
+def main():
+    """Main entry point - simple menu loop."""
+    VerboseLogger.function_entry("main")
+    
+    log_info("=" * 60)
+    log_info("LMAgent Launcher Started")
+    log_info("=" * 60)
+    log_debug(f"Python executable: {sys.executable}")
+    log_debug(f"Python version: {sys.version}")
+    log_debug(f"Working directory: {Path.cwd()}")
+    log_debug(f"DEBUG_DIR: {DEBUG_DIR.absolute()}")
+    log_debug(f"Log file: {VerboseLogger.LOG_FILE.absolute()}")
+    
+    iteration = 0
+    while True:
+        iteration += 1
+        VerboseLogger.variable_state("menu_iteration", iteration)
+        log_debug(f"Starting menu loop iteration {iteration}")
+        
+        show_menu()
+        
+        try:
+            choice = input("\nSelect option (1-7): ").strip()
+            VerboseLogger.variable_state("user_menu_choice", choice)
+            log_info(f"User selected: {choice}")
+        except EOFError:
+            log_warning("EOFError on input - exiting")
+            break
+        except KeyboardInterrupt:
+            log_info("KeyboardInterrupt on input - exiting")
+            break
+        
+        VerboseLogger.decision("choice == '1'", choice == "1")
+        if choice == "1":
+            log_debug("Executing: run_gmail_downloader()")
+            run_gmail_downloader()
+            
+        elif choice == "2":
+            log_debug("Executing: run_manual_text_capture()")
+            run_manual_text_capture()
+            
+        elif choice == "3":
+            log_debug("Executing: run_manual_pdf_helper()")
+            run_manual_pdf_helper()
+            
+        elif choice == "4":
+            log_debug("Executing: run_auto_link_processor()")
+            run_auto_link_processor()
+            
+        elif choice == "5":
+            log_debug("Executing: run_question_generator()")
+            run_question_generator()
+            
+        elif choice == "6":
+            log_debug("Executing: run_stock_scoring()")
+            run_stock_scoring()
+            
+        elif choice == "7":
+            log_debug("Executing: run_process_articles()")
+            run_process_articles()
+            
+        elif choice == "8":
+            log_info("User selected exit")
+            print("\nExiting. Goodbye!")
+            log_to_file("User exited")
+            break
+            
+        else:
+            log_warning(f"Invalid choice entered: '{choice}'")
+            print("\nInvalid choice. Please enter 1-8.")
+        
+        # Pause before showing menu again
+        try:
+            input("\nPress Enter to continue...")
+        except (EOFError, KeyboardInterrupt):
+            log_info("Interrupted during pause - exiting")
+            break
+    
+    log_info("=" * 60)
+    log_info("LMAgent Launcher Exited")
+    log_info("=" * 60)
+    VerboseLogger.function_exit("main")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\n\nInterrupted by user.")
+        log_info("Interrupted by user (KeyboardInterrupt)")
+        VerboseLogger.function_exit("__main__")
+        sys.exit(1)
+    except Exception as e:
+        VerboseLogger.exception("Unhandled exception in main", e)
+        raise

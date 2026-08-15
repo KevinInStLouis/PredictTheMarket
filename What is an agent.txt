@@ -1,0 +1,222 @@
+Below is a **practical, notebook-friendly guide** to using **LM Studio with Python** that matches the control loop shown in your image (LLM → tool → state → stop). I’ll assume:
+
+* You are using **LM Studio (local server mode)**
+* You are working in **Notebook++ / Jupyter**
+* You want an **agent-like loop** where the LLM decides what to do next
+
+---
+
+## 1️⃣ Start LM Studio in Server Mode
+
+In **LM Studio**:
+
+1. Load a model (e.g. *Llama 3*, *Mistral*, *Qwen*, etc.)
+2. Click **“Start Server”**
+3. Note the URL (usually):
+
+```text
+http://localhost:1234/v1
+```
+
+LM Studio exposes an **OpenAI-compatible API**, which is key.
+
+---
+
+## 2️⃣ Install Python Dependencies (Notebook Cell)
+
+```python
+!pip install openai
+```
+
+> LM Studio works with the **OpenAI SDK**, but no OpenAI key is required.
+
+---
+
+## 3️⃣ Connect to LM Studio from Python
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://localhost:1234/v1",
+    api_key="lm-studio"  # required but unused
+)
+```
+
+---
+
+## 4️⃣ Minimal LLM Call (Sanity Check)
+
+```python
+response = client.chat.completions.create(
+    model="local-model",
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Say hello in one sentence."}
+    ],
+    temperature=0.7
+)
+
+print(response.choices[0].message.content)
+```
+
+If this works, your setup is correct.
+
+---
+
+## 5️⃣ Building the Loop Shown in Your Image
+
+Your image represents this logic:
+
+```python
+while not done:
+    action = llm(state)
+    result = tools[action]()
+    state.push(result)
+    done = shouldStop(state)
+```
+
+Let’s implement this **cleanly and safely**.
+
+---
+
+## 6️⃣ Define Tools (Python Functions)
+
+```python
+def add(a, b):
+    return a + b
+
+def multiply(a, b):
+    return a * b
+
+tools = {
+    "add": add,
+    "multiply": multiply
+}
+```
+
+---
+
+## 7️⃣ Define State
+
+```python
+state = {
+    "history": [],
+    "goal": "Compute (3 + 5) * 2"
+}
+```
+
+---
+
+## 8️⃣ LLM → Action Selector
+
+We’ll ask the model to output **structured JSON**.
+
+```python
+import json
+
+def llm_decide(state):
+    prompt = f"""
+You are an agent.
+Goal: {state['goal']}
+History: {state['history']}
+
+Choose the next action.
+Available actions:
+- add(a, b)
+- multiply(a, b)
+
+Respond ONLY in JSON:
+{{"action": "...", "args": [...]}}
+"""
+
+    response = client.chat.completions.create(
+        model="local-model",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0
+    )
+
+    return json.loads(response.choices[0].message.content)
+```
+
+---
+
+## 9️⃣ Stop Condition
+
+```python
+def should_stop(state):
+    return len(state["history"]) >= 2
+```
+
+---
+
+## 🔁 10️⃣ Full Agent Loop (Notebook Cell)
+
+```python
+done = False
+
+while not done:
+    decision = llm_decide(state)
+    
+    action = decision["action"]
+    args = decision["args"]
+    
+    result = tools[action](*args)
+    
+    state["history"].append({
+        "action": action,
+        "args": args,
+        "result": result
+    })
+    
+    done = should_stop(state)
+
+state
+```
+
+---
+
+## 🧠 What You Just Built
+
+You now have:
+
+✅ A **local LLM agent**
+✅ Tool calling without OpenAI
+✅ Notebook-friendly control loop
+✅ Deterministic reasoning (temp=0)
+
+This mirrors **ReAct / agentic frameworks**, but **fully local**.
+
+---
+
+## 11️⃣ Recommended Enhancements
+
+If you want to go further:
+
+* 🔐 Add **JSON schema validation**
+* 🧮 Add **math / filesystem / web tools**
+* 🧠 Add a **reflection step**
+* 📜 Save `state` between notebook runs
+* 🪜 Implement **multi-step planning**
+
+---
+
+## ⚠️ Common LM Studio Pitfalls
+
+| Issue                   | Fix                       |
+| ----------------------- | ------------------------- |
+| Model ignores JSON      | Use `temperature=0`       |
+| Hallucinated tool names | Hard-list tools in prompt |
+| Infinite loops          | Strict `should_stop()`    |
+| Slow responses          | Use smaller models        |
+
+---
+
+If you want, I can:
+
+* Convert this into a **class-based Agent**
+* Add **function-calling style prompts**
+* Show **multi-agent orchestration**
+* Tailor this for **theological text analysis** (fits your prior work)
+
+Just tell me 👍

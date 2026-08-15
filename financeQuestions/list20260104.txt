@@ -1,0 +1,1983 @@
+You are a strict stock-impact classifier.
+
+Event brief (Retail weekly roundup; user-provided; no external verification):
+- Amazon will raise third-party seller fulfillment fees effective 2026-01-15 (avg +$0.08/unit). Examples: small item $10–$50 +$0.25; large item >$50 +$0.31; large item <$10 no increase. Also more granular inbound placement fees by cost-to-serve.
+- AI risk disclosures in filings are widespread (approx. 75% of S&P 500 mention AI risks; up from ~12% two years ago). Retailers mentioned include Walmart, Amazon, Target, Nike, Best Buy, Dollar Tree, Dollar General, TJX, Costco, Macy’s; some explicitly cite ethical/legal risks.
+- Mattel and Hasbro are co-master toy licensees for Netflix IP “KPop Demon Hunters” with distribution starting 2026.
+- Limited-edition Twix “Hallowmas” activation / NYC pop-up (mostly brand/marketing item).
+- Executive appointment: One Jeanswear Group names Chris Waldeck CEO (brand portfolio execution themes).
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+- Output Up if the brief is meaningfully bullish for fundamentals/valuation
+- Output Down if meaningfully bearish
+- Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+1. You are a strict stock-impact classifier.
+
+Event brief (Rates; user-provided; no external verification):
+
+* The expected **Fed funds rate path** shifts toward **more cuts** vs **longer holds / higher-for-longer** over the next year.
+* This changes discount rates, borrowing costs, demand, and recession odds.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+2. You are a strict stock-impact classifier.
+
+Event brief (Rates; user-provided; no external verification):
+
+* The **yield curve slope** (e.g., 2s10s / 3m10y) **steepens** vs **inverts/flatlines** further.
+* This can signal growth expectations, bank NIM pressure/relief, and credit creation risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+3. You are a strict stock-impact classifier.
+
+Event brief (Inflation prints; user-provided; no external verification):
+
+* **Core PCE / CPI** comes in **above trend** vs **below trend** for several months.
+* This impacts real wages, input costs, pricing power, and Fed policy expectations.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+4. You are a strict stock-impact classifier.
+
+Event brief (Sticky services inflation; user-provided; no external verification):
+
+* **Services inflation remains sticky** (slow to fall) vs meaningfully cools.
+* This tends to keep rates higher, raises wage/service input pressure, and compresses rate-sensitive valuations.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+5. You are a strict stock-impact classifier.
+
+Event brief (Labor market; user-provided; no external verification):
+
+* **Unemployment rises** from roughly **4.6%** vs holds flat/falls.
+* This affects demand, wage pressure, defaults, and policy response.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+6. You are a strict stock-impact classifier.
+
+Event brief (Household psychology; user-provided; no external verification):
+
+* **Consumer confidence/sentiment** improves vs deteriorates.
+* This can change discretionary demand, mix, promotional intensity, and housing/auto big-ticket behavior.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+7. You are a strict stock-impact classifier.
+
+Event brief (Macro risk; user-provided; no external verification):
+
+* **Recession probability** rises vs falls.
+* This impacts volumes, pricing power, defaults, and investor risk appetite.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+8. You are a strict stock-impact classifier.
+
+Event brief (Credit; user-provided; no external verification):
+
+* **IG/HY credit spreads** widen vs tighten.
+* This affects refinancing costs, default risk, M&A feasibility, and cyclicals’ multiples.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+9. You are a strict stock-impact classifier.
+
+Event brief (Financial conditions; user-provided; no external verification):
+
+* Broad **financial conditions** tighten vs loosen (rates, spreads, equity wealth effects, lending standards).
+* This changes demand, funding access, and valuation support.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+10. You are a strict stock-impact classifier.
+
+Event brief (FX; user-provided; no external verification):
+
+* The **U.S. dollar** strengthens vs weakens materially.
+* This affects translation of overseas revenue, import costs, commodity pricing, and competitiveness.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+11. You are a strict stock-impact classifier.
+
+Event brief (Policy uncertainty; user-provided; no external verification):
+
+* **Tariff policy uncertainty** rises, including headline legal risk like Supreme Court review.
+* This can delay capex/orders, disrupt sourcing, and raise risk premiums.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+12. You are a strict stock-impact classifier.
+
+Event brief (Trade; user-provided; no external verification):
+
+* **New tariffs** are announced or **tariffs escalate** on key categories.
+* This changes input costs, demand elasticity, competitor pricing, and supply chain strategy.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+13. You are a strict stock-impact classifier.
+
+Event brief (Pass-through; user-provided; no external verification):
+
+* A large share of manufacturers **pass tariff costs into prices** (e.g., “most plan pass-through”) vs absorb costs.
+* This affects volumes, margins, and downstream inflation sensitivity.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+14. You are a strict stock-impact classifier.
+
+Event brief (Inputs; user-provided; no external verification):
+
+* **Raw material inflation** remains elevated vs cools (e.g., mid-single-digit vs lower).
+* This pressures COGS, working capital, and pricing actions.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+15. You are a strict stock-impact classifier.
+
+Event brief (Reshoring; user-provided; no external verification):
+
+* **Reshoring accelerates** vs stays limited (e.g., only a minority actively shifting).
+* This affects domestic industrial demand, construction, logistics, and labor costs.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+16. You are a strict stock-impact classifier.
+
+Event brief (Supply chains; user-provided; no external verification):
+
+* **Trade diversion** increases toward less-tariff-impacted countries.
+* This changes supplier mix, lead times, freight lanes, and competitive positioning.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+17. You are a strict stock-impact classifier.
+
+Event brief (Customs; user-provided; no external verification):
+
+* **De minimis treatment is phased out** and enforcement increases, raising duties on low-value imports.
+* This raises landed costs, slows cross-border fulfillment, and may shift share to compliant players.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+18. You are a strict stock-impact classifier.
+
+Event brief (Enforcement; user-provided; no external verification):
+
+* CBP reports a large **increase in seizures of noncompliant low-cost goods**.
+* This can reduce illicit/counterfeit competition but may raise compliance friction and delays.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+19. You are a strict stock-impact classifier.
+
+Event brief (Import friction; user-provided; no external verification):
+
+* **Import compliance/brokerage friction** increases (paperwork, audits, inspections, classification disputes).
+* This raises cost-to-serve and can disrupt inventory availability.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+20. You are a strict stock-impact classifier.
+
+Event brief (Market narrative; user-provided; no external verification):
+
+* A “**2026 equity rally / fourth straight year**” narrative becomes consensus vs fades.
+* This can lift multiples and risk appetite even without near-term fundamentals changes.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+21. You are a strict stock-impact classifier.
+
+Event brief (Index concentration; user-provided; no external verification):
+
+* Market concentration in the **largest megacaps** increases vs broadens out.
+* This affects flows, relative performance headwinds/tailwinds for non-megacaps, and factor rotations.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+22. You are a strict stock-impact classifier.
+
+Event brief (AI rotation; user-provided; no external verification):
+
+* Investors rotate from **megacap AI** into **“pick-and-shovel” data center enablers** vs reverse.
+* This shifts valuation support and demand expectations across AI-adjacent supply chains.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+23. You are a strict stock-impact classifier.
+
+Event brief (Big Tech capex; user-provided; no external verification):
+
+* **Hyperscaler capex** (Amazon/Microsoft/etc.) accelerates vs slows.
+* This impacts demand for chips, networking, power, cooling, construction, and cloud-adjacent services.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+24. You are a strict stock-impact classifier.
+
+Event brief (AI infrastructure; user-provided; no external verification):
+
+* **Data center buildout / AI infrastructure capex** accelerates vs pauses.
+* This changes demand for land, power gear, HVAC, construction services, racks, and connectivity.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+25. You are a strict stock-impact classifier.
+
+Event brief (Power constraints; user-provided; no external verification):
+
+* **Grid/power constraint risk** worsens for data centers vs meaningfully eases.
+* This can delay projects, shift locations, raise interconnection costs, and change equipment demand timing.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+26. You are a strict stock-impact classifier.
+
+Event brief (Valuation risk; user-provided; no external verification):
+
+* **AI “bubble” risk** rises and multiples de-rate vs enthusiasm persists.
+* This can compress valuation for AI-linked equities and spill over via risk-off factor moves.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+27. You are a strict stock-impact classifier.
+
+Event brief (M&A; user-provided; no external verification):
+
+* SoftBank is reported to be **buying DigitalBridge** for roughly **$3B–$4B**.
+* This may reset comps, change sector sentiment, and shift capital availability in data center/infra assets.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+28. You are a strict stock-impact classifier.
+
+Event brief (Real assets; user-provided; no external verification):
+
+* **Data-center M&A comps and cap rates** move (cap rates compress vs widen).
+* This changes asset valuations, financing costs, and appetite for development/acquisitions.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+29. You are a strict stock-impact classifier.
+
+Event brief (Banking headline; user-provided; no external verification):
+
+* Citigroup reports a large **Russia exit loss** (roughly **$1.1B after-tax / $1.2B pre-tax**).
+* This can affect bank capital narratives, geopolitical risk premia, and peer sentiment.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+30. You are a strict stock-impact classifier.
+
+Event brief (Geopolitics; user-provided; no external verification):
+
+* **Russia–Ukraine risk** escalates vs de-escalates.
+* This can move energy/commodity prices, defense demand, cyber risk, and general risk-off behavior.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+31. You are a strict stock-impact classifier.
+
+Event brief (IPO behavior; user-provided; no external verification):
+
+* IPOs exhibit “**spike-and-fade**” patterns (average post-debut underperformance) vs sustained momentum.
+* This affects sentiment for recent issuers, liquidity, and comparable valuation frameworks.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+32. You are a strict stock-impact classifier.
+
+Event brief (Market regime; user-provided; no external verification):
+
+* Markets shift toward **speculative momentum** vs **fundamentals-driven** pricing.
+* This can expand/contract multiples, change factor leadership, and alter drawdown risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+33. You are a strict stock-impact classifier.
+
+Event brief (Supply of shares; user-provided; no external verification):
+
+* **Lockup expirations / insider selling** accelerate vs remain contained.
+* This can pressure price via supply, signal sentiment, and change float/liquidity dynamics.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+34. You are a strict stock-impact classifier.
+
+Event brief (Defense AI; user-provided; no external verification):
+
+* DoD rolls out **GenAI.mil** to roughly **3 million** personnel.
+* This can drive demand for gov cloud, security, integration, training, and vendor ecosystems.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+35. You are a strict stock-impact classifier.
+
+Event brief (Gov tech adoption; user-provided; no external verification):
+
+* Government adoption of **commercial LLM tools** accelerates vs slows due to policy/security concerns.
+* This affects procurement pipelines, compliance requirements, and addressable market for vendors.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+36. You are a strict stock-impact classifier.
+
+Event brief (Mega capex; user-provided; no external verification):
+
+* “**Stargate-scale**” AI data center investment headlines (around **$500B**) drive a capex boom vs prove aspirational.
+* This influences expectations for multi-year demand across compute, power, construction, and real assets.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+37. You are a strict stock-impact classifier.
+
+Event brief (AI assurance; user-provided; no external verification):
+
+* An **AI assurance/benchmarking push** expands (e.g., NIST guidance + MITRE-style security efforts).
+* This can increase demand for testing, validation, governance tooling, and security services.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+38. You are a strict stock-impact classifier.
+
+Event brief (Cyber program risk; user-provided; no external verification):
+
+* CISA’s **PRNI** early ransomware warning program is disrupted (e.g., key staff departure) vs strengthened.
+* This can alter threat visibility, incident response outcomes, and vendor demand dynamics.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+39. You are a strict stock-impact classifier.
+
+Event brief (Threat environment; user-provided; no external verification):
+
+* **Ransomware incident frequency/severity** rises vs falls.
+* This affects cyber spend urgency, operational disruptions, insurance costs, and downtime risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+40. You are a strict stock-impact classifier.
+
+Event brief (China-nexus cyber; user-provided; no external verification):
+
+* **Brickstorm / China-nexus** malware campaigns target VMware/vCenter environments.
+* This may increase security spend, raise outage risk, and impact vendors tied to virtualization/security.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+41. You are a strict stock-impact classifier.
+
+Event brief (Offense vs defense; user-provided; no external verification):
+
+* Demand rises for cyber defense built for “**AI vs AI**” (agentic attacks) vs adoption lags.
+* This can shift budgets toward automation, MDR, identity, endpoint, and threat intel.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+42. You are a strict stock-impact classifier.
+
+Event brief (Regulation; user-provided; no external verification):
+
+* **Critical infrastructure cybersecurity regulation/compliance** tightens vs stays permissive.
+* This can force upgrades and spending, but also raises liability, audit, and implementation costs.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+43. You are a strict stock-impact classifier.
+
+Event brief (NATO spending; user-provided; no external verification):
+
+* NATO moves toward a **5% of GDP defense-spend framework** vs delays/partial adoption.
+* This can expand procurement for platforms, munitions, services, and supply chains.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+44. You are a strict stock-impact classifier.
+
+Event brief (EU defense; user-provided; no external verification):
+
+* The EU advances a large **rearmament package** (headline total cited around **$843B**) vs slows.
+* This can shift orders, capacity utilization, and pricing power in defense/industrial supply chains.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+45. You are a strict stock-impact classifier.
+
+Event brief (Indo-Pacific; user-provided; no external verification):
+
+* **Indo-Pacific tensions** rise vs ease due to China actions or regional flashpoints.
+* This impacts defense demand, supply chain security, shipping risk, and broad risk sentiment.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+46. You are a strict stock-impact classifier.
+
+Event brief (PLA modernization; user-provided; no external verification):
+
+* China accelerates **aircraft carrier and missile modernization** vs moderates.
+* This can drive allied deterrence spending, ISR needs, and munitions/intercept demand.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+47. You are a strict stock-impact classifier.
+
+Event brief (Munitions; user-provided; no external verification):
+
+* **Munitions capacity expansion / allied rearmament** accelerates vs hits bottlenecks.
+* This changes multi-year order visibility, margin potential, and supply chain constraints.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+48. You are a strict stock-impact classifier.
+
+Event brief (Naval industrial base; user-provided; no external verification):
+
+* **Shipbuilding / shipyard modernization** programs expand (headline amounts cited around **$20B SIOP**) vs slow.
+* This boosts demand for steel, components, labor, and services tied to naval construction/repair.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+49. You are a strict stock-impact classifier.
+
+Event brief (Autonomy; user-provided; no external verification):
+
+* **Unmanned systems adoption** accelerates (USVs, drone wingmen, Joint Fires Network themes) vs slows.
+* This shifts demand toward autonomy software, sensors, comms, and low-cost attritable hardware.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+50. You are a strict stock-impact classifier.
+
+Event brief (Space launch; user-provided; no external verification):
+
+* **Blue Origin competition** and **NSSL certification timelines** accelerate vs slip.
+* This affects launch cadence, contract awards, pricing power, and supplier demand across the space stack.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+51. You are a strict stock-impact classifier.
+
+Event brief (Aircraft orders; user-provided; no external verification):
+
+* Air China orders **60 Airbus A320neo-family** aircraft (headline value cited around **$9.53B**).
+* This can lift airframe/engine demand and tighten supplier capacity, affecting margins and lead times.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+52. You are a strict stock-impact classifier.
+
+Event brief (Aerospace ops; user-provided; no external verification):
+
+* Commercial aerospace faces **supply chain constraints / quality issues** that worsen vs improve.
+* This impacts delivery volumes, working capital, warranty costs, and aftermarket demand.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+53. You are a strict stock-impact classifier.
+
+Event brief (EV leader signal; user-provided; no external verification):
+
+* Tesla deliveries show a continued **downtrend** (e.g., around **1.6M** estimate; second annual decline) vs rebound.
+* This can shift EV sentiment, pricing, supplier orders, and competitive dynamics.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+54. You are a strict stock-impact classifier.
+
+Event brief (EV demand; user-provided; no external verification):
+
+* **EV demand** is soft despite incentives, and **pricing pressure** increases vs demand strengthens.
+* This affects volumes, margins, battery supply chain, and charging/utilities capex timing.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+55. You are a strict stock-impact classifier.
+
+Event brief (Healthcare pricing; user-provided; no external verification):
+
+* Cancer drug pricing inflation remains high (headline medians cited around **$25k/month**) and “evidence gap” scrutiny rises.
+* This can increase payer pushback, policy pressure, and demand for alternatives/adjunct care.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+56. You are a strict stock-impact classifier.
+
+Event brief (Drug policy; user-provided; no external verification):
+
+* **Drug-pricing policy risk** rises (payment caps, reimbursement changes, ACA subsidy changes) vs eases.
+* This affects net pricing, volumes, formulary access, and innovation incentives.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+57. You are a strict stock-impact classifier.
+
+Event brief (Retail real estate; user-provided; no external verification):
+
+* A large **J.C. Penney store real-estate sale** fails (headline: **119 stores / ~$947M deal off**) vs gets restructured/closed.
+* This impacts mall traffic, anchor risk, landlord negotiations, and retail liquidation dynamics.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+58. You are a strict stock-impact classifier.
+
+Event brief (CRE pricing; user-provided; no external verification):
+
+* **Mall/retail real estate liquidity** worsens and **cap rates** widen vs liquidity returns and cap rates compress.
+* This affects REIT NAVs, refinancing, redevelopment feasibility, and tenant leverage.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+59. You are a strict stock-impact classifier.
+
+Event brief (Tenant risk; user-provided; no external verification):
+
+* **Department store tenant health** improves vs deteriorates (closures, distress, lease renegotiations).
+* This affects mall traffic, co-tenancy clauses, rent collections, and redevelopment capex.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+60. You are a strict stock-impact classifier.
+
+Event brief (Jewelry retail; user-provided; no external verification):
+
+* Signet/Zales rolls out a new store concept (“**The Edit**”) with potential mix/traffic benefits vs limited impact.
+* This may influence comps, conversion, and brand perception in mid-to-premium jewelry.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+61. You are a strict stock-impact classifier.
+
+Event brief (Discretionary spend; user-provided; no external verification):
+
+* **Jewelry discretionary spend and gifting trends** strengthen vs weaken.
+* This affects mix, promotional intensity, credit usage, and inventory risk in discretionary retail.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+62. You are a strict stock-impact classifier.
+
+Event brief (Home improvement logistics; user-provided; no external verification):
+
+* Home Depot improves delivery speed (headline: **55% same/next-day**) and expands distribution vs stalls.
+* This can improve conversion, market share, and cost-to-serve if execution holds.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+63. You are a strict stock-impact classifier.
+
+Event brief (Supply chain tech; user-provided; no external verification):
+
+* Retailers scale “**ship from best location**” optimization algorithms vs execution is uneven.
+* This can lower shipping cost, raise in-stock, and reduce markdowns if inventory is accurate.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+64. You are a strict stock-impact classifier.
+
+Event brief (Tariffs + retail; user-provided; no external verification):
+
+* **Tariff-related pressures** increase on retail and building materials vs ease.
+* This drives price increases, demand elasticity, product substitution, and margin risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+65. You are a strict stock-impact classifier.
+
+Event brief (Inventory cleanup; user-provided; no external verification):
+
+* Duluth Trading pursues inventory rightsizing (headline: **-17% YoY**; **SKU cuts >20%** planned) vs misses.
+* This can improve cash flow/margins if demand holds, or hurt sales if cuts are too deep.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+66. You are a strict stock-impact classifier.
+
+Event brief (Merch discipline; user-provided; no external verification):
+
+* **Inventory turns / markdown management** improves vs deteriorates.
+* This changes gross margin, cash conversion cycle, and promotional intensity.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+67. You are a strict stock-impact classifier.
+
+Event brief (Parcel labor; user-provided; no external verification):
+
+* Canada Post labor contract terms rise (headline: **6.5% year 1**, **3% year 2**, later CPI-linked) vs lower.
+* This can raise shipping costs and surcharge behavior across cross-border and domestic parcel networks.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+68. You are a strict stock-impact classifier.
+
+Event brief (Logistics reliability; user-provided; no external verification):
+
+* **Parcel network reliability** improves vs faces strike/lockout risk and disruptions.
+* This affects delivery times, refunds/chargebacks, customer satisfaction, and cost-to-serve.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+69. You are a strict stock-impact classifier.
+
+Event brief (Future semi tariffs; user-provided; no external verification):
+
+* Planned U.S. **semiconductor tariffs on China** begin **June 23, 2027**, stacking on existing levies (headline: +50%).
+* This can drive build-ahead, rerouting, pricing changes, and policy risk premia.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+70. You are a strict stock-impact classifier.
+
+Event brief (Trade probes; user-provided; no external verification):
+
+* **Section 301 / Section 232** trade probe risk increases vs resolves.
+* This can shift tariffs/quotas, alter sourcing decisions, and raise uncertainty for capex and pricing.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+71. You are a strict stock-impact classifier.
+
+Event brief (Semi logistics; user-provided; no external verification):
+
+* Semiconductor supply chains **re-route** and firms **build inventory ahead** of policy changes vs stay lean.
+* This affects near-term volumes, pricing, working capital, and later digestion risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+72. You are a strict stock-impact classifier.
+
+Event brief (Local signal; user-provided; no external verification):
+
+* A micro signal suggests **local discretionary demand is weak** (e.g., NYE no cover, $5 drinks, low turnout).
+* This may indicate softness in nightlife/experiences and a shift toward at-home substitution.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+73. You are a strict stock-impact classifier.
+
+Event brief (Experience vs at-home; user-provided; no external verification):
+
+* **Experience-spend softness** persists vs rebounds; consumers substitute toward at-home entertainment/value options.
+* This shifts demand across travel, dining, retail categories, and ad/media mix.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+74. You are a strict stock-impact classifier.
+
+Event brief (Fed expectations; user-provided; no external verification):
+
+* The probability of **further Fed cuts** rises vs falls based on minutes/projections.
+* This affects discount rates, housing/auto affordability, and cyclical vs defensive leadership.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+75. You are a strict stock-impact classifier.
+
+Event brief (Institutional credibility; user-provided; no external verification):
+
+* Concerns rise about **Fed credibility / Fed independence** vs concerns fade.
+* This can increase rate volatility, inflation risk premia, and uncertainty discounts on long-duration assets.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+76. You are a strict stock-impact classifier.
+
+Event brief (Data trust; user-provided; no external verification):
+
+* Concerns rise about **government data quality** vs trust improves.
+* This can raise macro uncertainty, widen forecast ranges, and change risk-taking and hedging behavior.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+77. You are a strict stock-impact classifier.
+
+Event brief (Household squeeze; user-provided; no external verification):
+
+* An **affordability crisis** deepens (housing + essentials pressure) vs eases.
+* This shifts mix to value retailers, pressures discretionary categories, and raises delinquencies/credit stress.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+78. You are a strict stock-impact classifier.
+
+Event brief (Metals flows; user-provided; no external verification):
+
+* Precious-metals see risk-on/risk-off flow swings (e.g., “silver plunges” narrative) vs steady demand.
+* This affects miners, refiners, industrial users, and sentiment indicators tied to inflation/volatility.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+79. You are a strict stock-impact classifier.
+
+Event brief (Commodity volatility; user-provided; no external verification):
+
+* Commodity volatility (metals/energy) increases due to “global instability” vs normalizes.
+* This changes hedging costs, margins for producers/consumers, and capex confidence.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+80. You are a strict stock-impact classifier.
+
+Event brief (Hidden slack; user-provided; no external verification):
+
+* “Hidden slack” labor signals rise (e.g., more people searching informally for jobs) vs tighten.
+* This can reduce wage growth, soften demand, and alter hiring/retention costs depending on industry.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+ 
+ 81. You are a strict stock-impact classifier.
+
+Event brief (Services discretionary; user-provided; no external verification):
+
+* Signs that **bars/restaurants/services** are not filling peak periods (e.g., weak NYE turnout) persist vs reverse.
+* This implies a discretionary pullback in services, potentially shifting spend to at-home/value categories.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock:
+
+* Output Up if meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+82. You are a strict stock-impact classifier.
+
+Event brief (Price sensitivity; user-provided; no external verification):
+
+* Consumers become **more price-sensitive** (trade-down, smaller baskets, deal-seeking) vs loosen up.
+* This can pressure premium brands and benefit value retailers, private label, and discounters.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+83. You are a strict stock-impact classifier.
+
+Event brief (Power demand; user-provided; no external verification):
+
+* **AI data-center power demand** grows faster than utilities can connect load; **interconnection constraints** persist vs ease.
+* This can delay capacity additions, shift demand to power equipment, and raise hosting costs.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+84. You are a strict stock-impact classifier.
+
+Event brief (Cooling; user-provided; no external verification):
+
+* **Data-center cooling / thermal management buildouts** accelerate vs slow.
+* This raises demand for HVAC, liquid cooling, heat exchangers, pumps, controls, and specialist services.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+85. You are a strict stock-impact classifier.
+
+Event brief (Permitting/land; user-provided; no external verification):
+
+* Data-center **land availability, permitting, and construction timelines** lengthen vs shorten.
+* This affects project schedules, cost inflation, and developer/operator revenue timing.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+86. You are a strict stock-impact classifier.
+
+Event brief (GPU cycles; user-provided; no external verification):
+
+* **GPU supply cycles** swing: lead times normalize vs remain tight.
+* This changes pricing power for suppliers, delivery timing for buyers, and the pace of AI buildout.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+87. You are a strict stock-impact classifier.
+
+Event brief (Networking bottlenecks; user-provided; no external verification):
+
+* AI networking/interconnect bottlenecks persist (fiber, switches, optics) vs ease.
+* This can delay deployments, shift spend to connectivity vendors, and change margin dynamics in the stack.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+88. You are a strict stock-impact classifier.
+
+Event brief (Inference vs training; user-provided; no external verification):
+
+* The AI mix shifts toward **inference** vs remains training-heavy (or vice versa).
+* This changes demand for GPUs vs CPUs, memory, networking patterns, edge deployment, and software spend.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+89. You are a strict stock-impact classifier.
+
+Event brief (Gov AI institutionalization; user-provided; no external verification):
+
+* AI becomes institutionalized inside government via org changes (e.g., Pentagon structures) vs remains ad-hoc.
+* This increases procurement scale, standards, and integration work, but can raise compliance/security hurdles.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+90. You are a strict stock-impact classifier.
+
+Event brief (Procurement friction; user-provided; no external verification):
+
+* Government procurement friction increases (milestones, protests, audits) vs smooths from R&D to “program of record.”
+* This affects revenue timing, win rates, and backlog conversion for vendors.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+91. You are a strict stock-impact classifier.
+
+Event brief (AI-generated intel normalization; user-provided; no external verification):
+
+* AI-generated intel products become normalized (“no human hands” workflows) vs face pushback.
+* This increases demand for compute, data pipelines, model ops, and verification, but raises liability/accuracy scrutiny.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+92. You are a strict stock-impact classifier.
+
+Event brief (AI reliability; user-provided; no external verification):
+
+* AI error rates / reliability risk in mission planning remain elevated vs materially improve.
+* This may slow adoption, increase spending on assurance/testing, and raise reputational/regulatory risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+93. You are a strict stock-impact classifier.
+
+Event brief (Single point of failure; user-provided; no external verification):
+
+* Cyber “single point of failure” risk increases in critical programs (e.g., key-person dependency like PRNI) vs decreases.
+* This can raise incident severity risk and increase demand for resilience, redundancy, and managed services.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+94. You are a strict stock-impact classifier.
+
+Event brief (Trust networks; user-provided; no external verification):
+
+* Private-sector participation in **trust networks** (tip sharing with government) expands vs contracts.
+* This can improve threat intel effectiveness and boost platforms that intermediate sharing, but raises compliance burdens.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+95. You are a strict stock-impact classifier.
+
+Event brief (Stealth malware; user-provided; no external verification):
+
+* Encrypted WebSocket C2 and stealth malware techniques become more common vs less effective.
+* This increases detection difficulty and can drive demand for endpoint/network detection, log analytics, and response services.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+96. You are a strict stock-impact classifier.
+
+Event brief (Edge exploitation; user-provided; no external verification):
+
+* Edge-device exploitation of internet-facing devices increases vs declines.
+* This raises spending on patching, managed security, and device hardening, while increasing outage risk for exposed operators.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+97. You are a strict stock-impact classifier.
+
+Event brief (Control-plane risk; user-provided; no external verification):
+
+* VMware/vCenter control-plane compromise risk rises vs falls due to improved security posture.
+* This can drive urgency for segmentation, identity hardening, detection tooling, and potential platform migration.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+98. You are a strict stock-impact classifier.
+
+Event brief (Patch cadence; user-provided; no external verification):
+
+* Patch cadence/vulnerability management improves (faster rollouts) vs worsens (longer exposure windows).
+* This changes breach risk, downtime probability, and demand for security automation and managed services.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+99. You are a strict stock-impact classifier.
+
+Event brief (Export controls; user-provided; no external verification):
+
+* US–China tech restrictions tighten (export controls on AI/semis) vs ease or carve-outs expand.
+* This affects chip demand, pricing, rerouting, compliance costs, and retaliation risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+100. You are a strict stock-impact classifier.
+
+Event brief (Trade headlines; user-provided; no external verification):
+
+* “Trade truce” headlines emerge vs renewed tariff actions dominate.
+* This shifts risk premia and sourcing confidence; impacts cyclicals, import-heavy retailers, and global manufacturers.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+101. You are a strict stock-impact classifier.
+
+Event brief (Tariff stacking; user-provided; no external verification):
+
+* New tariffs stack on existing levies on a key input category, raising the effective total duty rate.
+* This pressures margins unless passed through, and can force sourcing changes and demand destruction.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+102. You are a strict stock-impact classifier.
+
+Event brief (Budget timing; user-provided; no external verification):
+
+* Defense budgets become volatile and appropriations are delayed (CRs, late bills) vs timely/steady funding.
+* This affects contract awards timing, backlog conversion, and working capital for defense-linked suppliers.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+103. You are a strict stock-impact classifier.
+
+Event brief (Funding injection; user-provided; no external verification):
+
+* A reconciliation-style defense funding injection boosts near-term outlays vs does not materialize.
+* This can accelerate procurement, sustain capacity expansion, and improve revenue visibility for suppliers.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+104. You are a strict stock-impact classifier.
+
+Event brief (Industrial base constraints; user-provided; no external verification):
+
+* Industrial-base constraints persist (munitions, shipyards, aerospace) vs ease.
+* This can cap volumes but increase pricing power; raises delivery risk and working-capital needs.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+105. You are a strict stock-impact classifier.
+
+Event brief (Fleet availability; user-provided; no external verification):
+
+* Ship maintenance backlogs worsen vs improve, changing readiness and sustainment spend.
+* This can increase depot/repair demand but delay new build schedules and raise cost overruns.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+106. You are a strict stock-impact classifier.
+
+Event brief (Unmanned scaling; user-provided; no external verification):
+
+* Unmanned systems scale quickly (USVs, drones, CCA “wingmen”) vs adoption slows.
+* This reallocates budgets toward autonomy, sensors, comms, software, and low-cost production lines.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+107. You are a strict stock-impact classifier.
+
+Event brief (Launch certification; user-provided; no external verification):
+
+* Space launch certification timelines (NSSL Phase 3 Lane 2) accelerate vs slip.
+* This affects contract eligibility, launch cadence, and supplier revenue timing.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+108. You are a strict stock-impact classifier.
+
+Event brief (Backlog visibility; user-provided; no external verification):
+
+* Commercial aerospace delivery windows (2028–2032) remain strong with clear backlog visibility vs soften or get pushed out.
+* This affects multi-year production rates, supplier capex confidence, and aftermarket expectations.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+109. You are a strict stock-impact classifier.
+
+Event brief (Quality holds; user-provided; no external verification):
+
+* Aircraft software glitches / quality holds increase vs are resolved.
+* This impacts delivery timing, rework costs, regulator scrutiny, and airline capacity planning.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+110. You are a strict stock-impact classifier.
+
+Event brief (Liquidation pressure; user-provided; no external verification):
+
+* Retail real-estate liquidation pressure rises due to trust deadlines/urgency vs eases.
+* This can depress asset prices, increase vacancy, and accelerate store closures or redevelopments.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+111. You are a strict stock-impact classifier.
+
+Event brief (Structure optionality; user-provided; no external verification):
+
+* Retail property owners pursue REIT conversion optionality vs outright asset sales, changing tax/valuation dynamics.
+* This can affect capital access, dividend policy, and redevelopment capacity.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+112. You are a strict stock-impact classifier.
+
+Event brief (Anchor-tenant uncertainty; user-provided; no external verification):
+
+* Mall owner exposure to anchor-tenant uncertainty increases (closures/downsizing) vs stabilizes.
+* This affects traffic, co-tenancy clauses, rent levels, and redevelopment spend.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+113. You are a strict stock-impact classifier.
+
+Event brief (Omnichannel moat; user-provided; no external verification):
+
+* Same/next-day delivery share rises materially (delivery speed as a moat) vs becomes table stakes/uneconomic.
+* This can lift conversion and share but may pressure margins via last-mile cost.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+114. You are a strict stock-impact classifier.
+
+Event brief (Routing optimization; user-provided; no external verification):
+
+* “Ship-from-best-location” routing/allocation optimization improves vs degrades due to inventory accuracy issues.
+* This changes shipping cost, split shipments, in-stock rates, and markdown risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+115. You are a strict stock-impact classifier.
+
+Event brief (Big-and-bulky last mile; user-provided; no external verification):
+
+* Big-and-bulky last-mile capacity improves (flatbed networks, relay methods) vs tightens.
+* This affects delivery cost, damage rates, and conversion for furniture/appliances/home improvement.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+116. You are a strict stock-impact classifier.
+
+Event brief (Inventory discipline; user-provided; no external verification):
+
+* Inventory discipline improves (turns up, receipts controlled, SKUs reduced) vs loosens.
+* This improves cash efficiency and margin stability but may risk stock-outs if over-tightened.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+117. You are a strict stock-impact classifier.
+
+Event brief (In-stock & conversion; user-provided; no external verification):
+
+* In-stock rate improves meaningfully (bps gains) vs deteriorates.
+* This affects conversion, market share, substitution, and customer satisfaction.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+118. You are a strict stock-impact classifier.
+
+Event brief (Warehouse automation; user-provided; no external verification):
+
+* A higher share of units ships from automated fulfillment centers vs automation utilization stalls.
+* This can lower unit costs and improve speed, but may require higher capex and execution risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+119. You are a strict stock-impact classifier.
+
+Event brief (Post–de minimis friction; user-provided; no external verification):
+
+* Cross-border low-value parcel friction increases after de minimis changes, raising delivery times/costs.
+* This can reduce ultra-low-cost import competition but also raises costs for import-reliant sellers.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+120. You are a strict stock-impact classifier.
+
+Event brief (Enforcement intensity; user-provided; no external verification):
+
+* Customs enforcement intensity rises (seizures up), changing counterfeit/illicit competition dynamics.
+* This may benefit compliant brands/retailers while increasing compliance and delay risk for importers.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+121. You are a strict stock-impact classifier.
+
+Event brief (Effective tax; user-provided; no external verification):
+
+* Duty revenue capture implies a higher effective tax on low-value imports vs exemptions persist.
+* This changes pricing, marketplace competition, and gross margin math for import-heavy categories.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+122. You are a strict stock-impact classifier.
+
+Event brief (Labor peace; user-provided; no external verification):
+
+* Logistics networks see labor peace (ratification/no-strike windows) vs disruption (strike/lockout risk).
+* This affects shipping costs, reliability, surcharges, and working capital for shippers.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+123. You are a strict stock-impact classifier.
+
+Event brief (Wage escalators; user-provided; no external verification):
+
+* CPI-indexed wage escalators embed inflation pass-through into logistics labor costs vs fixed/low escalators.
+* This can keep cost inflation persistent for transport/parcel operators and their customers.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+124. You are a strict stock-impact classifier.
+
+Event brief (Weekend delivery; user-provided; no external verification):
+
+* Weekend delivery models expand (more days, higher coverage) vs pull back due to unit economics.
+* This changes delivery speed, labor cost structure, and competitive dynamics in e-commerce/parcel.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+125. You are a strict stock-impact classifier.
+
+Event brief (IPO cycle; user-provided; no external verification):
+
+* IPO “billionaire minting” cycles return with large first-day pops, followed by post-IPO drawdowns vs disciplined pricing.
+* This affects sentiment/liquidity for growth equities and peers used as comps.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+126. You are a strict stock-impact classifier.
+
+Event brief (Deal tree EV; user-provided; no external verification):
+
+* Breakup-fee risk rises in deal trees (termination costs become more likely) vs deal certainty improves.
+* This impacts expected value of outcomes for acquirers/targets and can alter sector sentiment.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+127. You are a strict stock-impact classifier.
+
+Event brief (Financing constraints; user-provided; no external verification):
+
+* Deal financing becomes constrained (spreads wide, leverage limited) vs eases.
+* This affects M&A probability, buybacks, PE activity, and valuation support.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+128. You are a strict stock-impact classifier.
+
+Event brief (Bid pressure; user-provided; no external verification):
+
+* Shareholder pressure increases for a higher bid price in takeovers vs acceptance rises.
+* This can raise deal premiums, delay closings, and increase termination probability.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+129. You are a strict stock-impact classifier.
+
+Event brief (Next hype cycle; user-provided; no external verification):
+
+* Quantum-computing “next hype cycle” narratives accelerate vs cool.
+* This can lift/speculate on exposed names via multiple expansion, despite limited near-term fundamentals.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+130. You are a strict stock-impact classifier.
+
+Event brief (Reserve currency debate; user-provided; no external verification):
+
+* “Dollar’s exorbitant privilege” / reserve-currency debate intensifies vs fades.
+* This can affect USD risk premia, long rates, gold/commodities sentiment, and global risk appetite.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+131. You are a strict stock-impact classifier.
+
+Event brief (Weather shock; user-provided; no external verification):
+
+* Weather shock events (bomb-cyclone, power outages) disrupt supply chains and operations vs calm conditions.
+* This affects utilities, insurers, repair/rebuild demand, retail inventory, and logistics reliability.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+132. You are a strict stock-impact classifier.
+
+Event brief (Grid hardening; user-provided; no external verification):
+
+* Power reliability risk rises and grid hardening spend accelerates vs slows.
+* This increases demand for transformers, switchgear, lines, backup power, and utility services.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+133. You are a strict stock-impact classifier.
+
+Event brief (Freight tightness; user-provided; no external verification):
+
+* Freight market tightness increases (load-to-truck ratios / spot rates rise) vs loosens.
+* This affects logistics costs for shippers and pricing/power for carriers, plus inventory timing.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+134. You are a strict stock-impact classifier.
+
+Event brief (Port congestion; user-provided; no external verification):
+
+* Port congestion and ocean freight rates spike vs normalize.
+* This affects lead times, inventory buffers, landed cost, and on-shelf availability for importers.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+135. You are a strict stock-impact classifier.
+
+Event brief (Inventory-to-sales; user-provided; no external verification):
+
+* The inventory-to-sales ratio normalizes (less excess) vs rises again (more excess).
+* This affects pricing/markdowns, production schedules, and margin cyclicality.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+136. You are a strict stock-impact classifier.
+
+Event brief (Tariff mitigation; user-provided; no external verification):
+
+* Companies increasingly cite trade/tariff mitigation tactics (sourcing shifts, pricing, product redesign) vs struggle to mitigate.
+* This can protect margins but may raise complexity and transition costs.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+137. You are a strict stock-impact classifier.
+
+Event brief (Promotion intensity; user-provided; no external verification):
+
+* Markdown discipline improves (fewer promotions) vs promotional intensity rises (price wars).
+* This affects gross margin, traffic, inventory risk, and brand equity.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this factor on the stock.
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.

@@ -1,0 +1,21 @@
+"""
+LMAgent Core Dependencies
+
+Install with: pip install -r requirements.txt
+
+For development, also install: pip install -r requirements-dev.txt
+"""
+
+# Core (always required)
+selenium>=4.15.0
+webdriver-manager>=4.0.0
+
+# Content Extraction (install at least one)
+trafilatura>=1.6.0      # Best for news articles
+newspaper3k>=0.2.8      # Alternative extractor
+readability-lxml>=0.8.1 # Mozilla's algorithm
+lxml>=4.9.0             # Required by extractors
+beautifulsoup4>=4.12.0  # Fallback extraction
+
+# Optional but recommended
+# PyPDF2>=3.0.0         # For PDF support in gmail module

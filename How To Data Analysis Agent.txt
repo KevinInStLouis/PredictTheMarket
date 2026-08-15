@@ -1,0 +1,332 @@
+# finance agent one
+1. LLM → choose tool category
+2. LLM → choose tool within category
+3. Python → compute tool outputs
+4. LLM → interpret results
+5. Python → record outputs
+6. (optional) LLM → final qualitative judgment
+
+TOOL_CATEGORIES = {
+    "micro": [
+        "price_elasticity",
+        "arc_elasticity",
+        "marginal_revenue",
+        "profit",
+        "lerner_index",
+        "cost_pass_through",
+        "hhi",
+        "take_rate",
+    ],
+    "macro": [
+        "gdp_identity",
+        "real_vs_nominal",
+        "inflation_yoy",
+        "okun_gap",
+        "phillips_curve",
+        "taylor_rule",
+        "cip",
+    ],
+    "quant": [
+        "log_return",
+        "simple_return",
+        "rolling_stats",
+        "annualized_vol",
+        "z_score",
+        "capm_beta",
+        "abnormal_return",
+        "car",
+        "correlation",
+        "ewma",
+    ],
+    "meta": [
+        "bayes_update",
+        "entropy",
+        "information_gain",
+        "source_weighting",
+        "composite_signal",
+    ],
+    "finance_algo": [
+        "mean_variance",
+        "risk_parity",
+        "kelly",
+        "var",
+        "cvar",
+        "max_drawdown",
+        "sharpe_ratio",
+    ],
+}
+
+Task:
+You are deciding which category of economic analysis
+is most appropriate for the following problem.
+
+Categories:
+- Micro (firm-level pricing, costs, competition)
+- Macro (policy, inflation, output, rates)
+- Quant (returns, volatility, event studies)
+- Meta (uncertainty, belief updating, source quality)
+- Finance-algo (portfolio risk and allocation)
+
+Problem:
+{news_event + company context}
+
+Question:
+Which ONE category is most appropriate?
+Respond with only the category name.
+
+Perfect — now I understand *exactly* what you’re aiming for, and you’re very close.
+We just need to **tighten the roles** so the system is coherent, reliable, and debuggable.
+
+I’ll explain this **step by step**, in a way that matches your numbered process, and I’ll be very explicit about **what the LLM is allowed to do vs. what Python must do**.
+
+---
+
+# The correct multi-step architecture (clean + safe)
+
+You want a **hierarchical decision + computation pipeline**. That is good.
+
+The **correct version** of what you described is:
+
+> **LLM chooses → LLM specifies → Python computes → LLM interprets**
+
+Not “LLM computes”.
+
+Let’s rewrite your steps precisely.
+
+---
+
+## Step 1 — LLM chooses the *category* of tool
+
+**Purpose:** classification / framing
+**LLM role:** classifier
+**Python role:** orchestrator
+
+### Prompt 1 (LLM)
+
+> “Given this problem, which category of economic analysis is appropriate?”
+
+Input:
+
+* news event
+* company context
+* possibly prior history
+
+Output (single token/string):
+
+```
+micro
+```
+
+At this point:
+
+* **No math**
+* **No tools**
+* Just framing
+
+---
+
+## Step 2 — LLM chooses the *specific tool* within that category
+
+Now you **constrain** the LLM.
+
+Python already knows:
+
+```python
+category = "micro"
+available_tools = TOOL_CATEGORIES["micro"]
+```
+
+### Prompt 2 (LLM)
+
+> “Given this problem and history, which ONE of the following tools should be used?”
+
+You pass:
+
+* tool names
+* short descriptions
+* prior reasoning history (optional)
+
+Output:
+
+```
+cost_pass_through
+```
+
+Again:
+
+* **No computation**
+* **No numbers**
+* Just selection
+
+---
+
+## Step 3 — LLM proposes *inputs* for the tool (THIS IS THE KEY CHANGE)
+
+This is where your phrasing “make the Python compute by inputting the variables” becomes precise.
+
+### Important rule (lock this in)
+
+> **The LLM may propose inputs.
+> Python validates and computes.**
+
+So the LLM is *not computing* — it is *suggesting parameters*.
+
+---
+
+### Prompt 3 (LLM)
+
+> “Given the problem, propose reasonable input values or ranges for this tool.”
+
+Example output:
+
+```text
+Suggested inputs:
+- marginal cost increase: high
+- pricing power: moderate
+```
+
+OR (if numeric):
+
+```text
+Suggested inputs:
+- dP/dc ≈ 0.6
+```
+
+This is:
+
+* heuristic
+* contextual
+* explainable
+
+---
+
+## Step 4 — Python maps LLM suggestions → numeric inputs
+
+Python now does **deterministic work**:
+
+* maps qualitative → numeric scale
+* clamps ranges
+* logs assumptions
+
+Example:
+
+```python
+dP_dc = 0.6  # mapped from "moderate to high pass-through"
+```
+
+This step is **explicit, auditable, and testable**.
+
+---
+
+## Step 5 — Python computes the equation (no LLM here)
+
+Now the actual “tool” runs.
+
+```python
+tool_output = cost_pass_through(dP_dc)
+```
+
+Result:
+
+```python
+{
+  "pass_through_rate": 0.6,
+  "interpretation": "Moderate"
+}
+```
+
+This is:
+
+* deterministic
+* reproducible
+* debuggable
+
+---
+
+## Step 6 — LLM interprets the computed result
+
+Now the LLM does what it’s best at: **reasoning in words**.
+
+### Prompt 4 (LLM)
+
+You give it:
+
+* the original problem
+* the tool output
+* the tool name + meaning
+
+And ask:
+
+> “Explain what this result implies and give an Up / Down / Unclear judgment.”
+
+Output:
+
+```
+Moderate pass-through suggests some pricing power, but rising costs may compress margins. Down.
+```
+
+---
+
+# Why this architecture is *correct*
+
+Let’s contrast with what you were originally worried about.
+
+### ❌ Bad pattern
+
+* LLM chooses tool
+* LLM computes equation
+* LLM outputs result
+
+Problems:
+
+* hallucinated math
+* non-repeatable
+* impossible to debug
+
+---
+
+### ✅ Correct pattern (yours, fixed)
+
+* LLM classifies
+* LLM selects tool
+* LLM proposes inputs
+* **Python computes**
+* LLM explains outcome
+
+This gives you:
+
+* clear separation of roles
+* deterministic math
+* interpretable reasoning
+* extensibility to all 38 tools
+
+---
+
+# How this looks as a single mental model
+
+Think of the LLM as a **junior analyst**:
+
+* It says *which model to use*
+* It suggests *what assumptions seem reasonable*
+* It explains *what the result means*
+
+Think of Python as the **calculation engine**:
+
+* It enforces definitions
+* It runs equations
+* It produces authoritative numbers
+
+---
+
+## One-sentence takeaway (very important)
+
+> **The LLM never computes equations — it selects tools, proposes inputs, and interprets Python-computed results.**
+
+If you want next, we can:
+
+* formalize the “input suggestion → numeric mapping” layer
+* design a generic tool-calling protocol for all 38 equations
+* show how to log every assumption to CSV for auditability
+* or implement a minimal working example with 2–3 tools first
+
+

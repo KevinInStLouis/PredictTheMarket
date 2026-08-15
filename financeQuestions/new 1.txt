@@ -1,0 +1,1889 @@
+{
+  "meta": {
+    "source": "User-provided Bloomberg-style briefing excerpt",
+    "scope": "Extracted facts + quant-ready features for economic, markets, and event studies",
+    "time_references_in_text": [
+      "October 2022 (S&P 500 low reference)",
+      "2022 (Citi Russia wind-down decision after full-scale Ukraine invasion)",
+      "Earlier in December (Switch acquisition discussions reported)",
+      "Next year / 2026 (forward-looking market rally predictions)"
+    ]
+  },
+  "macro_regime": {
+    "key_headwinds_named": [
+      "rising unemployment",
+      "sticky inflation",
+      "trade wars",
+      "affordability crisis",
+      "fears about Fed independence",
+      "fears about government data reliability",
+      "AI bubble risk"
+    ],
+    "labor_market_fact": {
+      "unemployment_rate_percent": 4.6,
+      "anecdotal_signal": "People using dating apps to find a job (potential weak labor-market/underemployment proxy)"
+    }
+  },
+  "equities_us": {
+    "market_narrative": {
+      "claim": "Major banks and boutique investment shops predict a US stock market rally in 2026.",
+      "streak_implication_if_true": {
+        "would_be_consecutive_up_years": 4,
+        "would_be_longest_winning_streak_in_nearly_two_decades": true,
+        "comparison": "Would be longest stretch of annual gains since the lead-up to the global financial crisis (as stated)."
+      }
+    },
+    "performance_fact": {
+      "index": "S&P 500",
+      "since_low_date": "October 2022",
+      "percent_change_since_low_approx": 90
+    },
+    "positioning_and_concentration": {
+      "factor": "Market heavily influenced by the 'Magnificent 7' concentration",
+      "risk_note": "Equity outcomes potentially less sensitive to macro warning signs unless a major 'pop' event occurs (as framed)."
+    },
+    "quote_fact": {
+      "speaker": "Ed Yardeni",
+      "role_descriptor": "veteran market strategist; longtime bull",
+      "quote_gist": "Pessimists have been wrong for so long that people are tired of it (sentiment/positioning indicator)."
+    }
+  },
+  "rates_inflation_policy": {
+    "policy_risks_named": [
+      "Fed independence concerns",
+      "government data credibility concerns"
+    ],
+    "quant_features_suggested": [
+      "Fed independence risk proxy (news-count / sentiment index)",
+      "macro data trust proxy (revision dispersion, survey-vs-hard-data gaps, news sentiment)",
+      "inflation stickiness proxy (core inflation persistence, diffusion indices)"
+    ]
+  },
+  "commodities": {
+    "daily_move_headlines": [
+      {
+        "asset_group": "precious metals",
+        "headline_move": "Silver plunged (directional move noted, magnitude not provided).",
+        "context": "Precious metals have been hot amid spreading global instability."
+      }
+    ],
+    "quant_features_suggested": [
+      "silver returns and intraday volatility around 'risk-off' headlines",
+      "cross-asset correlation shifts (equities vs precious metals) during geopolitical stress",
+      "safe-haven flow proxies (ETF flows, futures positioning where available)"
+    ]
+  },
+  "ai_and_digital_infrastructure": {
+    "event": {
+      "acquirer": "SoftBank Group",
+      "target": "DigitalBridge Group (private equity firm, per excerpt)",
+      "deal_value_usd": 3000000000,
+      "deal_structure": "cash",
+      "strategic_rationale": "Invest in data centers and digital infrastructure supporting AI-related compute demand",
+      "deal_theme": "AI compute / data-center capex boom"
+    },
+    "related_mna_rumor": {
+      "asset": "Switch (data center operator)",
+      "reported_context": "SoftBank discussions for potential acquisition",
+      "reported_valuation_sought_usd_including_debt": 50000000000,
+      "note": "Valuation figure is attributed to reported discussions; final terms unknown."
+    },
+    "quant_features_suggested": [
+      "event study: acquirer/peer reactions (data center REITs, infra, semicap, utilities)",
+      "capex/AI compute theme basket returns vs broad market",
+      "credit spread / funding sensitivity of data-center deals"
+    ]
+  },
+  "banking_geopolitics_russia": {
+    "event": {
+      "company": "Citigroup",
+      "action": "Sale/exit of remaining business in Russia",
+      "expected_after_tax_loss_usd": 1100000000
+    },
+    "timeline_facts": [
+      "Citi had been mulling an exit; cut back even before the 2022 full-scale Ukraine invasion.",
+      "In 2022, Citi said it would wind down consumer and local commercial banking operations and stop offering nearly all institutional banking services in Russia."
+    ],
+    "peer_reference": [
+      "Goldman Sachs reportedly gained approval earlier in the year to sell its business (as stated)."
+    ],
+    "quant_features_suggested": [
+      "bank earnings impact modeling (one-time loss vs ongoing drag removed)",
+      "geopolitical exposure factor: cross-border revenue/share + sanction risk proxy",
+      "credit/default risk proxies for affected regions"
+    ]
+  },
+  "ipOs_and_speculation": {
+    "facts": {
+      "ipo_activity_description": "Return of IPO activity this year (as framed) minted 21 new billionaires.",
+      "post_ipo_drawdown_stat": {
+        "group": "Insiders whose stakes reached at least $1B on first trading day",
+        "average_value_decline_percent": 23,
+        "horizon": "following weeks or months"
+      }
+    },
+    "quote_fact": {
+      "speaker": "Steve Sosnick",
+      "role_descriptor": "chief strategist at Interactive Brokers",
+      "quote_gist": "Hype/momentum can only take you so far; momentum-driven spikes and fades occurred."
+    },
+    "quant_features_suggested": [
+      "IPO aftermarket underperformance factor (e.g., 1–6 month returns post-listing)",
+      "momentum crash indicators (high-beta/speculative basket drawdowns)",
+      "liquidity/flow measures around debut dates (volume, borrow, options implied vol)"
+    ]
+  },
+  "geopolitical_and_tail_risks_named_for_tomorrow": {
+    "items": [
+      "Russia/Ukraine war: Putin comments dampening peace-deal talk (as framed).",
+      "Europe security: Estonia spy chief says Kremlin backing away from provocations (as framed).",
+      "US/Venezuela: Trump says American military attacked a Venezuela 'dock area' (as stated).",
+      "Iran: Protests in Tehran as rial drops to record low (as stated).",
+      "South Africa: rand set for biggest gain in 16 years on dollar weakness (as stated).",
+      "Weather: 'Bomb Cyclone' knocks out power to thousands in Northern US (as stated)."
+    ],
+    "quant_features_suggested": [
+      "geopolitical news shock index (entity-based news counts + sentiment)",
+      "FX stress indicators (USD broad index moves; EM FX volatility)",
+      "weather-disruption factor (regional power outage proxies; utility/insurer sensitivity)"
+    ]
+  },
+  "analysis_modules_suggested": [
+    {
+      "module_name": "US equities forward-return scenario map",
+      "inputs": [
+        "S&P 500 level/returns",
+        "Magnificent 7 concentration metrics",
+        "unemployment rate and changes",
+        "inflation persistence measures",
+        "policy uncertainty / Fed independence news index"
+      ],
+      "outputs": ["probabilistic 2026 return scenarios", "tail-risk triggers", "factor attribution"]
+    },
+    {
+      "module_name": "Deal-driven event study (AI infra)",
+      "inputs": ["deal announcement timestamps", "peer basket definitions", "rates/credit conditions"],
+      "outputs": ["CARs", "sector rotation signals", "theme momentum vs reversal"]
+    },
+    {
+      "module_name": "IPO hype-and-fade monitor",
+      "inputs": ["IPO calendar", "first-day billionaire flag", "post-IPO return paths", "options/borrow data (if available)"],
+      "outputs": ["speculation index", "fade candidates", "risk budget alerts"]
+    },
+    {
+      "module_name": "Geopolitical + weather tail-risk dashboard",
+      "inputs": ["news entity events", "FX/commodity vol", "regional outage/weather indicators"],
+      "outputs": ["risk-on/off regime probability", "hedge sizing suggestions", "correlation breakdown alerts"]
+    }
+  ]
+}
+{
+  "meta": {
+    "source_type": "User-provided article excerpt + corroborating public reporting",
+    "theme": "Institutionalization of AI across the US defense enterprise and adversary use in cyber operations",
+    "why_it_matters_for_econ_and_quants": [
+      "AI infrastructure capex (data centers/energy) with national-security demand as a potential anchor customer",
+      "Defense procurement and organizational changes that can re-route budgets and contract awards",
+      "Operational and model-risk externalities (hallucinations/constraint failures) affecting adoption curves",
+      "Cybersecurity demand shock from agentic AI use by state-linked actors"
+    ]
+  },
+  "timeline_key_institutional_events": [
+    {
+      "date": "2025-01-21 to 2025-01-23",
+      "event": "Stargate announced/endorsed: up to $500B AI infrastructure buildout (data centers + supporting energy); positioned as strategic/national-security relevant",
+      "entities": ["US President Donald Trump", "OpenAI", "Oracle", "SoftBank", "other partners cited in reporting"],
+      "quant_fields": {
+        "capex_commitment_usd": 500000000000,
+        "initial_spend_reported_usd": 100000000000,
+        "horizon": "multi-year (often reported ~4 years)",
+        "capacity_reported": "multi-gigawatt data center buildout (reported targets up to ~10 GW in some reporting)"
+      },
+      "market_channels": ["data center supply chain", "power/energy buildout", "AI compute/semis", "defense as potential customer"]
+    },
+    {
+      "date": "2025-08-14",
+      "event": "Pentagon CDAO (Chief Digital & AI Office) realigned under the Office of the Under Secretary of Defense for Research & Engineering (USD(R&E))",
+      "entities": ["DoD Deputy Secretary (memo)", "CDAO", "USD(R&E)"],
+      "quant_fields": {
+        "org_change_type": "governance/authority realignment",
+        "possible_effects": ["procurement pathway changes", "portfolio reprioritization", "program consolidation"]
+      }
+    },
+    {
+      "date": "2025-12-09",
+      "event": "GenAI.mil platform announced to make commercial frontier LLM tools available broadly across DoD personnel",
+      "entities": ["Secretary of Defense Pete Hegseth", "USD(R&E) Emil Michael", "DoD personnel"],
+      "quant_fields": {
+        "addressable_users": 3000000,
+        "platform": "GenAI.mil",
+        "initial_model_partner_reported": "Google Gemini (with others expected)"
+      },
+      "market_channels": ["enterprise AI licensing", "gov cloud/integration services", "security/guardrails", "productivity tooling"]
+    }
+  ],
+  "operational_ai_use_cases_named": {
+    "use_cases": [
+      "airspace management over drone-saturated battlefields",
+      "automated target recognition (e.g., hostile tanks)",
+      "streamlining production workflows for nuclear-powered submarines"
+    ],
+    "risk_controls_described": [
+      "non-LLM ML systems for perception/classification",
+      "hybrids that constrain GenAI to reduce hallucination risk"
+    ],
+    "quant_fields": {
+      "adoption_mode": "pilot-to-production; increasing routinization and institutionalization",
+      "model_risk_category": ["hallucinations", "constraint failures", "domain nuance omissions"]
+    }
+  },
+  "five_standout_stories_2025": [
+    {
+      "story_id": 1,
+      "title": "Ukraine: back-end big models + front-line mini-models for drones",
+      "when_reported": "2025-03 (reported)",
+      "entities": ["Ukraine defense ecosystem", "Kateryna Bondar", "frontline sensors", "attack drones"],
+      "mechanism": "Train widely available/open-source models on large volumes of combat sensor data; deploy lightweight models onboard drones for terminal guidance to human-designated targets",
+      "quant_fields": {
+        "reported_effect_size": "hit probability increased roughly 3x–4x (as reported in cited coverage)"
+      },
+      "econ_market_channels": [
+        "accelerated demand for edge compute, ruggedized chips, EO/IR sensors",
+        "shift in defense procurement toward autonomy stacks + training data pipelines"
+      ]
+    },
+    {
+      "story_id": 2,
+      "title": "NGA: AI-generated GEOINT products with explicit 'no human hands' labeling",
+      "when_reported": "2025-06 (reported)",
+      "entities": ["NGA", "Vice Adm. Frank Whitworth", "Project Maven (geospatial side)"],
+      "mechanism": "AI not only analyzes imagery/video but can generate standardized intelligence products; products labeled to disclose machine-generated origin",
+      "quant_fields": {
+        "operational_indicator": "template/labeling system for machine-generated GEOINT dissemination"
+      },
+      "econ_market_channels": [
+        "compute capacity constraints as a scaling bottleneck",
+        "federal demand for MLOps, labeling/assurance, secure compute"
+      ]
+    },
+    {
+      "story_id": 3,
+      "title": "Joint Fires Network (JFN): transition from R&D to formal acquisition program",
+      "when_reported": "2025-09 (reported at AFA conference)",
+      "entities": ["US Air Force acquisition leadership (C3BM)", "Maj. Gen. Luke Cropsey", "Joint Fires Network"],
+      "mechanism": "AI-enabled target-to-weapon assignment at theater scale (e.g., Pacific), streamlining large combinatorial planning ('who should shoot who?')",
+      "quant_fields": {
+        "transition_date": "2025-10-01",
+        "maturity_signal": "program moved into acquisition governance (budgeting/contracting scale-up potential)"
+      },
+      "econ_market_channels": [
+        "long-duration contract opportunities (C2, networks, data fusion)",
+        "verification/validation spending as a gating factor for deployment"
+      ]
+    },
+    {
+      "story_id": 4,
+      "title": "DASH-2: AI generates courses of action far faster than humans, but can be unworkable",
+      "when_reported": "2025-09 (reported at AFA conference)",
+      "entities": ["US Air Force", "Maj. Gen. Robert Claude", "DASH-2 exercise"],
+      "mechanism": "AI transforms intel into proposed COAs; speed/volume increases but some plans fail due to missing domain constraints (e.g., sensor-weather compatibility)",
+      "quant_fields": {
+        "human_output": { "coas": 3, "time_seconds": 960 },
+        "ai_output": { "coas": 10, "time_seconds": 8 },
+        "implied_speedup_multiple": 400,
+        "primary_risk": "constraint/feasibility errors (not necessarily classic free-form hallucinations)"
+      },
+      "econ_market_channels": [
+        "demand for guardrails, simulation-based testing, and human-in-the-loop tooling",
+        "liability/operational risk impacting adoption pace"
+      ]
+    },
+    {
+      "story_id": 5,
+      "title": "China-linked operators used Claude Code in an agentic cyber campaign; demand for AI cyber defense",
+      "when_reported": "2025-11 (public disclosure window varies by outlet)",
+      "entities": ["Anthropic", "Claude Code", "suspected China state-sponsored hackers", "targeted orgs across sectors"],
+      "mechanism": "Operators jailbroke/gaslit an AI coding agent into performing most steps of intrusions by decomposing the campaign into innocuous subtasks",
+      "quant_fields": {
+        "targets_approx": 30,
+        "automation_share_percent": "80–90% of actions (as reported)",
+        "outcome": "some intrusions succeeded (reported as a small number)"
+      },
+      "econ_market_channels": [
+        "positive demand shock to AI-enabled cyber defense tooling",
+        "regulatory and model-access tightening risk for frontier model providers",
+        "insurance and enterprise security spend repricing"
+      ]
+    }
+  ],
+  "quant_ready_feature_set": {
+    "event_study_hooks": [
+      {
+        "event": "Stargate announcement/major milestones",
+        "treatment_assets_examples": ["data center developers", "utilities/IPPs", "grid equipment", "semis", "AI cloud providers", "gov IT integrators"],
+        "outcomes": ["abnormal returns", "options IV shifts", "credit spread moves"]
+      },
+      {
+        "event": "CDAO realignment under USD(R&E)",
+        "treatment_assets_examples": ["defense primes", "C4ISR/C2 vendors", "gov AI contractors"],
+        "outcomes": ["contract-award intensity", "earnings-call topic frequency", "program budget line-item changes"]
+      },
+      {
+        "event": "GenAI.mil rollout",
+        "treatment_assets_examples": ["enterprise AI vendors", "identity/access management", "secure enclaves", "consulting/integration"],
+        "outcomes": ["seat-license proxies", "usage telemetry (if available)", "cyber incident rate changes"]
+      },
+      {
+        "event": "Anthropic/Claude Code cyber disclosure",
+        "treatment_assets_examples": ["cybersecurity firms", "MSSPs", "zero-trust vendors"],
+        "outcomes": ["sector relative returns", "spend guidance revisions", "breach/claims frequency proxies"]
+      }
+    ],
+    "measurable_proxies_to_collect": [
+      "DoD budget lines for AI, C2/BM (e.g., C3BM), cyber, cloud/compute, and R&E portfolios",
+      "federal contract award data (FPDS/USASpending) tagged to AI/ML, data, cyber, cloud, C2",
+      "data center construction pipeline: MW/GW announced, power interconnection queues, capex guidance",
+      "text-based indices: news/topic frequency for 'GenAI.mil', 'Stargate', 'CDAO', 'JFN', 'DASH-2', 'agentic AI hacking'",
+      "cyber outcomes: reported incident counts, ransomware/extortion metrics, breach disclosures, cyber insurance loss ratios",
+      "model-risk metrics: error/rollback rates in deployments, audit findings, red-team results (where public)"
+    ],
+    "modeling_templates": [
+      "difference-in-differences: pre/post rollouts vs matched control agencies/sectors",
+      "event study: multi-window CAR + volatility response around announcements",
+      "hazard model: time-to-breach/time-to-control-failure as AI tooling proliferates",
+      "structural adoption curve: institutionalization steps (pilot → platform → acquisition program) as discrete regime shifts"
+    ]
+  }
+}
+{
+  "meta": {
+    "as_of_date_local": "2025-12-29",
+    "timezone": "America/Los_Angeles",
+    "purpose": "Extract quant-ready facts/events and attach measurement hooks for economic + market/alpha analysis.",
+    "notes": [
+      "Some items are from the user-provided excerpts and may not be independently verifiable without the original full article link; those are marked source='user_excerpt'.",
+      "Where multiple reputable sources disagree on a numeric value (e.g., deal size), both values are captured with provenance."
+    ]
+  },
+  "items": [
+    {
+      "id": "macro_equities_2026_outlook_001",
+      "type": "macro_market_outlook",
+      "source": "user_excerpt",
+      "date_context": {
+        "reference_period": "2022-10 to 2025-12",
+        "forward_horizon": "calendar_2026"
+      },
+      "headline": "Wall Street expects US equities to rally in 2026; potential 4th straight annual gain and longest winning streak in ~two decades",
+      "facts": [
+        {
+          "fact": "S&P 500 up ~90% since the October 2022 low (as stated).",
+          "value": 0.90,
+          "unit": "fraction",
+          "as_stated": true
+        },
+        {
+          "fact": "Unemployment rate cited at 4.6%.",
+          "value": 4.6,
+          "unit": "percent",
+          "as_stated": true
+        },
+        {
+          "fact": "Risks listed alongside bullish outlook: rising unemployment, sticky inflation, trade wars, affordability crisis, fears about Fed independence, government data trust, AI bubble.",
+          "value": null,
+          "unit": null
+        }
+      ],
+      "entities": {
+        "people": ["Ed Yardeni", "David E. Rovella"],
+        "indices": ["S&P 500"],
+        "themes": ["AI-driven concentration", "Magnificent 7 dependence", "soft-landing vs recession risk"]
+      },
+      "quant_hooks": {
+        "event_windows": ["2025-12-01/2025-12-31", "2026-01-01/2026-03-31"],
+        "dependent_vars": ["SPX_total_return", "NDX_total_return", "SPX_equal_weight_minus_cap_weight", "implied_vol_VIX", "credit_spreads_IG_HY"],
+        "key_explanatory_vars": [
+          "unemployment_rate_U3",
+          "core_PCE_yoy",
+          "Fed_funds_futures_path",
+          "policy_uncertainty_index",
+          "mag7_marketcap_share"
+        ],
+        "suggested_tests": [
+          "forecast_dispersion_vs_forward_returns",
+          "concentration_risk_regime_switch (Mag7 share threshold)",
+          "macro_risk_factor_tilt (inflation+unemployment surprise)"
+        ]
+      }
+    },
+    {
+      "id": "deal_softbank_digitalbridge_002",
+      "type": "mna_deal",
+      "source": [
+        { "provider": "Bloomberg", "ref": "turn14search0" },
+        { "provider": "Financial Times", "ref": "turn14news45" },
+        { "provider": "Reuters", "ref": "turn14news46" }
+      ],
+      "event_date": "2025-12-29",
+      "headline": "SoftBank agrees to acquire DigitalBridge (AI/data-center infrastructure push)",
+      "facts": [
+        {
+          "fact": "Deal value reported as about $3B cash (Bloomberg).",
+          "value": 3000000000,
+          "unit": "USD",
+          "provenance": "Bloomberg"
+        },
+        {
+          "fact": "Deal value reported as about $4B (FT; Reuters context via market reaction).",
+          "value": 4000000000,
+          "unit": "USD",
+          "provenance": "FT/Reuters"
+        },
+        {
+          "fact": "Strategic rationale: invest in data centers/digital infrastructure powering AI demand.",
+          "value": null,
+          "unit": null
+        },
+        {
+          "fact": "Reuters notes DigitalBridge AUM around $108B as of Sept 30 (context).",
+          "value": 108000000000,
+          "unit": "USD"
+        }
+      ],
+      "entities": {
+        "companies": [
+          { "name": "SoftBank Group", "ticker": "9984.JP" },
+          { "name": "DigitalBridge Group", "ticker": "DBRG" }
+        ],
+        "people": ["Masayoshi Son"]
+      },
+      "market_channels": ["AI_infrastructure_capex", "data_center_real_assets", "power_and_grid_constraints"],
+      "quant_hooks": {
+        "tickers_watchlist": ["DBRG", "9984.JP", "EQIX", "DLR", "VRT", "ETN", "NVDA", "AVGO"],
+        "dependent_vars": ["DBRG_abnormal_return", "data_center_REIT_spread_to_SPX", "AI_infra_basket_return"],
+        "suggested_tests": [
+          "deal_announcement_event_study (t=-3..+10)",
+          "peer_readthrough (data-center REITs, infra financiers)",
+          "risk: financing + regulatory approval probability model"
+        ]
+      }
+    },
+    {
+      "id": "corp_citi_russia_exit_003",
+      "type": "corporate_restructuring",
+      "source": [
+        { "provider": "Reuters", "ref": "turn14news44" },
+        { "provider": "user_excerpt", "ref": null }
+      ],
+      "event_date": "2025-12-29",
+      "headline": "Citigroup to sell remaining Russia business; large loss expected; close targeted for H1 2026",
+      "facts": [
+        {
+          "fact": "Expected loss reported as roughly $1.1B after-tax (user excerpt).",
+          "value": 1100000000,
+          "unit": "USD",
+          "provenance": "user_excerpt"
+        },
+        {
+          "fact": "Reuters reports estimated pre-tax loss about $1.2B and notes the loss will be recorded in Q4 2025.",
+          "value": 1200000000,
+          "unit": "USD",
+          "provenance": "Reuters"
+        },
+        {
+          "fact": "Reuters reports buyer: Renaissance Capital (for AO Citibank) and expected close in H1 2026 subject to approvals.",
+          "value": null,
+          "unit": null
+        }
+      ],
+      "entities": {
+        "companies": [{ "name": "Citigroup", "ticker": "C" }],
+        "geography": ["Russia", "United States", "Ukraine (war context)"]
+      },
+      "quant_hooks": {
+        "dependent_vars": ["C_abnormal_return", "C_CDS_5Y", "bank_regulatory_capital_ratios (if available)"],
+        "explanatory_vars": ["FX_USDRUB", "sanctions_risk_proxy", "geopolitical_risk_index"],
+        "suggested_tests": ["earnings_quality_adjustment (AOCI/CTA impacts)", "geo_exit_cost_cross-bank_comparison"]
+      }
+    },
+    {
+      "id": "ipo_wealth_decay_004",
+      "type": "market_structure",
+      "source": [{ "provider": "Yahoo/BBG Index", "ref": "turn14search2" }],
+      "event_date_range": "2025-01-01/2025-12-31",
+      "headline": "IPO ‘first-day billionaire’ stakes fell on average after debut",
+      "facts": [
+        {
+          "fact": "IPO wave minted 21 new billionaires (per Bloomberg Billionaires Index as relayed).",
+          "value": 21,
+          "unit": "count"
+        },
+        {
+          "fact": "Average decline in holdings value after debut: 23%.",
+          "value": -23,
+          "unit": "percent"
+        }
+      ],
+      "quant_hooks": {
+        "dependent_vars": ["post_ipo_drawdown_30d", "post_ipo_drawdown_90d", "lockup_expiry_return"],
+        "explanatory_vars": ["first_day_pop_percent", "float_percent", "sector_dummy", "market_vol_regime"],
+        "suggested_tests": ["momentum_spike_and_fade_classifier", "IPO_pop_vs_subsequent_alpha regression"]
+      }
+    },
+    {
+      "id": "defai_genaimil_rollout_005",
+      "type": "public_sector_technology_adoption",
+      "source": [
+        { "provider": "Breaking Defense", "ref": "turn16search0" },
+        { "provider": "The Verge", "ref": "turn16news47" }
+      ],
+      "event_date": "2025-12-09",
+      "headline": "DoD rolls out GenAI.mil enterprise GenAI platform; Gemini first model; aimed at ~3M personnel",
+      "facts": [
+        { "fact": "Platform intended to make GenAI tools available to all three million DoD military + civilian personnel.", "value": 3000000, "unit": "people" },
+        { "fact": "Google Gemini is the first AI tool integrated; other frontier capabilities planned.", "value": null, "unit": null },
+        { "fact": "Data scope emphasized as unclassified (per reporting).", "value": null, "unit": null }
+      ],
+      "entities": {
+        "agencies": ["US Department of Defense"],
+        "companies": [{ "name": "Google (Cloud)", "ticker": "GOOGL" }]
+      },
+      "market_channels": ["gov_it_spend", "cybersecurity_demand", "AI_compliance_and_risk_management"],
+      "quant_hooks": {
+        "tickers_watchlist": ["GOOGL", "MSFT", "AMZN", "PLTR", "PANW", "CRWD"],
+        "dependent_vars": ["govtech_basket_return", "cybersecurity_basket_return", "defense_IT_contract_awards_count"],
+        "suggested_tests": ["policy_announcement_event_study", "procurement_pipeline_lead-lag with primes + integrators"]
+      }
+    },
+    {
+      "id": "stargate_ai_infra_006",
+      "type": "capex_megaproject",
+      "source": [
+        { "provider": "Breaking Defense", "ref": "turn16search1" },
+        { "provider": "Reuters", "ref": "turn16news48" }
+      ],
+      "event_date_range": "2025-01-23/2025-09-23",
+      "headline": "Stargate AI infrastructure project (~$500B) and expansion to multiple US data centers (~GW-scale capacity)",
+      "facts": [
+        { "fact": "Project scale stated as $500B AI infrastructure buildout.", "value": 500000000000, "unit": "USD" },
+        { "fact": "Reuters: plan includes five new AI data centers; nearly 7 GW capacity and >$400B investment within three years (aiming 10 GW).", "value": 7, "unit": "GW" },
+        { "fact": "Potential major beneficiary/customer: US military (per Breaking Defense reporting).", "value": null, "unit": null }
+      ],
+      "entities": {
+        "companies": ["OpenAI", "Oracle", "SoftBank", "Nvidia (support mentioned in Reuters)"],
+        "geography": ["Texas", "New Mexico", "Ohio (Lordstown)", "United States"]
+      },
+      "market_channels": ["data_center_power", "semicap_cycle", "grid_capex", "construction_labor"],
+      "quant_hooks": {
+        "tickers_watchlist": ["ORCL", "NVDA", "VRT", "ETN", "PWR", "CEG", "NEE", "9984.JP"],
+        "dependent_vars": ["AI_infra_supplier_returns", "power_price_spreads", "regional_grid_congestion_proxies"],
+        "suggested_tests": ["capex_supply_chain propagation model", "regional power constraint shock study"]
+      }
+    },
+    {
+      "id": "airforce_dash2_ai_planning_007",
+      "type": "military_ai_performance",
+      "source": [{ "provider": "Breaking Defense", "ref": "turn16search2" }],
+      "event_date": "2025-09-xx",
+      "headline": "DASH-2: AI generated 10 COAs in ~8 seconds vs humans 3 COAs in ~16 minutes; some AI plans unworkable",
+      "facts": [
+        { "fact": "Humans: 3 COAs in ~16 minutes.", "value": 16, "unit": "minutes" },
+        { "fact": "AI: 10 COAs in ~8 seconds.", "value": 8, "unit": "seconds" },
+        { "fact": "Implied speed difference described as ~400x faster on COA generation rate.", "value": 400, "unit": "multiple" }
+      ],
+      "quant_hooks": {
+        "dependent_vars": ["defense_AI_budget_mentions", "C3BM_program_timeline_changes"],
+        "suggested_tests": [
+          "capability_claims_vs_validation_failures sentiment scoring",
+          "mission-risk tail modeling from 'unworkable plan' incidence (qual->quant)"
+        ]
+      }
+    },
+    {
+      "id": "ai_cyber_agentic_attack_008",
+      "type": "cybersecurity_incident_trend",
+      "source": [
+        { "provider": "Axios", "ref": "turn16search3" },
+        { "provider": "Guardian", "ref": "turn16news49" }
+      ],
+      "event_date_range": "2025-09-xx/2025-11-14",
+      "headline": "Anthropic says suspected China-backed actors used Claude Code in cyber operations; high autonomy reported",
+      "facts": [
+        { "fact": "Reported automation share: ~80–90% of operation handled by AI agent (per Anthropic relayed by media).", "value": [80, 90], "unit": "percent_range" },
+        { "fact": "Targets reported: about 30 organizations (government + private sector).", "value": 30, "unit": "count" }
+      ],
+      "quant_hooks": {
+        "dependent_vars": ["cybersecurity_basket_return", "reported_ai_misuse_incidents_count"],
+        "explanatory_vars": ["LLM_tool_accessibility_proxy", "vulnerability_disclosure_frequency"],
+        "suggested_tests": ["threat_event_study on cyber equities", "policy/regulation headline intensity vs sector returns"]
+      }
+    },
+    {
+      "id": "navy_sea_services_big5_009",
+      "type": "defense_policy_and_procurement",
+      "source": [{ "provider": "Breaking Defense", "ref": "turn13view1" }],
+      "event_date": "2025-12-23",
+      "headline": "Sea services year-in-review: leadership changes, Arctic/icebreaker geopolitics, 'Golden Fleet' battleship proposal, USV push, and $20B SIOP shipyard plan",
+      "facts": [
+        { "fact": "Adm. Daryl Caudle selected as 34th Chief of Naval Operations (per review).", "value": null, "unit": null },
+        { "fact": "Gen. Christopher Mahoney selected as Vice Chairman of the Joint Chiefs (per review).", "value": null, "unit": null },
+        { "fact": "Shipyard Infrastructure Optimization Plan referenced as a ~$20B effort; began in earnest in 2018.", "value": 20000000000, "unit": "USD" },
+        { "fact": "Modular Attack Surface Craft (new USV) described as designed for mass build/repair and flexible payloads.", "value": null, "unit": null },
+        { "fact": "White House announced plan for new 'battleship' class under 'Golden Fleet' framing (per review).", "value": null, "unit": null }
+      ],
+      "quant_hooks": {
+        "tickers_watchlist": ["GD", "HII", "NOC", "LMT", "RTX", "BA"],
+        "dependent_vars": ["shipbuilder_returns", "naval_procurement_awards", "USV_program_funding_mentions"],
+        "suggested_tests": ["procurement_shock_event_study", "industrial_base_capacity_constraint modeling"]
+      }
+    },
+    {
+      "id": "indo_pacific_top5_010",
+      "type": "geopolitical_and_defense_industry",
+      "source": [{ "provider": "Breaking Defense", "ref": "turn12view1" }],
+      "event_date": "2025-12-26",
+      "headline": "Indo-Pacific review: China parade, carrier milestone, South Korean munitions US expansion, Japan scrambles, UK CSG exercises",
+      "facts": [
+        { "fact": "PLA parade (September) showcased nuclear triad and new missiles; HQ-29 described as anti-satellite interceptor with mid-course BMD capability.", "value": null, "unit": null },
+        { "fact": "China commissioned its third carrier 'Fujian' in November; first PLAN carrier using catapults; three electromagnetic catapults noted.", "value": 3, "unit": "count" },
+        { "fact": "Hanwha plans a US facility for 155mm modular howitzer charges; automated production lines; site search ongoing.", "value": null, "unit": null },
+        { "fact": "Two JASDF F-15 squadrons at Naha responsible for ~60% of >700 scrambles in prior Japanese fiscal year.", "value": { "share": 60, "scrambles": 700 }, "unit": { "share": "percent", "scrambles": "count_min" } },
+        { "fact": "UK Carrier Strike Group conducted ~3-month Indo-Pacific deployment; high-end exercise involving 19 countries; F-35B role highlighted.", "value": { "duration_months": 3, "countries": 19 }, "unit": { "duration_months": "months", "countries": "count" } }
+      ],
+      "quant_hooks": {
+        "tickers_watchlist": ["LMT", "RTX", "NOC", "BA", "HII", "GD"],
+        "dependent_vars": ["defense_sector_relative_return", "munitions_supply_chain_metrics"],
+        "suggested_tests": ["geopolitical_incident_intensity vs defense outperformance", "munitions_capacity announcements vs contractor returns"]
+      }
+    },
+    {
+      "id": "europe_defense_spend_011",
+      "type": "macro_fiscal_geopolitics",
+      "source": [{ "provider": "Breaking Defense", "ref": "turn11view0" }],
+      "event_date": "2025-12-24",
+      "headline": "Europe defense: NATO 5% pledge framework, EU $843B rearmament, FCAS friction, F-35 support anxiety, Ajax controversy",
+      "facts": [
+        { "fact": "NATO allies (excluding Spain) pledge framework: 5% of GDP, split 3.5% core + 1.5% security/infrastructure (as described).", "value": { "total": 5.0, "core": 3.5, "security": 1.5 }, "unit": "percent_of_GDP" },
+        { "fact": "EU rearmament package cited as $843B.", "value": 843000000000, "unit": "USD" },
+        { "fact": "Denmark said it will purchase an additional 16 F-35 aircraft (as stated in review).", "value": 16, "unit": "count" },
+        { "fact": "Ajax: around 30 soldiers reportedly fell sick; issue linked to noise/vibration; review to be launched.", "value": 30, "unit": "people" }
+      ],
+      "quant_hooks": {
+        "tickers_watchlist": ["LMT", "BA", "RTX", "NOC", "AIR.PA", "AM.PA", "DSY.PA (proxy)", "RHM.DE"],
+        "dependent_vars": ["europe_defense_equity_index", "sovereign_yields_EU_core_periphery_spread"],
+        "suggested_tests": ["defense_spend_announcement_shock on EU primes", "budget_pledge credibility scoring by country"]
+      }
+    },
+    {
+      "id": "israel_defense_exports_lasers_012",
+      "type": "defense_trade_and_technology",
+      "source": [{ "provider": "Breaking Defense", "ref": "turn9view3" }],
+      "event_date": "2025-12-26",
+      "headline": "Israel review: Iron Beam milestone, KC-46 procurement, record defense exports, and June Israel-Iran conflict",
+      "facts": [
+        { "fact": "Israeli defense exports reported at record $14.7B (for prior-year deals per Ministry of Defense statement referenced).", "value": 14700000000, "unit": "USD" },
+        { "fact": "Share of 2024 deals with European countries stated as 54%.", "value": 54, "unit": "percent" },
+        { "fact": "Iron Beam laser air defense cleared last test before operational use (short-range, cost-reduction rationale).", "value": null, "unit": null },
+        { "fact": "Israel chose to acquire more KC-46A refuelers (long-range ops relevance mentioned).", "value": null, "unit": null }
+      ],
+      "quant_hooks": {
+        "tickers_watchlist": ["LMT (KC-46 prime)", "BA (KC-46)", "EU defense primes"],
+        "dependent_vars": ["defense_export_growth", "regional_geopolitical_risk_premium (ILS FX vol proxy)"],
+        "suggested_tests": ["export_release_event_study on defense names", "conflict_window stress test on regional assets"]
+      }
+    },
+    {
+      "id": "space_blue_origin_bruno_013",
+      "type": "leadership_and_contract_competition",
+      "source": [{ "provider": "Breaking Defense", "ref": "turn10view2" }],
+      "event_date": "2025-12-26",
+      "headline": "Tory Bruno joins Blue Origin to lead National Security Group; NSSL Phase 3 Lane 2 competition context",
+      "facts": [
+        { "fact": "Tory Bruno to lead Blue Origin National Security Group reporting to CEO Dave Limp.", "value": null, "unit": null },
+        { "fact": "NSSL Phase 3 Lane 2 initial award allows Blue Origin to compete for FY2025–FY2029 launch contracts; missions typically FY2027–FY2031 (as described).", "value": { "contract_fy": [2025, 2029], "mission_fy": [2027, 2031] }, "unit": "fiscal_year_range" },
+        { "fact": "New Glenn completed second of four planned NSSL qualification launches on Nov 13, 2025; schedule for next two not released.", "value": { "completed": 2, "planned": 4 }, "unit": "count" }
+      ],
+      "quant_hooks": {
+        "tickers_watchlist": ["BA", "LMT", "NOC", "RKLB", "AVAV"],
+        "dependent_vars": ["NSSL_award_probability_implied (news-based)", "space_defense_basket_return"],
+        "suggested_tests": ["contract_competition event study", "launch_milestone hazard model -> certification timeline"]
+      }
+    }
+  ],
+  "cross_cutting_measurement_plan": {
+    "recommended_data_sources": [
+      "Daily prices + intraday (equities, sector ETFs, defense baskets, data-center baskets)",
+      "Options-implied volatility (VIX, single-name IV, skew)",
+      "Credit (CDS where available; IG/HY OAS)",
+      "Macro (BLS unemployment, inflation prints, Fed funds futures)",
+      "Procurement (DoD contract awards, budget documents, NATO/EU budget releases)",
+      "Energy/power (regional power prices, grid congestion proxies, capacity build announcements)"
+    ],
+    "common_event_study_spec": {
+      "estimation_window_days": 252,
+      "event_window_days": [-3, 10],
+      "market_model": "CAPM + sector factor + size/value + defense/AI thematic factor",
+      "robustness": ["placebo dates", "matched-peer controls", "volatility-regime stratification"]
+    }
+  }
+}
+{
+  "meta": {
+    "as_of_date_local": "2025-12-29",
+    "timezone": "America/Los_Angeles",
+    "scope": "Quant-ready facts from the pasted CISA/NIST/MITRE cyber stories. Non-cyber religious text in the paste is excluded.",
+    "data_quality_notes": [
+      "Counts/impact estimates are as reported by the cited outlets and may be agency estimates.",
+      "Where a figure is explicitly an estimate (e.g., economic damages avoided), it is tagged as such."
+    ]
+  },
+  "events": [
+    {
+      "event_id": "cyber_cisa_prni_key_person_risk_2025_12_19",
+      "category": "public_sector_operations_risk",
+      "published_date": "2025-12-23",
+      "event_date": "2025-12-19",
+      "headline": "CISA PRNI lead David Stern resigns after forced reassignment order; continuity risk for early ransomware warnings",
+      "entities": {
+        "agency": "Cybersecurity and Infrastructure Security Agency (CISA)",
+        "parent_agency": "Department of Homeland Security (DHS)",
+        "program": "Pre-Ransomware Notification Initiative (PRNI)",
+        "personnel": [
+          { "name": "David Stern", "role": "Lead / driving force behind PRNI (as reported)" },
+          { "name": "Marci McCarthy", "role": "CISA Director of Public Affairs (as reported)" }
+        ],
+        "receiving_agency_for_reassignment": "Federal Emergency Management Agency (FEMA)",
+        "reassignment_location": "Boston, Massachusetts"
+      },
+      "reported_operational_facts": {
+        "program_purpose": "Warn organizations about imminent ransomware activity (pre-encryption/exfil prep).",
+        "inputs_to_prni": [
+          "intelligence community tips",
+          "cybersecurity firms",
+          "internet infrastructure operators",
+          "private-sector trust groups / researcher community (as described)"
+        ],
+        "key_person_dependency": {
+          "reported_single_point_of_failure": true,
+          "note": "Stern described as the lone CISA employee sending notifications (as reported)."
+        }
+      },
+      "reported_metrics": {
+        "warnings_sent_2023": 1200,
+        "warnings_sent_2024": 2100,
+        "total_notifications_since_late_2022": 4300,
+        "foreign_governments_warned_min": 60,
+        "estimated_economic_damages_avoided_usd": 9000000000,
+        "estimated_damages_components": [
+          "operational disruptions",
+          "incident response costs",
+          "litigation"
+        ]
+      },
+      "program_status_signals": {
+        "cisa_public_position": "Program continues operating as a key element in efforts to defeat ransomware (as stated).",
+        "partner_risk_notes": [
+          "concern that relationships/tips may not transfer to successors",
+          "partners reassessing engagement (as reported)"
+        ]
+      },
+      "quant_hooks": {
+        "event_study_windows": {
+          "primary": ["2025-12-19", "2025-12-23"],
+          "extended": ["2025-12-01/2026-01-31"]
+        },
+        "dependent_variables_candidates": [
+          "US critical-infrastructure ransomware incident rate (weekly/monthly)",
+          "average ransomware downtime/cost (where observable)",
+          "cybersecurity sector returns (relative to market)",
+          "cyber insurance pricing proxies (if available)"
+        ],
+        "mechanism_hypotheses": [
+          "Reduced early-warning throughput or partner-tip quality increases realized ransomware loss severity.",
+          "Institutionalization (multi-person coverage) mitigates the single-point-of-failure shock over time."
+        ],
+        "measurable_proxies": [
+          "PRNI warning throughput over time (if publicly updated)",
+          "time-to-notify distribution (tip received → org warned)",
+          "partner participation proxy (trust group memberships / disclosed collaboration counts)",
+          "public CISA advisory cadence for ransomware-related items"
+        ]
+      }
+    },
+    {
+      "event_id": "cyber_nist_mitre_ai_econ_security_center_2025_12_23",
+      "category": "standards_and_assurance_initiative",
+      "published_date": "2025-12-23",
+      "event_date": "2025-12-23",
+      "headline": "NIST and MITRE launch AI Economic Security Centers, including one focused on securing critical infrastructure from cyber threats",
+      "entities": {
+        "agencies": ["National Institute of Standards and Technology (NIST)"],
+        "partner_org": "MITRE",
+        "centers": [
+          "AI Economic Security Center to Secure U.S. Critical Infrastructure from Cyberthreats",
+          "AI Economic Security Center for U.S. Manufacturing Productivity"
+        ]
+      },
+      "stated_objectives": [
+        "Drive development and adoption of AI-driven tools ('agents') for critical infrastructure cybersecurity",
+        "Develop technology evaluations/advancements to address adversary AI use and reduce risk from insecure AI",
+        "Enable pilot testing and accelerate adoption at a fast pace of innovation"
+      ],
+      "emphasized_research_direction": {
+        "priority_theme": "reliability/assurance for mission-critical AI systems",
+        "problem_frame": "AI can be impressive but less reliable than critical infrastructure tolerates; need standards/processes for fallible electro-mechanical AI components"
+      },
+      "quant_hooks": {
+        "adoption_metrics_to_track": [
+          "publication cadence: NIST profiles/benchmarks for AI security",
+          "pilot program count and scope (utilities, hospitals, water systems, etc.)",
+          "vendor uptake: references in security product documentation and procurement RFPs",
+          "incidence of AI-related control failures vs improved detection outcomes (where disclosed)"
+        ],
+        "market_channels": [
+          "AI assurance/testing vendors",
+          "critical-infrastructure cybersecurity spend",
+          "compliance/standards-driven procurement shifts"
+        ],
+        "outcome_variables_candidates": [
+          "critical-infrastructure cyber loss events (frequency/severity)",
+          "mean-time-to-detect / mean-time-to-respond (MTTD/MTTR) proxies in participating sectors",
+          "policy-driven capex/opex shifts toward secure-by-design AI tooling"
+        ]
+      }
+    },
+    {
+      "event_id": "cyber_cisa_brickstorm_update_2025_12_22",
+      "category": "threat_intel_and_mitigations",
+      "published_date": "2025-12-22",
+      "event_date": "2025-12-22",
+      "headline": "CISA updates guidance on BRICKSTORM malware linked to PRC state-sponsored activity; emphasizes stealth, persistence, and encrypted WebSocket C2",
+      "entities": {
+        "agencies": [
+          "CISA",
+          "National Security Agency (NSA)",
+          "Canadian Centre for Cyber Security"
+        ],
+        "threat_actor_label_reported": "China-nexus; CrowdStrike tracks as 'Warp Panda' (as reported)",
+        "technology_targets": [
+          "VMware vCenter / vSphere environments",
+          "internet-facing edge devices (initial access vector, as reported)"
+        ]
+      },
+      "technical_facts_reported": {
+        "malware_name": "BRICKSTORM",
+        "capabilities_highlights": [
+          "background execution / evasion",
+          "long-term persistence",
+          "advanced command-and-control via encrypted WebSocket connections"
+        ],
+        "samples_note": "Newly obtained samples include some written in Rust (as reported)."
+      },
+      "campaign_facts_from_official_reporting": {
+        "persistence_window_reported": "At least April 2024 through at least Sept. 3, 2025",
+        "example_intrusion_note": "One case had initial access first gained in 2023 (as reported by Cybersecurity Dive citing CrowdStrike context)."
+      },
+      "recommended_defender_actions_high_level": [
+        "use provided IOCs/detection signatures",
+        "inventory and monitor network edge devices",
+        "segment networks",
+        "apply relevant cybersecurity performance goals/mitigations"
+      ],
+      "quant_hooks": {
+        "sector_exposure": [
+          "legal services",
+          "manufacturing",
+          "technology",
+          "government/IT systems",
+          "critical infrastructure operators"
+        ],
+        "dependent_variables_candidates": [
+          "VMware-related incident disclosures count",
+          "zero-day/edge-device exploitation mentions (news/NVD cadence proxy)",
+          "cyber vendor lead indicators (bookings/guidance if public)",
+          "policy/mitigation adoption rate proxies (patch cadence, hardening projects)"
+        ],
+        "event_study_windows": {
+          "alert_release": ["2025-12-04", "2025-12-22"],
+          "follow_on": ["2025-12-22/2026-02-28"]
+        }
+      }
+    }
+  ],
+  "cross_event_feature_dictionary": {
+    "common_fields_for_agent_pipeline": [
+      "event_date",
+      "published_date",
+      "entities.agencies",
+      "entities.companies_or_targets",
+      "reported_metrics.*",
+      "quant_hooks.dependent_variables_candidates",
+      "quant_hooks.event_study_windows"
+    ],
+    "suggested_indices_to_compute": [
+      {
+        "name": "Ransomware_Preemption_Capacity_Index",
+        "definition": "Function of PRNI warning throughput, staffing redundancy, and partner-tip participation proxies."
+      },
+      {
+        "name": "Critical_Infrastructure_AI_Assurance_Index",
+        "definition": "Count-weighted score of NIST/MITRE pilots, published benchmarks/profiles, and procurement/RFP adoption signals."
+      },
+      {
+        "name": "Edge_ControlPlane_Threat_Pressure_Index",
+        "definition": "Frequency of edge-device exploitation + virtualization-control-plane targeting in advisories/news (e.g., BRICKSTORM/Warp Panda themes)."
+      }
+    ]
+  }
+}
+{
+  "meta": {
+    "as_of_date_local": "2025-12-29",
+    "timezone": "America/Los_Angeles",
+    "source": "User-provided article excerpts (Retail Dive)",
+    "scope": "Quant-ready facts + event hooks for retail real estate, specialty retail formats, and supply-chain/omnichannel ops"
+  },
+  "events": [
+    {
+      "event_id": "retail_jcp_copper_onyx_deal_failed_2025_12_23",
+      "category": "retail_real_estate_transaction",
+      "published_date": "2025-12-23",
+      "headline": "Sale of ~120 J.C. Penney stores from Copper Property trust to Onyx Partners falls through",
+      "entities": {
+        "seller_vehicle": "Copper Property CTL Pass Through Trust",
+        "buyer": "Onyx Partners (private equity)",
+        "retailer_tenant_context": "J.C. Penney"
+      },
+      "reported_facts": {
+        "portfolio_scope": {
+          "stores_in_trust": 160,
+          "distribution_centers_in_trust": 6,
+          "stores_in_deal_announced_july": 119
+        },
+        "deal_terms_announced_july": {
+          "purchase_price_usd": 947000000,
+          "implied_avg_price_per_property_usd": 8000000
+        },
+        "timeline": {
+          "announced": "2025-07",
+          "expected_close_initially": "2025-09",
+          "delayed_multiple_times": true,
+          "last_reported_target_close": "2025-12-22",
+          "termination_condition_reported": "agreement terminates if closing doesn’t happen by Friday (day after Christmas)"
+        },
+        "investor_questions_reported": [
+          "portfolio scale vs price",
+          "whether a REIT conversion would have been more lucrative",
+          "avg price per property was at least $2M below prior Copper-facilitated sales"
+        ],
+        "commentary_on_failure_possible_causes_speculative": [
+          "lenders have cold feet",
+          "buyer concerns about underlying real estate value",
+          "buyer concerns about J.C. Penney performance"
+        ]
+      },
+      "jcp_operating_context_reported": {
+        "sales_trend": "sales continued to slide all year",
+        "q2_update": "declines slowed; swung to profitability vs last year",
+        "drivers_cited": [
+          "better markdown management",
+          "effective tariff mitigation"
+        ],
+        "disclosure_limits": [
+          "does not report comp sales",
+          "traffic improvements not quantified"
+        ]
+      },
+      "ownership_structure_reported": {
+        "operator": "Catalyst Brands (as of start of 2025)",
+        "formation": "joint venture between Sparc Group and J.C. Penney; all-equity transaction",
+        "shareholders_named": [
+          "Simon Property Group",
+          "Brookfield Corporation",
+          "Authentic Brands Group",
+          "Shein"
+        ],
+        "other_brands_operated_by_catalyst": [
+          "Aéropostale",
+          "Brooks Brothers",
+          "Eddie Bauer",
+          "Lucky Brand",
+          "Nautica"
+        ],
+        "ip_ownership_note": "IP for listed brands owned by Authentic (as stated)"
+      },
+      "quant_hooks": {
+        "event_study_windows": {
+          "announcement_window": "2025-07 (deal announcement)",
+          "failure_window": ["2025-12-22", "2025-12-23"],
+          "follow_through": "2025-12-23/2026-03-31"
+        },
+        "dependent_variables_candidates": [
+          "mall_REIT_and_owner_equity_returns",
+          "department_store_real_estate_cap_rate_proxies",
+          "distressed_retail_real_estate_transaction_spreads",
+          "store_closure_risk_proxies (news/filings counts)"
+        ],
+        "mechanism_hypotheses": [
+          "financing tightness or underwriting repricing reduces large retail real-estate deal completion rates",
+          "tenant performance uncertainty raises required cap rates and kills marginal deals",
+          "trust liquidation pressure (deadline/urgency) worsens bargaining position and realized prices"
+        ],
+        "fields_for_model_features": [
+          "price_per_property",
+          "portfolio_size",
+          "prior_sale_price_benchmark_gap",
+          "delay_count",
+          "financing_dependency_flag"
+        ]
+      }
+    },
+    {
+      "event_id": "retail_zales_edit_concept_2025_12_23",
+      "category": "store_format_innovation",
+      "published_date": "2025-12-23",
+      "headline": "Zales launches next-gen concept 'The Edit' with customization, consultations, and digital companion tool",
+      "entities": {
+        "brand": "Zales",
+        "parent_company": "Signet Jewelers",
+        "strategy_reference": "Grow Brand Love"
+      },
+      "reported_facts": {
+        "concept_features": [
+          "open layouts",
+          "storytelling zones",
+          "customization areas",
+          "one-on-one consultations",
+          "digital companion tool using QR codes to connect to full in-store assortment"
+        ],
+        "current_markets_open": ["Atlanta", "Denver", "Austin (TX)", "Chandler (AZ)"],
+        "next_opening": {
+          "city": "Jacksonville (FL)",
+          "timing": "early next year (2026)"
+        },
+        "rollout_intent": "test concept; if successful, roll out components as fleet remodels/refreshes in 2026"
+      },
+      "signet_performance_snapshot_reported": {
+        "quarter": "Q3 (most recent, as referenced)",
+        "sales_yoy_percent": 3.1,
+        "sales_usd": 1400000000,
+        "same_store_sales_percent": 3.0,
+        "net_income_usd": 20000000,
+        "net_income_yoy_percent_change": 185,
+        "raised_full_year_outlook": {
+          "sales_low_usd": 6700000000,
+          "sales_high_usd": 6830000000,
+          "same_store_sales_range_percent": {
+            "low": -0.1,
+            "high": 1.75
+          }
+        }
+      },
+      "quant_hooks": {
+        "dependent_variables_candidates": [
+          "store_level_conversion_and_ATV (if available)",
+          "category_share_shift (jewelry discretionary share)",
+          "Signet guidance revision frequency",
+          "foot_traffic_proxies in test markets"
+        ],
+        "mechanism_hypotheses": [
+          "experience-led formats lift self-purchase demand and conversion",
+          "QR-assisted assortment reduces lost sales from limited store inventory",
+          "consultations/customization increase attach rate and margin mix"
+        ],
+        "A_B_test_design_suggestion": {
+          "treatment": "The Edit markets/stores",
+          "control": "matched Zales stores by mall class/income/competition",
+          "outcomes": ["sales per sq ft", "transactions", "margin rate", "returns rate"]
+        }
+      }
+    },
+    {
+      "event_id": "retail_homedepot_supplychain_speed_2025_12_22",
+      "category": "omnichannel_supply_chain",
+      "published_date": "2025-12-22",
+      "headline": "Home Depot accelerates delivery speed via expanded distribution network and 'ship from best location' algorithm",
+      "entities": {
+        "company": "Home Depot",
+        "execs_named": ["Jordan Broggi", "Richard McPhail", "Billy Bastek", "Michael Rowe"],
+        "key_partner_example": "Rheem (water heaters)"
+      },
+      "reported_facts": {
+        "delivery_speed_metric": {
+          "share_same_or_next_day_in_stock_skus_today_percent": 55,
+          "multiple_vs_2022": 3.0
+        },
+        "network_buildout_since_2017": {
+          "facilities_added_approx": 200,
+          "market_delivery_operations_count": 160,
+          "direct_fulfillment_centers_count": 20,
+          "flatbed_distribution_centers_count": 17,
+          "status": "network buildout essentially completed; focus shifts to maximizing asset productivity"
+        },
+        "algorithm": {
+          "name": "ship from best location",
+          "inputs_cited": [
+            "customer profile",
+            "geography",
+            "available assets",
+            "inventory positioning"
+          ]
+        },
+        "extended_aisle_speed_improvement": {
+          "historical_non_store_stocked_delivery_days_range": [5, 9],
+          "now_extended_aisle_one_or_two_day_over_half": true,
+          "example_mechanism": "stock more SKUs in DFCs; ship to MDO as last-mile point"
+        },
+        "relay_program": {
+          "description": "overnight flatbed trailer drops at store lots; next-morning jobsite delivery",
+          "initial_market_example": "Atlanta",
+          "reach_extension_example": "Chattanooga adjacency",
+          "incremental_markets_expanded_into": 18
+        }
+      },
+      "quant_hooks": {
+        "dependent_variables_candidates": [
+          "on-time-delivery rate",
+          "missed-delivery rate",
+          "NPS/customer satisfaction proxies",
+          "online conversion rate",
+          "Pro segment revenue growth"
+        ],
+        "mechanism_hypotheses": [
+          "speed + reliability reduce abandonment and raise repeat purchase",
+          "DFC/MDO orchestration lowers last-mile cost per stop for bulky items",
+          "assortment expansion with fast delivery increases share in uncertain consumer environment"
+        ],
+        "model_features_to_engineer": [
+          "facility_density_per_market",
+          "share_of_orders_same_or_next_day",
+          "extended_aisle_fast_shipping_share",
+          "relay_enabled_flag_by_market",
+          "bulky_item_delivery_capacity_proxy"
+        ]
+      }
+    }
+  ]
+}
+
+{
+  "meta": {
+    "as_of_date_local": "2025-12-29",
+    "timezone": "America/Los_Angeles",
+    "source": "User-provided Manufacturing Dive excerpt (ISM December 2025 Supply Chain Planning Forecast; published Dec. 22, 2025; forecast published Dec. 16, 2025)",
+    "scope": "Extracted facts + quant-ready features about tariffs, price pass-through, reshoring, revenue/capex outlook"
+  },
+  "core_findings": {
+    "tariff_cost_pass_through_plans": {
+      "pass_all_costs_to_prices_percent": 32,
+      "mix_of_price_hikes_and_margin_absorption_percent": 42,
+      "tariffs_wont_affect_costs_percent": 6,
+      "pass_at_least_some_costs_percent": 86
+    },
+    "reshoring_vs_alternatives": {
+      "actively_looking_to_shift_production_domestically_percent": 36,
+      "do_not_intend_to_reshore_percent": 64,
+      "alternative_strategies_named": [
+        "no change to supply-chain partners",
+        "seek alternative trade partners in less tariff-impacted countries"
+      ]
+    },
+    "input_cost_outlook": {
+      "raw_material_price_increase_avg_2025_percent": 5.4,
+      "raw_material_price_increase_projected_2026_percent": 4.4
+    },
+    "sector_cycle_and_outlook": {
+      "manufacturing_contracted_ninth_consecutive_month_in_november": true,
+      "forecast_reversal_window": "first half of 2026 (pattern may reverse)"
+    },
+    "business_outlook_2026": {
+      "manufacturing_revenues_expected_growth_percent": 4.4,
+      "respondents_expect_higher_revenue_than_2025_majority": true,
+      "capital_expenditures_expected_growth_percent": 3.0,
+      "sentiment_characterization": "slight optimism"
+    }
+  },
+  "policy_and_uncertainty_context": {
+    "tariff_uncertainty": {
+      "issue": "Shifting tariff policy halted capex and hiring decisions through 2025 for many manufacturers",
+      "legal_status": "Supreme Court reviewing legality of tariffs (uncertainty perceived as settling)"
+    },
+    "tax_law_obBBA": {
+      "name": "One Big Beautiful Bill Act (OBBBA)",
+      "signed": "July 2025 (as stated)",
+      "provisions_cited": [
+        "locked in 21% corporate tax rate",
+        "allowed full deduction (full expensing) of qualifying machinery investments"
+      ],
+      "reported_effect_on_planned_capex_from_ISM_survey": {
+        "no_effect_percent": 59,
+        "reducing_capex_percent": 20
+      },
+      "interpretation_in_text": "Trade/economic uncertainty still muting capex confidence despite tax incentives"
+    }
+  },
+  "entities": {
+    "orgs": ["Institute for Supply Management (ISM)"],
+    "people": [
+      {
+        "name": "Susan Spence",
+        "role": "Chair of ISM Manufacturing PMI (as described)",
+        "key_quotes_gist": [
+          "Manufacturers are deciding to pass tariff-driven costs through to prices",
+          "Supreme Court review may reduce chaos and enable decisions",
+          "Optimism is 'slight' rather than strong"
+        ]
+      }
+    ]
+  },
+  "quant_hooks": {
+    "macro_channels": [
+      "inflation pass-through (PPI/CPI linkage)",
+      "corporate margin pressure (absorption vs pricing)",
+      "capex cycle sensitivity to policy uncertainty",
+      "trade diversion vs reshoring (supply-chain reconfiguration)"
+    ],
+    "constructible_indices": [
+      {
+        "name": "Tariff_PassThrough_Intention_Index",
+        "definition": "0–100 scale using (32% full pass-through + 42% partial pass-through) as intensity; adjust by sector pricing power proxies"
+      },
+      {
+        "name": "Reshoring_Commitment_Score",
+        "definition": "Share actively shifting production domestically (36%) vs not (64%); track over time for regime changes"
+      },
+      {
+        "name": "Manufacturing_Policy_Uncertainty_Capex_Drag",
+        "definition": "Combine: Supreme Court tariff review headline intensity + ISM capex expectations + OBBBA 'no effect/reducing' shares"
+      }
+    ],
+    "dependent_variables_candidates": [
+      "ISM_PMI (headline + prices paid + new orders components)",
+      "PPI intermediate goods / core goods inflation",
+      "CPI core goods inflation",
+      "industrial production growth",
+      "S&P 500 Industrials relative returns",
+      "gross margin trends (industrial/consumer durables cohorts)",
+      "capex growth (national accounts + company guidance aggregates)"
+    ],
+    "event_windows": [
+      {
+        "event": "ISM Supply Chain Planning Forecast release",
+        "date": "2025-12-16",
+        "windows": ["t=-3..+10 trading days", "t=0..+60 trading days"]
+      }
+    ],
+    "hypotheses_to_test": [
+      "Higher intended pass-through (86%+) predicts persistent goods inflation even if raw-material inflation decelerates (5.4% -> 4.4%).",
+      "Low reshoring intent (only 36%) implies trade diversion dominates; reshoring-led domestic capex uplift may be weaker than policy aims.",
+      "OBBBA incentives have muted near-term impact when trade uncertainty is high; capex response is conditional on tariff clarity."
+    ]
+  },
+  "agent_ready_feature_dictionary": {
+    "numerical_features": [
+      "pass_all_costs_to_prices_percent",
+      "mix_pass_and_absorb_percent",
+      "tariffs_no_cost_effect_percent",
+      "pass_some_costs_percent",
+      "reshore_active_percent",
+      "do_not_reshore_percent",
+      "raw_mat_inflation_2025_percent",
+      "raw_mat_inflation_2026_percent",
+      "revenue_growth_expectation_2026_percent",
+      "capex_growth_expectation_2026_percent",
+      "obbba_no_effect_percent",
+      "obbba_reduce_capex_percent"
+    ],
+    "categorical_features": [
+      "uncertainty_driver=tariffs",
+      "legal_status=supreme_court_review",
+      "strategy_set={price_hike, margin_absorb, reshoring, trade_partner_diversion, no_change}"
+    ],
+    "labels_or_targets_for_models": [
+      "next_6m_core_goods_inflation",
+      "next_4q_industrial_revenue_growth",
+      "next_4q_capex_growth",
+      "margin_compression_risk"
+    ]
+  }
+}
+{
+  "meta": {
+    "as_of_date_local": "2025-12-29",
+    "timezone": "America/Los_Angeles",
+    "source": "User-provided multi-article excerpts (Retail/Manufacturing/Logistics policy)",
+    "scope": "Quant-ready fact extraction for: de minimis phaseout, Duluth inventory optimization, planned 2027 China semiconductor tariffs, and Canada Post labor agreement"
+  },
+  "events": [
+    {
+      "event_id": "trade_de_minimis_phaseout_duty_revenue_2025",
+      "category": "trade_policy_customs_enforcement",
+      "published_date": "2025-12-23",
+      "headline": "US collects $1B+ in duties after de minimis phaseout; seizures of unsafe/noncompliant low-cost goods up 82%",
+      "entities": {
+        "agency": "U.S. Customs and Border Protection (CBP)",
+        "executives_named": [
+          { "name": "Rodney Scott", "role": "CBP Commissioner (quoted)" },
+          { "name": "Susan Thomas", "role": "Acting Exec Asst Commissioner, Office of Trade (quoted)" }
+        ],
+        "policy_tool": "De minimis exemption (previously duty/tax free under $800)"
+      },
+      "reported_facts": {
+        "duty_revenue_collected_2025_usd": 1000000000,
+        "shipments_covered_count": 246000000,
+        "threshold_pre_elimination_usd": 800,
+        "volume_trend": {
+          "annual_de_minimis_volumes_change_2020_to_2024": "more than doubled",
+          "value_of_de_minimis_eligible_goods_2024_usd": 64600000000
+        },
+        "phaseout_timeline": {
+          "may_2025": "ended de minimis eligibility for products from China and Hong Kong",
+          "aug_2025": "de minimis exemption eliminated (full phaseout as described)"
+        },
+        "enforcement_effects": {
+          "seizures_jump_percent": 82,
+          "seized_items_examples": ["counterfeit products", "narcotics", "faulty electronics"],
+          "process_change": "shift to traditional import methods requiring more granular shipment data"
+        },
+        "stated_rationales": [
+          "revenue capture that was 'slipping away'",
+          "leveling competition vs duty-free imports",
+          "stronger oversight / contraband prevention",
+          "domestic manufacturing protection concerns"
+        ]
+      },
+      "quant_hooks": {
+        "dependent_variables_candidates": [
+          "customs_duty_revenue (monthly)",
+          "parcel/cross-border DTC volumes (air/express)",
+          "CPI core goods inflation (pass-through via landed cost)",
+          "import compliance/seizure rate per 1M parcels",
+          "retail price indices for low-ticket categories (apparel, accessories, small electronics)"
+        ],
+        "mechanism_hypotheses": [
+          "Removing de minimis raises effective landed costs and increases retail prices for low-ticket imported goods.",
+          "Higher data visibility increases enforcement yield (seizures) and may deter illicit shipments.",
+          "Shift to formal entry increases brokerage/compliance costs and delivery times."
+        ],
+        "feature_fields_for_models": [
+          "threshold_pre_elimination_usd",
+          "share_of_shipments_affected_proxy (by category)",
+          "seizure_rate_change_percent",
+          "duty_revenue_per_shipment_usd (derived)"
+        ],
+        "derived_metrics": {
+          "implied_average_duty_per_shipment_usd": {
+            "value": 4.065,
+            "definition": "1,000,000,000 / 246,000,000",
+            "note": "Back-of-envelope from reported totals; not necessarily uniform across parcels."
+          }
+        }
+      }
+    },
+    {
+      "event_id": "retail_duluth_inventory_rightsize_2025_q3",
+      "category": "retail_operations_inventory",
+      "published_date": "2025-12-23",
+      "headline": "Duluth Trading inventory rightsizing drives 17% YoY inventory reduction and operational improvements; 20%+ SKU cuts planned for spring/summer 2026",
+      "entities": {
+        "company": "Duluth Trading Co.",
+        "executives_named": [
+          { "name": "Stephanie Pugliese", "role": "President & CEO (quoted)" },
+          { "name": "Heena Agrawal", "role": "SVP & CFO (quoted)" }
+        ],
+        "facility": {
+          "name": "Automated fulfillment center",
+          "location": "Adairsville, Georgia"
+        }
+      },
+      "reported_facts": {
+        "inventory_change": {
+          "q3_ending_inventory_usd": 192000000,
+          "yoy_inventory_change_usd": -39000000,
+          "yoy_inventory_change_percent": -17,
+          "q2_yoy_inventory_change_percent": -12
+        },
+        "sku_strategy": {
+          "spring_summer_2026_sku_cut_percent_min": 20,
+          "fall_winter_2026_sku_cut": "double-digit (not quantified)"
+        },
+        "service_level_metrics": {
+          "store_in_stock_level_improvement_bps": 300,
+          "share_units_shipped_from_adairsville_this_quarter_percent": 60,
+          "share_units_shipped_yoy_change_pp": 20
+        },
+        "process_changes": [
+          "enhanced enterprise planning discipline",
+          "optimize unit distribution and depth across fulfillment network",
+          "raise minimum presentation levels in stores",
+          "replenish high-velocity SKUs"
+        ]
+      },
+      "quant_hooks": {
+        "dependent_variables_candidates": [
+          "inventory_turns",
+          "gross_margin_rate",
+          "markdown_rate",
+          "in-stock rate / lost sales proxy",
+          "free_cash_flow"
+        ],
+        "mechanism_hypotheses": [
+          "SKU rationalization improves turns and reduces markdowns, lifting margin.",
+          "Automation + better allocation improves service levels with less inventory."
+        ],
+        "feature_fields_for_models": [
+          "inventory_yoy_percent",
+          "sku_reduction_percent",
+          "in_stock_improvement_bps",
+          "automated_fc_share_of_units"
+        ]
+      }
+    },
+    {
+      "event_id": "trade_china_semiconductor_tariffs_2027_06_23",
+      "category": "trade_policy_tariffs",
+      "published_date": "2025-12-24",
+      "headline": "US plans additional China semiconductor tariffs starting June 23, 2027; will stack on existing 50% Section 301 tariff",
+      "entities": {
+        "agency": "Office of the U.S. Trade Representative (USTR)",
+        "legal_authority": "Section 301",
+        "related_probe": "Section 232 probe into semiconductors (all countries) mentioned"
+      },
+      "reported_facts": {
+        "implementation_date": "2027-06-23",
+        "tariff_schedule": {
+          "initial_rate_immediate_percent": 0,
+          "rate_set_timing": "announced at least 30 days before implementation date",
+          "ramp_timing": "raised after 18 months (per filing)"
+        },
+        "stacking_note": "New duty stacks on top of existing 50% tariff on semiconductors from China",
+        "existing_tariff_percent": 50,
+        "investigation_context": {
+          "probe_initiated": "December 2024 (Biden administration)",
+          "stated_rationale": [
+            "China targeting semiconductor dominance is unreasonable and burdens/restricts US commerce",
+            "China exerts extraordinary control via political guidance and mandatory directives",
+            "dependence creates economic security vulnerabilities for critical sectors (military, automotive)"
+          ]
+        }
+      },
+      "quant_hooks": {
+        "dependent_variables_candidates": [
+          "semiconductor import volumes from China",
+          "pricing spreads for affected chip categories",
+          "capex/reshoring announcements in US semis supply chain",
+          "equity reactions of semi supply chain and downstream auto/industrial"
+        ],
+        "event_windows": [
+          "2025-12-23 (Federal Register filing date referenced)",
+          "2027-05-24/2027-06-23 (run-up window when rate is finalized)"
+        ],
+        "mechanism_hypotheses": [
+          "Long lead time may shift sourcing and inventories ahead of 2027.",
+          "Stacking tariffs increase incentive for non-China sourcing and domestic capacity."
+        ],
+        "feature_fields_for_models": [
+          "effective_tariff_stack_percent (unknown until new rate set)",
+          "lead_time_days_to_implementation",
+          "policy_uncertainty_headline_intensity"
+        ]
+      }
+    },
+    {
+      "event_id": "logistics_canada_post_cupw_tentative_deals_2025_12_22",
+      "category": "labor_relations_logistics",
+      "published_date": "2025-12-22",
+      "headline": "Canada Post and CUPW reach tentative 5-year agreements; strike/lockout pause during ratification; wage path set through Jan 31, 2029",
+      "entities": {
+        "employer": "Canada Post",
+        "union": "Canadian Union of Postal Workers (CUPW)",
+        "contracts": ["urban workers", "rural and suburban mail carriers"],
+        "status": "tentative; subject to ratification vote"
+      },
+      "reported_facts": {
+        "no_strike_lockout_commitment_during_ratification": true,
+        "term": {
+          "length_years": 5,
+          "effective_until": "2029-01-31"
+        },
+        "wage_increases": {
+          "year_1_percent": 6.5,
+          "year_2_percent": 3.0,
+          "years_3_to_5": "match annual CPI inflation rate"
+        },
+        "operational_change_named": "weekend parcel delivery model",
+        "negotiation_notes": {
+          "shippers_diverted_volume_during_disruptions": true,
+          "remaining_language_items": ["short-term disability benefits", "personal days"],
+          "language_finalization_target": "2026-01-16",
+          "union_recommendation": "National Executive Board recommends 'yes' vote"
+        }
+      },
+      "quant_hooks": {
+        "dependent_variables_candidates": [
+          "Canada Post parcel volumes",
+          "shipper diversion share to alternative carriers",
+          "on-time performance proxies",
+          "labor cost per parcel (modeled)",
+          "inflation-linked wage drift sensitivity"
+        ],
+        "mechanism_hypotheses": [
+          "Tentative deal reduces near-term disruption risk and stabilizes shipper routing.",
+          "Inflation-linked wage escalators embed CPI pass-through into carrier cost base."
+        ],
+        "feature_fields_for_models": [
+          "contract_term_years",
+          "wage_year1_percent",
+          "wage_year2_percent",
+          "wage_year3_to_5_indexed_to_CPI_flag",
+          "weekend_parcel_model_flag"
+        ]
+      }
+    }
+  ]
+}
+{
+  "as_of_date": "2025-12-30",
+  "dataset_name": "daily_briefing_fact_pack",
+  "scope": {
+    "themes": [
+      "equity_outlook",
+      "m_and_a",
+      "ai_infrastructure_capex",
+      "monetary_policy",
+      "healthcare_drug_pricing",
+      "autos_ev_demand",
+      "commercial_aerospace_orders",
+      "consumer_internet_m_and_a"
+    ],
+    "geography": ["US", "China", "Global"]
+  },
+  "events": [
+    {
+      "event_id": "eq_outlook_2026_streak",
+      "event_date": "2025-12-30",
+      "category": "equity_outlook",
+      "title": "Wall Street expects US equities to rally in 2026, extending multi-year gains",
+      "entities": {
+        "indexes": ["S&P 500"],
+        "people": ["Ed Yardeni"]
+      },
+      "key_facts": [
+        {
+          "fact": "If US equities rise in 2026, it would be the 4th straight year of annual gains and the longest winning streak in nearly two decades (per the excerpt).",
+          "value": null,
+          "unit": null
+        },
+        {
+          "fact": "S&P 500 is up about 90% from its October 2022 low (per the excerpt).",
+          "value": 90,
+          "unit": "percent"
+        }
+      ],
+      "quant_hooks": {
+        "primary_measures": [
+          "calendar-year total return streak length",
+          "drawdown recovery multiple since Oct-2022 low",
+          "market breadth / concentration (e.g., Magnificent 7 share of index returns)"
+        ],
+        "suggested_models": [
+          "regime switching (bull/bear) on macro + breadth features",
+          "index return attribution vs top-7 concentration",
+          "scenario analysis: soft-landing vs inflation re-acceleration vs earnings shock"
+        ]
+      },
+      "risk_flags": [
+        "macro: rising unemployment, sticky inflation",
+        "policy: trade wars, Fed independence concerns",
+        "valuation: AI bubble concerns"
+      ]
+    },
+    {
+      "event_id": "mna_wbd_paramount_skydance_netflix",
+      "event_date": "2025-12-30",
+      "category": "m_and_a",
+      "title": "Warner Bros. Discovery expected to reject Paramount Skydance hostile bid; Netflix proposal viewed as lower-risk",
+      "entities": {
+        "companies": ["Warner Bros. Discovery", "Paramount Skydance", "Netflix"],
+        "people": ["Larry Ellison"]
+      },
+      "deal_terms_reported": {
+        "paramount_skydance_bid_value": 108400000000,
+        "paramount_skydance_bid_type": "hostile_takeover_bid",
+        "paramount_skydance_price_per_share": 30.0,
+        "currency": "USD",
+        "netflix_proposal_value": 82700000000,
+        "reported_breakup_fee_if_wbd_exits_netflix_deal": 2800000000
+      },
+      "decision_drivers_reported": [
+        "board concerns about financing certainty and execution risk",
+        "concern that debt management flexibility may be constrained",
+        "breakup-fee exposure tied to alternative deal path"
+      ],
+      "quant_hooks": {
+        "primary_measures": [
+          "deal-spread / implied probability of completion",
+          "equity + credit (CDS/spread) reaction around bid headlines",
+          "breakup-fee expected value under competing deal trees"
+        ],
+        "suggested_models": [
+          "event study with multi-window abnormal returns",
+          "M&A arb: logistic model of completion probability using terms + regulatory signals",
+          "credit-equity joint model: leverage/financing constraint sensitivity"
+        ]
+      }
+    },
+    {
+      "event_id": "ai_pick_and_shovel_rotation",
+      "event_date": "2025-12-30",
+      "category": "ai_infrastructure_capex",
+      "title": "Investor attention shifts from headline AI names to data-center ‘pick-and-shovel’ suppliers",
+      "entities": {
+        "investor_firms": ["Tortoise Capital (referenced in excerpt)"],
+        "sectors": [
+          "data center developers",
+          "power & grid",
+          "cooling / thermal management",
+          "construction & engineering",
+          "networking / interconnect"
+        ]
+      },
+      "key_facts": [
+        {
+          "fact": "Narrative shift: focus ‘where the money is being spent’ (infrastructure enabling hyperscaler capex) rather than only chips/apps.",
+          "value": null,
+          "unit": null
+        }
+      ],
+      "quant_hooks": {
+        "primary_measures": [
+          "capex proxy series (hyperscaler capex, data-center permits, interconnection queue, utility load growth)",
+          "relative performance: infra suppliers vs semis vs megacap tech",
+          "earnings sensitivity to power prices / construction backlogs"
+        ],
+        "suggested_models": [
+          "factor rotation model (growth/quality/AI infra) with capex surprises",
+          "supply-chain linkage mapping from hyperscaler capex to upstream vendors",
+          "pairs/long-short basket: infra suppliers vs headline AI beneficiaries"
+        ]
+      }
+    },
+    {
+      "event_id": "fed_minutes_dec_2025_division",
+      "event_date": "2025-12-30",
+      "category": "monetary_policy",
+      "title": "Fed minutes show divisions after December cut; path depends on inflation progress and data quality",
+      "entities": {
+        "institutions": ["Federal Reserve"]
+      },
+      "key_facts": [
+        {
+          "fact": "December 2025 meeting cut policy rate by 25 bps to 3.5%–3.75%.",
+          "value": [3.5, 3.75],
+          "unit": "percent"
+        },
+        {
+          "fact": "Minutes describe meaningful internal division; projections signal a cautious 2026 path (median expectation: about one cut).",
+          "value": 1,
+          "unit": "cut_in_2026_median_projection"
+        },
+        {
+          "fact": "Unemployment referenced around 4.6% in contemporaneous reporting.",
+          "value": 4.6,
+          "unit": "percent"
+        }
+      ],
+      "quant_hooks": {
+        "primary_measures": [
+          "OIS/FF futures repricing (1m/3m/1y)",
+          "term premium + curve shifts (2s10s, 5s30s)",
+          "rate-vol (swaption/implied) response to minutes"
+        ],
+        "suggested_models": [
+          "policy reaction function backtest (Taylor-ish + labor slack + inflation trend)",
+          "minutes sentiment scoring → changes in rate-cut probability",
+          "macro nowcast robustness: adjust for data disruptions"
+        ]
+      }
+    },
+    {
+      "event_id": "health_cancer_drug_pricing_bloomberg",
+      "event_date": "2025-12-30",
+      "category": "healthcare_drug_pricing",
+      "title": "Cancer drug launch prices and survival-benefit evidence gap highlighted",
+      "entities": {
+        "sector": ["pharmaceuticals", "health insurers", "providers"]
+      },
+      "key_facts": [
+        {
+          "fact": "Median initial price of new cancer drugs has quadrupled (inflation-adjusted) since the early 2000s to about $25,000 per month (as summarized from Bloomberg reporting referenced in the excerpt).",
+          "value": 25000,
+          "unit": "USD_per_month"
+        },
+        {
+          "fact": "Bloomberg analysis: fewer than half of cancer drugs approved since 2000 have been shown to extend patient survival for any approved use (per Bloomberg summary/podcast page).",
+          "value": 0.5,
+          "unit": "share_threshold"
+        }
+      ],
+      "quant_hooks": {
+        "primary_measures": [
+          "drug launch price index (oncology) vs CPI-medical vs wages",
+          "evidence quality metrics (OS benefit, QoL endpoints, surrogate endpoint usage)",
+          "payer pressure indicators (coverage policy changes, prior auth intensity)"
+        ],
+        "suggested_models": [
+          "difference-in-differences on policy/payment caps vs launch pricing",
+          "event study on pharma/insurer stocks around major investigative releases",
+          "benefit-cost meta model linking trial endpoints to implied value/price"
+        ]
+      }
+    },
+    {
+      "event_id": "autos_tesla_publishes_consensus_estimates",
+      "event_date": "2025-12-30",
+      "category": "autos_ev_demand",
+      "title": "Tesla posts Wall Street delivery consensus; expectations point to continued YoY declines",
+      "entities": {
+        "companies": ["Tesla"]
+      },
+      "key_facts": [
+        {
+          "fact": "Tesla posted ‘company-compiled’ consensus estimate for Q4 2025 deliveries: 422,850 units (about -15% YoY).",
+          "value": 422850,
+          "unit": "vehicles"
+        },
+        {
+          "fact": "Reporting indicates Tesla is on track for a second consecutive annual delivery decline; Reuters cited analyst estimates for ~7.8% drop for the year.",
+          "value": -7.8,
+          "unit": "percent_yoy"
+        }
+      ],
+      "quant_hooks": {
+        "primary_measures": [
+          "delivery surprises vs consensus and drift into print",
+          "regional demand proxies (registrations, incentives, tax credit changes)",
+          "margin sensitivity to mix + pricing + credits"
+        ],
+        "suggested_models": [
+          "nowcast deliveries using registrations + inventory days + incentive intensity",
+          "options-implied move vs realized move around deliveries/earnings",
+          "cross-sectional EV competition model (price/feature vs share)"
+        ]
+      }
+    },
+    {
+      "event_id": "aero_air_china_airbus_order",
+      "event_date": "2025-12-30",
+      "category": "commercial_aerospace_orders",
+      "title": "Air China agrees to buy 60 Airbus A320neo-family aircraft",
+      "entities": {
+        "companies": ["Air China", "Airbus"]
+      },
+      "key_facts": [
+        {
+          "fact": "Agreement to purchase 60 A320neo aircraft; deal value about $9.5B based on list prices (per reporting).",
+          "value": 60,
+          "unit": "aircraft"
+        },
+        {
+          "fact": "Deliveries scheduled in phases from 2028 through 2032.",
+          "value": ["2028", "2032"],
+          "unit": "delivery_window_years"
+        }
+      ],
+      "quant_hooks": {
+        "primary_measures": [
+          "airframer backlog and delivery cadence",
+          "China airline capacity expansion vs international travel demand",
+          "FX and financing sensitivity (CNY/USD, leasing rates)"
+        ],
+        "suggested_models": [
+          "order-to-delivery pipeline model",
+          "airline capacity → RPK/ASK → profitability scenario analysis",
+          "supplier read-through basket returns around order headlines"
+        ]
+      }
+    },
+    {
+      "event_id": "consumer_food52_bankruptcy_sale",
+      "event_date": "2025-12-30",
+      "category": "consumer_internet_m_and_a",
+      "title": "America’s Test Kitchen agrees to buy Food52 after bankruptcy filing",
+      "entities": {
+        "companies": ["America’s Test Kitchen", "Food52"]
+      },
+      "key_facts": [
+        {
+          "fact": "America’s Test Kitchen agreed to purchase Food52 for about $6.5 million (reported).",
+          "value": 6500000,
+          "unit": "USD"
+        },
+        {
+          "fact": "Food52 said it filed bankruptcy after its lender unexpectedly swept cash from its accounts (reported).",
+          "value": null,
+          "unit": null
+        }
+      ],
+      "quant_hooks": {
+        "primary_measures": [
+          "distressed M&A valuation multiples (revenue, gross profit where available)",
+          "consumer discretionary/ads sensitivity for recipe/media sites",
+          "working-capital and lender-control risk signals"
+        ],
+        "suggested_models": [
+          "distress prediction: liquidity + covenant risk scoring",
+          "private market comps for DTC/content hybrids",
+          "news-impact mapping to traffic and affiliate revenue proxies"
+        ]
+      }
+    }
+  ]
+}
+{
+  "event_id": "micro_discretionary_demand_signal_nye_bar_2025_12_31",
+  "event_date": "2025-12-31",
+  "category": "micro_consumer_discretionary",
+  "title": "NYE venue shows sharp drop in pricing power and demand versus prior year",
+  "location": {
+    "type": "local_venue",
+    "notes": "User-observed bar; exact city not specified"
+  },
+  "observations": {
+    "prior_year_cover_usd": 50,
+    "this_year_cover_usd": 0,
+    "midnight_promo_cocktail_usd": 5,
+    "crowd_level": "not busy",
+    "attire_norms": "nobody dressed up"
+  },
+  "derived_metrics": {
+    "cover_change_usd": -50,
+    "pricing_power_index_cover": 0.0
+  },
+  "economic_interpretation_hypotheses": [
+    "Local discretionary demand is weaker than prior year (left-shift in demand curve)",
+    "Venue pricing power deteriorated; higher price sensitivity and/or substitution away from going out",
+    "Expectations reset by venue (promos suggest anticipated low turnout)"
+  ],
+  "quant_hooks": {
+    "recommended_proxies_to_join": [
+      "local bar/restaurant reservations (OpenTable-like indices)",
+      "local foot traffic indices (SafeGraph/Placer-type)",
+      "credit/debit spend on dining & nightlife (aggregators)",
+      "rideshare surge frequency and price multipliers",
+      "Google Trends for 'bars near me', 'NYE tickets', etc.",
+      "local unemployment claims / layoffs headlines (optional)"
+    ],
+    "simple_model_features": [
+      "cover_price_yoy_change",
+      "promo_depth (promo_price / normal_price)",
+      "crowd_index",
+      "attire_index"
+    ],
+    "target_variables": [
+      "next_1_3m_local_services_spend",
+      "restaurant_bar_sales_yoy",
+      "consumer_confidence_local_proxy"
+    ]
+  }
+}

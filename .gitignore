@@ -1,0 +1,46 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# ---- Credentials / config with secrets ----
+gmail_config.json
+*.db
+*.db.json
+.env
+
+# ---- Personal / downloaded data ----
+downloaded_emails/
+articles/
+data/
+results/
+debugging/
+txtLibrary/
+scriptures/
+questions/
+listOfNYSE/
+
+# ---- Large CSV / data files ----
+gmail_hyperlinks.csv
+file_catalog.csv
+file_details.csv
+output.csv
+link_skip_counts.json
+reply_options.json
+
+# ---- Logs ----
+*.log
+
+# ---- Binaries ----
+*.exe
+*.dll
+
+# ---- Office temp files ----
+~$*
+
+# ---- OS junk ----
+Thumbs.db
+Desktop.ini

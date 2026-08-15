@@ -1,0 +1,167 @@
+1. You are a strict stock-impact classifier.
+
+Event brief (Retail credit + CRE stress; user-provided; no external verification):
+
+* Saks Global was downgraded by S&P after a missed interest payment, signaling **retail credit stress** (especially luxury/department stores).
+* This raises the probability of **retail bankruptcies in 2026** and tightens **mall-linked CRE valuations** and refinancing conditions.
+* Implications: higher cost of capital for discretionary retailers, weaker cash-flow coverage, potential knock-on effects to landlords, lenders, CMBS, and mall-adjacent service providers.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+
+* Output Up if the brief is meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+2. You are a strict stock-impact classifier.
+
+Event brief (Platform power + AI/automation shift; user-provided; no external verification):
+
+* Amazon launches a dedicated **Alexa+ web experience**, reinforcing **platformization of commerce** and Big Tech leverage in retail.
+* Brands complain Amazon lists products without permission, signaling **platform bargaining power** and potential pressure on **brand pricing power** and channel control.
+* Retail operations continue shifting toward **dark stores / non-customer-facing fulfillment**, reducing traditional retail labor reliance and accelerating automation.
+* Major retailers signal an **AI governance arms race** (board-level tech/AI oversight), implying continued AI/automation capex and execution risk.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+
+* Output Up if the brief is meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+3. You are a strict stock-impact classifier.
+
+Event brief (Holiday resilience + post-holiday headwinds + portfolio actions; user-provided; no external verification):
+
+* U.S. e-commerce holiday spend was about **$258B**, indicating **nominal consumer resilience** and continued e-commerce share gains.
+* Post-holiday **returns are expected to spike**, creating negative Q1 revenue adjustments and higher reverse-logistics costs; “returns-as-a-service” expands.
+* Small retailers saw sales down despite higher traffic, implying **discounting/returns-driven margin compression** and a K-shaped dynamic (scale wins, independents lose).
+* Consumers reallocate baskets toward “wellness/essential discretionary” categories.
+* Nike is rumored to consider divesting Converse, signaling portfolio rationalization amid softer global apparel demand.
+* Furniture tariff increases were delayed, offering near-term goods inflation relief and a temporary demand/cost tailwind for some durable categories.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+
+* Output Up if the brief is meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+
+4. You are a strict stock-impact classifier.
+
+Event brief (Logistics inflation + reverse-logistics capex + cyber premiums; user-provided; no external verification):
+
+* Transpacific ocean freight rates are spiking at the start of 2026, signaling a return of **early-year logistics inflation** (higher Freight CPI/PPI for imported goods).
+* This pressures **retail and importer margins** via higher transportation costs, while benefiting some carriers/forwarders/logistics providers.
+* FedEx is investing heavily in **returns infrastructure**, treating reverse logistics as a **core growth vector** rather than a cost center; UPS/Happy Returns deploys AI to reduce returns fraud (returns abuse materially impacts profitability).
+* As manufacturers adopt AI/cloud, **cyber risk exposure** rises, increasing operational fragility and potentially lifting **insurance and cyber-risk premiums**.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+
+* Output Up if the brief is meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+5. You are a strict stock-impact classifier.
+
+Event brief (Trade-policy uncertainty + tariff refunds + enforcement revenue; user-provided; no external verification):
+
+* Supreme Court skepticism about tariff authority raises **trade policy uncertainty**; the risk of **court-ordered tariff refunds** is very large (headline: >$133.5B), creating potential retroactive cash-flow effects and fiscal uncertainty.
+* U.S. plans propose new China chip tariffs, implying renewed **semiconductor supply-chain fragmentation** and higher semiconductor cost volatility.
+* Furniture tariff hikes are delayed one year, providing temporary **goods inflation relief**.
+* De minimis phaseout is expected to generate about **$1B in duty revenue**, implying structural tightening of cross-border e-commerce economics and higher customs enforcement intensity.
+* Agricultural exemptions (e.g., coffee/Brazil) imply selective supply relief and commodity price dispersion.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+
+* Output Up if the brief is meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+6. You are a strict stock-impact classifier.
+
+Event brief (Manufacturing softness + regionalization capex + labor-cost floor; user-provided; no external verification):
+
+* U.S. manufacturing PMI hit the lowest point of 2025, signaling a contractionary setup entering 2026 (pressure on industrial production and manufacturing employment).
+* Despite this, targeted logistics investment continues: Volvo plans a ~$37.7M distribution hub in Washington state, indicating confidence in **North American regionalization** and domestic logistics buildout.
+* FedEx expands B2B logistics (e.g., BMW win), suggesting **B2B logistics resilience** even if consumer demand is mixed.
+* Manufacturers plan price hikes driven by reshoring + tariffs, implying a higher **structural inflation floor** and margin pressure for small-to-mid manufacturers.
+* Labor unrest/strikes are treated as a normalized baseline; Canada Post’s tentative agreement reduces strike tail risk but bakes in higher long-run logistics wage inflation.
+* A discretionary signal: Jim Beam halts production at a flagship distillery, suggesting potential demand weakness or inventory overhang in alcohol.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+
+* Output Up if the brief is meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+7. You are a strict stock-impact classifier.
+
+Event brief (Autonomous trucking + telecom capex; user-provided; no external verification):
+
+* Autonomous trucking deployment moves from pilot risk toward infrastructure-backed rollout via **telecom partnerships** (e.g., Kodiak–Verizon), implying rising **telecom + AV capex** and commercialization momentum.
+* AI/tech adoption in trucking is framed as **cost-containment** (routing, theft prevention, claims mitigation) rather than growth, favoring vendors enabling lower opex per mile and improved insurance outcomes.
+* Hiring outlook improves, but **skills/AI fluency bottlenecks** drive wage bifurcation (dispersion) rather than a broad hiring boom; long-run driver labor elasticity declines.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+
+* Output Up if the brief is meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+8. You are a strict stock-impact classifier.
+
+Event brief (Freight cycle soft + policy subsidies + equipment capex headwinds; user-provided; no external verification):
+
+* Manufacturing PMI hits a 2025 low, implying weak inbound freight volumes and lower freight ton-miles.
+* DOT offers **$118.8M in grants** supporting fleet modernization (public-sector subsidy tailwind for select equipment/tech).
+* **Class 8 truck orders remain subdued** as carriers delay capex amid demand uncertainty; potential emissions-driven pre-buy risk resurfaces (headline: up to ~$9,500 per truck impact), creating future vehicle cost inflation risk.
+* Industry expects **rate stabilization**, not a strong upcycle.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+
+* Output Up if the brief is meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.
+
+9. You are a strict stock-impact classifier.
+
+Event brief (Capacity washout + labor tightening + lane reconfiguration; user-provided; no external verification):
+
+* Carrier shutdowns continue, signaling capacity washout and higher small-carrier failure rates; consolidation remains slow and balance sheets stressed.
+* Enforcement actions (non-domiciled CDL scrutiny, English proficiency enforcement) tighten the driver labor pool, raising compliance costs and driver scarcity near term.
+* FMCSA preserves youth apprenticeship pathways, partially mitigating long-run driver shortage and potentially tempering long-run wage acceleration.
+* Reshoring shifts freight lanes: more short-haul regional distribution demand, less import-driven long-haul/port volume; rail operators see rising modal competition from AV trucking.
+* Alternative-fuel trucking pilots (hydrogen/fuel-cell) continue but are not yet scalable; ROI clarity remains low near term.
+* Tariffs are expected to disproportionately affect trucking, suppressing some fleet reinvestment cycles and raising demand sensitivity to trade policy.
+
+Task:
+For the given company (ticker/name provided separately), judge the *net 3–12 month* impact of this event brief on the stock:
+
+* Output Up if the brief is meaningfully bullish for fundamentals/valuation
+* Output Down if meaningfully bearish
+* Output Unclear if not material / no clear linkage / mixed
+
+Return EXACTLY ONE WORD on a single line: Up, Down, or Unclear.

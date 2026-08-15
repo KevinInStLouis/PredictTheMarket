@@ -1,0 +1,76 @@
+You’re in **PowerShell on Windows**, so two separate things are happening:
+
+## 1) `source .venv/bin/activate` is a Linux/macOS command
+
+In PowerShell, activate your venv like this (pick the one that matches how you created it):
+
+### If your venv is `.venv` in the project folder
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### If PowerShell blocks activation (execution policy)
+
+Run this once in PowerShell (CurrentUser scope is typical), then try activation again:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+```
+
+### If you’re using CMD instead (not PowerShell)
+
+```bat
+.\.venv\Scripts\activate.bat
+```
+
+---
+
+## 2) `ModuleNotFoundError: No module named 'openai'`
+
+That means the **Python you ran** doesn’t have the `openai` package installed (likely because the venv isn’t activated, or you installed it globally but you’re running a different interpreter).
+
+### Do this in PowerShell after activating the venv:
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install openai
+```
+
+### Sanity check you’re using the venv Python
+
+```powershell
+where python
+python -c "import sys; print(sys.executable)"
+python -c "import openai; print('openai OK')"
+```
+
+You should see the executable path pointing to something like:
+`...\LMAgent\.venv\Scripts\python.exe`
+
+---
+
+## Common “gotcha” fix: install with the exact interpreter you run
+
+Even if you don’t activate, you can force-install into the venv like:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install openai
+```
+
+---
+
+## Extra: your `agent_llm_studio.py` uses `from openai import OpenAI`
+
+That import works for the **newer OpenAI Python SDK**. After installing, if you still get errors, paste the next traceback and I’ll tell you whether you need:
+
+* a different `openai` version, or
+* a small change in `agent_llm_studio.py` to match the SDK version you installed.
+
+If you run these two commands and paste output, I can pinpoint it immediately:
+
+```powershell
+python --version
+python -m pip show openai
+```
