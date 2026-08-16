@@ -422,26 +422,164 @@ Answer with only an integer from 1 (very unlikely) to 99 (very likely)."""
     return 50
 
 
+# =============================================================================
+# Combined triple scoring (single LLM call per article×stock)
+# =============================================================================
+
+SYSTEM_PROMPT_ARTICLE_TRIPLE = """You are evaluating ONE news article against ONE publicly traded company.
+
+Use only:
+1. information contained in the supplied article;
+2. company context supplied in this request;
+3. information that would have been reasonably available before the article timestamp.
+Do not use knowledge of the stock's later price movement.
+
+The company named in the article is NOT necessarily the company being asked about.
+
+Output EXACTLY three numbers as JSON, nothing else:
+
+{
+  "direction": -1, 0, or 1,
+  "relevance": integer 1-99,
+  "revision": integer 0-4
+}
+
+direction: 1 = article is BULLISH for this company's stock, 0 = NEUTRAL / no clear impact,
+-1 = BEARISH.
+
+relevance: how likely this article is to materially affect this specific company's stock.
+1 = almost completely irrelevant, 99 = highly likely to materially move the stock.
+Consider sector, business model, supply chain, customers, geography, and direct mention.
+
+revision: EXPECTATION-REVISION MAGNITUDE. After accounting for what reasonable investors
+were likely to have already expected immediately before this article, how large a revision
+to expectations for this company should this article cause?
+Do NOT score whether the news is bullish or bearish (that is 'direction').
+Do NOT score simple article relevance (that is 'relevance').
+Score only the MAGNITUDE of the change from the prior expectation:
+  0 = essentially no revision; stale, fully expected, or economically trivial
+  1 = small revision
+  2 = meaningful revision
+  3 = large revision
+  4 = exceptional revision
+When explicit consensus estimates, prior guidance, forecasts, prior announced policy, or
+other expectation anchors occur in the article, use them. When no reliable expectation
+anchor exists, be conservative rather than assuming the event was surprising.
+
+Be conservative. Do not manufacture precision when the article does not support it.
+Return valid JSON only."""
+
+
+def score_article_triple(article_headline: str, article_text: str, ticker: str, company_name: str) -> dict:
+    """
+    Single LLM call returning all three article×stock scores at once:
+      {"direction": -1/0/1, "relevance": 1-99, "revision": 0-4}
+
+    Routed through the least-loaded router, so the two Ollama boxes round-robin
+    across stocks (one call per stock instead of two = ~2x throughput).
+
+    Defaults on failure: {"direction": 0, "relevance": 50, "revision": 0}.
+    """
+    user_prompt = f"""Article headline: {article_headline}
+
+Article text:
+{article_text[:2000]}
+
+Company: {ticker} ({company_name})
+
+Return ONLY the JSON object with direction, relevance, and revision."""
+
+    try:
+        content = _post(
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT_ARTICLE_TRIPLE},
+                {"role": "user", "content": user_prompt},
+            ],
+            max_tokens=64,
+            temperature=0.0,
+        )
+    except Exception as e:
+        print(f"[WARN] LLM triple-score request failed for {ticker}: {e}")
+        return {"direction": 0, "relevance": 50, "revision": 0}
+
+    return _parse_triple_response(content)
+
+
+def _parse_triple_response(content: str) -> dict:
+    """Best-effort parse of the triple-score JSON, with regex fallbacks."""
+    result = {"direction": 0, "relevance": 50, "revision": 0}
+    if not content:
+        return result
+
+    data = None
+    start = content.find("{")
+    end = content.rfind("}")
+    if start != -1 and end > start:
+        try:
+            import json as _json
+            data = _json.loads(content[start:end + 1])
+        except Exception:
+            data = None
+
+    if isinstance(data, dict):
+        try:
+            d = int(data.get("direction", 0))
+            result["direction"] = 1 if d > 0 else (-1 if d < 0 else 0)
+        except (TypeError, ValueError):
+            pass
+        try:
+            rel = int(data.get("relevance", 50))
+            result["relevance"] = max(1, min(99, rel))
+        except (TypeError, ValueError):
+            pass
+        try:
+            rev = int(data.get("revision", 0))
+            result["revision"] = max(0, min(4, rev))
+        except (TypeError, ValueError):
+            pass
+        return result
+
+    # Regex fallback: pull the three numbers out of free text
+    m = re.search(r"direction\"?\s*[:=]\s*(-?\d)", content, re.IGNORECASE)
+    if m:
+        d = int(m.group(1))
+        result["direction"] = 1 if d > 0 else (-1 if d < 0 else 0)
+    m = re.search(r"relevance\"?\s*[:=]\s*(\d{1,2})", content, re.IGNORECASE)
+    if m:
+        result["relevance"] = max(1, min(99, int(m.group(1))))
+    m = re.search(r"revision\"?\s*[:=]\s*([0-4])", content, re.IGNORECASE)
+    if m:
+        result["revision"] = int(m.group(1))
+    return result
+
+
 def dual_article_score(article_headline: str, article_text: str, ticker: str, company_name: str) -> dict:
     """
-    Fire direction and likelihood LLM calls in parallel against pinned endpoints.
-    Returns {"direction": int, "likelihood": int, "bs": float}.
-    """
-    from concurrent.futures import ThreadPoolExecutor
+    Score one article against one stock.
 
-    with ThreadPoolExecutor(max_workers=2) as executor:
-        direction_future = executor.submit(
-            score_article_direction, article_headline, article_text, ticker, company_name, 0
-        )
-        likelihood_future = executor.submit(
-            score_article_likelihood, article_headline, article_text, ticker, company_name, 1
-        )
-        direction = direction_future.result()
-        likelihood = likelihood_future.result()
+    Uses a SINGLE combined LLM call (score_article_triple) routed through the
+    least-loaded router, so both Ollama boxes round-robin across stocks.
+
+    Returns:
+        {
+          "direction":  -1/0/1,          # bear / neutral / bull
+          "likelihood": 1-99,            # P(relevance), legacy name kept
+          "revision":   0-4,             # expectation-revision magnitude
+          "bs":         direction * (likelihood / 50),          # legacy score
+          "x":          direction * (likelihood / 100) * (revision / 4),  # research score
+        }
+    """
+    scores = score_article_triple(article_headline, article_text, ticker, company_name)
+    direction = scores["direction"]
+    likelihood = scores["relevance"]
+    revision = scores["revision"]
 
     bs = direction * (likelihood / 50.0)
+    x = direction * (likelihood / 100.0) * (revision / 4.0)
     return {
         "direction": direction,
         "likelihood": likelihood,
+        "revision": revision,
         "bs": round(bs, 4),
+        "x": round(x, 4),
     }

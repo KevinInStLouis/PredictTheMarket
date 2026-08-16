@@ -177,7 +177,7 @@ def show_menu():
     print("  UTILITIES")
     print("  [7] Check Ollama Connection")
     print("  [8] Calculate Dual-LLM Rankings")
-    print("  [9] Gainer Probability Analysis (+7%)")
+    print("  [9] Gainer Probability Analysis (Random-Walk PMF)")
     print("  [10] TimeSeries Long-Hold Analyzer")
     print()
     print("  [0] Exit")
@@ -1108,7 +1108,7 @@ def _score_one_article_to_matrix(
             except Exception as e:
                 debug_fn(f"Company {company.ticker}: {type(e).__name__}: {e}")
                 failed += 1
-                result = {"direction": 0, "likelihood": 50, "bs": 0.0}
+                result = {"direction": 0, "likelihood": 50, "revision": 0, "bs": 0.0, "x": 0.0}
 
             if company.ticker not in matrix:
                 matrix[company.ticker] = {"company_name": company.name, "scores": {}}
@@ -1831,7 +1831,7 @@ def run_auto_article_scoring(no_wait: bool = False):
     Results are written as a CSV matrix:
       rows    = stocks
       columns = articles
-      cells   = JSON {"direction": int, "likelihood": int, "bs": float}
+      cells   = JSON {"direction": int, "likelihood": int, "revision": int, "bs": float, "x": float}
     """
     import json
     import csv
@@ -1932,7 +1932,7 @@ def run_auto_article_scoring(no_wait: bool = False):
         print(f"  Dual-LLM Article-by-Article Stock Scoring")
         print(f"  Articles: {len(captured)} | Companies: {len(companies)}")
         print(f"  Output: {matrix_path.name}")
-        print('  Cell format: {"direction": 1, "likelihood": 75, "bs": 1.5}')
+        print('  Cell format: {"direction": 1, "likelihood": 75, "revision": 3, "bs": 1.5, "x": 0.5625}')
         print(f"{'='*60}")
 
         # Load existing matrix if present
@@ -1998,7 +1998,7 @@ def run_auto_article_scoring(no_wait: bool = False):
                         if dash:
                             dash.log(f"  [ERROR] {company.ticker}: {e}")
                         failed += 1
-                        result = {"direction": 0, "likelihood": 50, "bs": 0.0}
+                        result = {"direction": 0, "likelihood": 50, "revision": 0, "bs": 0.0, "x": 0.0}
 
                     if company.ticker not in matrix:
                         matrix[company.ticker] = {"company_name": company.name, "scores": {}}
@@ -2152,9 +2152,11 @@ def run_dual_llm_rankings():
     totals: dict[str, dict] = defaultdict(lambda: {
         "company_name": "",
         "total_bs": 0.0,
+        "total_x": 0.0,
         "articles_scored": 0,
         "avg_direction": 0.0,
         "avg_likelihood": 0.0,
+        "avg_revision": 0.0,
     })
 
     print("\nCalculating dual-LLM rankings from JSON matrix...")
@@ -2169,6 +2171,7 @@ def run_dual_llm_rankings():
 
             direction_sum = 0
             likelihood_sum = 0
+            revision_sum = 0
             valid_cells = 0
 
             for col in article_cols:
@@ -2178,8 +2181,10 @@ def run_dual_llm_rankings():
                 try:
                     data = json.loads(cell)
                     totals[ticker]["total_bs"] += float(data.get("bs", 0))
+                    totals[ticker]["total_x"] += float(data.get("x", 0))
                     direction_sum += int(data.get("direction", 0))
                     likelihood_sum += int(data.get("likelihood", 50))
+                    revision_sum += int(data.get("revision", 0))
                     valid_cells += 1
                 except (json.JSONDecodeError, ValueError):
                     continue
@@ -2188,6 +2193,7 @@ def run_dual_llm_rankings():
             if valid_cells > 0:
                 totals[ticker]["avg_direction"] = round(direction_sum / valid_cells, 4)
                 totals[ticker]["avg_likelihood"] = round(likelihood_sum / valid_cells, 4)
+                totals[ticker]["avg_revision"] = round(revision_sum / valid_cells, 4)
 
     rows = []
     for ticker, data in totals.items():
@@ -2195,14 +2201,16 @@ def run_dual_llm_rankings():
             "ticker": ticker,
             "company_name": data["company_name"],
             "total_bs": round(data["total_bs"], 4),
+            "total_x": round(data["total_x"], 4),
             "articles_scored": data["articles_scored"],
             "avg_direction": data["avg_direction"],
             "avg_likelihood": data["avg_likelihood"],
+            "avg_revision": data["avg_revision"],
         })
 
     rows.sort(key=lambda r: r["total_bs"], reverse=True)
 
-    fieldnames = ["ticker", "company_name", "total_bs", "articles_scored", "avg_direction", "avg_likelihood"]
+    fieldnames = ["ticker", "company_name", "total_bs", "total_x", "articles_scored", "avg_direction", "avg_likelihood", "avg_revision"]
     with rankings_path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=fieldnames)
         writer.writeheader()
@@ -2315,37 +2323,70 @@ def _fetch_realized_vols(tickers, cache_path: Path, period: str = "6mo",
     return vols
 
 
-def run_gainer_probability_analysis(
-    target_return: float = 0.07,
-    days: int = 21,
-    n_sims: int = 2000,
-    return_per_bs: float = 0.005,
-    base_daily_vol: float = 0.008,
-    vol_per_bs_stdev: float = 2.0,
-    top_n: int = 7,
-) -> None:
+def _exact_final_pmf(directions: list, probabilities: list) -> dict:
     """
-    Read the dual-LLM score matrix and estimate, for each stock, the probability
-    of gaining target_return (default +7%) over 'days' trading days.
+    Exact probability mass function of the final position of the
+    article-influence random walk.
 
-    Combines:
-      - A Black-Scholes / log-normal closed-form probability
-      - A Monte Carlo random-walk probability (endpoint sampling)
+    Model:
+        ΔX_t = d_t * A_t,  X_t = X_{t-1} + ΔX_t
+        d_t in {-1, 0, +1}  (article direction)
+        A_t ~ Bernoulli(p_t) with p_t = likelihood / 100
 
-    Ranks stocks by the average of the two probabilities and shows the top N.
+    Interpretation: p_t is the probability that article t actually exerts its
+    predicted directional influence. E.g. direction=-1, likelihood=34 means a
+    34% chance of one bearish influence unit and a 66% chance of NOTHING —
+    not a 66% chance of being bullish.
+
+    With ~28 articles the state space is small, so the PMF is computed exactly
+    by convolution (no Monte Carlo needed).
     """
-    import csv
-    import json
-    import math
-    import random
+    # state -> probability
+    pmf = {0: 1.0}
+
+    for direction, p in zip(directions, probabilities):
+        if direction == 0:
+            continue
+
+        next_pmf = {}
+        for state, mass in pmf.items():
+            # Article has no influence
+            next_pmf[state] = next_pmf.get(state, 0.0) + mass * (1 - p)
+            # Article has predicted influence
+            moved = state + direction
+            next_pmf[moved] = next_pmf.get(moved, 0.0) + mass * p
+
+        pmf = next_pmf
+
+    return pmf
+
+
+def run_gainer_probability_analysis(top_n: int = 10) -> None:
+    """
+    Read the dual-LLM score matrix and compute, for each stock, the exact
+    probability distribution of its article-influence random walk.
+
+    Per article the cell provides a (direction, likelihood) pair; per stock the
+    analysis produces an (x, y, z) vector:
+        x = P(net bullish influence)   = P(X_T > 0)
+        y = P(flat)                    = P(X_T = 0)
+        z = P(net bearish influence)   = P(X_T < 0)
+
+    Primary ranking variable: directional_edge = x - z.
+    Also reports expected_net = sum(direction * likelihood / 100).
+
+    NOTE: this is the probability that the net realized directional influence
+    from the articles is bullish under this model — NOT the probability that
+    the stock price rises. Magnitude of price effects is not modeled (yet).
+    """
     import traceback
-    from statistics import mean, stdev
 
     # --- DEBUG: anchor paths to the D: data root so the tool works no
     # --- matter which directory (or which copy, C: or D:) it is launched from.
     base_dir = DATA_ROOT
     matrix_path = base_dir / "results" / "dual_llm_scores.csv"
     output_path = base_dir / "results" / "gainer_probability_rankings.csv"
+    paths_path = base_dir / "results" / "gainer_random_walk_paths.csv"
     debug_log = base_dir / "results" / "gainer_probability_debug.log"
 
     print(f"  [debug] cwd:        {Path.cwd()}")
@@ -2354,10 +2395,7 @@ def run_gainer_probability_analysis(
 
     try:
         _run_gainer_probability_impl(
-            matrix_path, output_path,
-            target_return=target_return, days=days, n_sims=n_sims,
-            return_per_bs=return_per_bs, base_daily_vol=base_daily_vol,
-            vol_per_bs_stdev=vol_per_bs_stdev, top_n=top_n,
+            matrix_path, output_path, paths_path, top_n=top_n,
         )
     except Exception:
         tb = traceback.format_exc()
@@ -2375,20 +2413,12 @@ def run_gainer_probability_analysis(
 def _run_gainer_probability_impl(
     matrix_path: Path,
     output_path: Path,
-    target_return: float = 0.07,
-    days: int = 21,
-    n_sims: int = 2000,
-    return_per_bs: float = 0.005,
-    base_daily_vol: float = 0.008,
-    vol_per_bs_stdev: float = 2.0,
-    top_n: int = 7,
+    paths_path: Path,
+    top_n: int = 10,
 ) -> None:
     """Implementation of the gainer probability analysis (see wrapper above)."""
     import csv
     import json
-    import math
-    import random
-    from statistics import mean, stdev
 
     if not matrix_path.exists():
         print("\nNo dual-LLM score matrix found.")
@@ -2397,12 +2427,10 @@ def _run_gainer_probability_impl(
         return
 
     print("\n" + "=" * 60)
-    print(f"  Gainer Probability Analysis")
-    print(f"  Target: +{target_return*100:.0f}% over {days} trading days")
-    print(f"  Simulations per stock: {n_sims}")
+    print(f"  Gainer Probability Analysis (exact random-walk PMF)")
     print("=" * 60)
 
-    # First pass: collect total_bs for all stocks to compute market mean
+    # Collect (direction, likelihood) pairs for every stock × article cell.
     stock_data = []
     with matrix_path.open("r", newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
@@ -2412,116 +2440,87 @@ def _run_gainer_probability_impl(
             ticker = row["ticker"]
             company_name = row.get("company_name", "")
 
-            bs_values = []
+            directions = []
+            probabilities = []
             for col in article_cols:
                 cell = row.get(col, "").strip()
                 if not cell:
                     continue
                 try:
                     data = json.loads(cell)
-                    bs_values.append(float(data.get("bs", 0)))
-                except (json.JSONDecodeError, ValueError):
+                    d = int(data.get("direction", 0))
+                    p = float(data.get("likelihood", 50)) / 100.0
+                except (json.JSONDecodeError, ValueError, TypeError):
                     continue
+                d = 1 if d > 0 else (-1 if d < 0 else 0)
+                p = max(0.0, min(1.0, p))
+                directions.append(d)
+                probabilities.append(p)
 
-            if not bs_values:
+            if not directions:
                 continue
 
             stock_data.append({
                 "ticker": ticker,
                 "company_name": company_name,
-                "bs_values": bs_values,
-                "total_bs": sum(bs_values),
-                "avg_bs": mean(bs_values),
-                "bs_stdev": stdev(bs_values) if len(bs_values) > 1 else 0.0,
-                "articles_scored": len(bs_values),
+                "directions": directions,
+                "probabilities": probabilities,
             })
 
     if not stock_data:
         print("  No scored stocks found.")
         return
 
-    market_mean_total_bs = mean(s["total_bs"] for s in stock_data)
-    market_mean_avg_bs = mean(s["avg_bs"] for s in stock_data)
-
-    # Per-stock realized volatility from Yahoo (cached daily); stocks without
-    # data fall back to the article-disagreement formula below.
-    vol_cache_path = output_path.parent / "realized_vol_cache.json"
-    realized_vols = _fetch_realized_vols([s["ticker"] for s in stock_data], vol_cache_path)
-    print(f"  Realized volatility: {len(realized_vols)}/{len(stock_data)} stocks (rest use formula fallback)")
-
-    print(f"\n  Stocks analyzed: {len(stock_data)}")
+    print(f"  Stocks analyzed: {len(stock_data)}")
     print(f"  Article columns: {len(article_cols)}")
-    print(f"  Market mean total_bs: {market_mean_total_bs:.4f}")
-    print(f"  Market mean avg_bs:   {market_mean_avg_bs:.4f}")
-    print("  Running Black-Scholes + Monte Carlo per stock...")
+    print("  Computing exact PMF per stock (no Monte Carlo)...")
 
     results = []
-    sqrt_days = math.sqrt(days)
+    path_rows = []
 
     for s in stock_data:
-        # Relative score: how much better/worse than the average stock
-        relative_score = s["total_bs"] - market_mean_total_bs
+        directions = s["directions"]
+        probabilities = s["probabilities"]
 
-        # Expected horizon return from the article signal
-        expected_horizon_return = relative_score * return_per_bs
-        daily_mu = expected_horizon_return / days
+        pmf = _exact_final_pmf(directions, probabilities)
 
-        # Volatility: per-stock realized daily vol when available, else the
-        # old formula (base daily vol scaled by article disagreement)
-        realized = realized_vols.get(s["ticker"])
-        if realized and realized > 0:
-            daily_sigma = realized
-            sigma_source = "realized"
-        else:
-            daily_sigma = base_daily_vol * (1 + vol_per_bs_stdev * s["bs_stdev"])
-            sigma_source = "formula"
-
-        # --- Black-Scholes / log-normal closed-form probability ---
-        # ln(S_T/S_0) ~ N((mu - sigma^2/2)*T, sigma^2*T)
-        # P(return > target) = P(ln(S_T/S_0) > ln(1+target))
-        drift = (daily_mu - 0.5 * daily_sigma ** 2) * days
-        volatility_term = daily_sigma * sqrt_days
-        if volatility_term > 0:
-            d2 = (math.log(1 + target_return) - drift) / volatility_term
-            bs_prob = 1 - _norm_cdf(d2)
-        else:
-            bs_prob = 1.0 if drift > math.log(1 + target_return) else 0.0
-
-        # --- Monte Carlo random walk (endpoint sampling) ---
-        successes = 0
-        for _ in range(n_sims):
-            total_log_return = random.gauss(drift, volatility_term)
-            if math.exp(total_log_return) >= 1 + target_return:
-                successes += 1
-        mc_prob = successes / n_sims
-
-        # Combined probability
-        combined_prob = 0.5 * (bs_prob + mc_prob)
+        p_up = sum(p for state, p in pmf.items() if state > 0)
+        p_flat = pmf.get(0, 0.0)
+        p_down = sum(p for state, p in pmf.items() if state < 0)
+        directional_edge = p_up - p_down
+        expected_net = sum(d * p for d, p in zip(directions, probabilities))
 
         results.append({
             "ticker": s["ticker"],
             "company_name": s["company_name"],
-            "total_bs": round(s["total_bs"], 4),
-            "relative_score": round(relative_score, 4),
-            "expected_horizon_return": round(expected_horizon_return, 4),
-            "daily_mu": round(daily_mu, 6),
-            "daily_sigma": round(daily_sigma, 6),
-            "sigma_source": sigma_source,
-            "bs_prob": round(bs_prob, 6),
-            "mc_prob": round(mc_prob, 6),
-            "combined_prob": round(combined_prob, 6),
-            "articles_scored": s["articles_scored"],
+            "p_up": round(p_up, 6),
+            "p_flat": round(p_flat, 6),
+            "p_down": round(p_down, 6),
+            "directional_edge": round(directional_edge, 6),
+            "expected_net": round(expected_net, 6),
+            "articles_scored": len(directions),
         })
 
-    # Rank by combined probability
-    results.sort(key=lambda r: r["combined_prob"], reverse=True)
+        # Expected path: cumulative sum of per-article d*p vectors
+        cum = 0.0
+        for step, (d, p) in enumerate(zip(directions, probabilities), 1):
+            cum += d * p
+            path_rows.append({
+                "ticker": s["ticker"],
+                "step": step,
+                "article": article_cols[step - 1],
+                "expected_position": round(cum, 6),
+            })
 
-    # Save CSV
+    # Rank by directional edge (primary ranking variable)
+    results.sort(key=lambda r: r["directional_edge"], reverse=True)
+
+    # Save rankings CSV
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = [
-        "rank", "ticker", "company_name", "combined_prob", "bs_prob", "mc_prob",
-        "expected_horizon_return", "total_bs", "relative_score",
-        "daily_mu", "daily_sigma", "sigma_source", "articles_scored",
+        "rank", "ticker", "company_name",
+        "p_up", "p_flat", "p_down",
+        "directional_edge", "expected_net", "articles_scored",
     ]
     with output_path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=fieldnames)
@@ -2533,16 +2532,26 @@ def _run_gainer_probability_impl(
 
     print(f"\n✓ Full rankings saved: {output_path.name}")
 
+    # Save expected-path observations CSV
+    with paths_path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(
+            fh, fieldnames=["ticker", "step", "article", "expected_position"]
+        )
+        writer.writeheader()
+        writer.writerows(path_rows)
+
+    print(f"✓ Expected paths saved: {paths_path.name} ({len(path_rows)} rows)")
+
     # Show top N
-    print(f"\n  Top {top_n} stocks most likely to gain +{target_return*100:.0f}%:")
-    print("-" * 85)
-    print(f"  {'#':>2}  {'Ticker':<6}  {'Combined':>9}  {'BS Prob':>9}  {'MC Prob':>9}  {'Exp Ret':>8}  {'Name'}")
-    print("-" * 85)
+    print(f"\n  Top {top_n} stocks by directional edge:")
+    print("-" * 95)
+    print(f"  {'#':>2}  {'Ticker':<6}  {'P(up)':>8}  {'P(flat)':>8}  {'P(down)':>8}  {'Edge':>8}  {'E[net]':>7}  {'Name'}")
+    print("-" * 95)
     for i, r in enumerate(results[:top_n], 1):
         print(
-            f"  {i:>2}  {r['ticker']:<6}  {r['combined_prob']:>8.2%}  "
-            f"{r['bs_prob']:>8.2%}  {r['mc_prob']:>8.2%}  "
-            f"{r['expected_horizon_return']:>7.2%}  {r['company_name'][:40]}"
+            f"  {i:>2}  {r['ticker']:<6}  {r['p_up']:>8.2%}  {r['p_flat']:>8.2%}  "
+            f"{r['p_down']:>8.2%}  {r['directional_edge']:>+8.2%}  "
+            f"{r['expected_net']:>+7.2f}  {r['company_name'][:38]}"
         )
 
 
